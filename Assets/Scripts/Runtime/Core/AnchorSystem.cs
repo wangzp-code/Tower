@@ -189,4 +189,26 @@ public class AnchorSystem : SingletonBase<AnchorSystem>
     {
         ClearAllAnchors();
     }
+
+    public bool HasAnyAnchor()
+    {
+        var p = GameManager.Instance?.Player;
+        return p != null && p.traits != null && p.traits.Count > 0;
+    }
+
+    public string GetTopAnchorKey()
+    {
+        var p = GameManager.Instance?.Player;
+        if (p != null && p.traits != null && p.traits.Count > 0)
+            return p.traits[p.traits.Count - 1];
+        return "anchor";
+    }
+
+    public void RemoveTopAnchor()
+    {
+        var p = GameManager.Instance?.Player;
+        if (p != null && p.traits != null && p.traits.Count > 0)
+            p.traits.RemoveAt(p.traits.Count - 1);
+    }
+
 }

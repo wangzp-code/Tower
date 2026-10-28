@@ -285,22 +285,22 @@ public class ShaderMaterialManager : SingletonBase<ShaderMaterialManager>
             mat.SetColor("_MidHealthColor", ParasiteTowerColorScheme.DangerOrange);
             mat.SetColor("_HighHealthColor", new Color(0.9f, 0.2f, 0.2f));
             mat.SetColor("_GlowColor", ParasiteTowerColorScheme.GlowRedIntense);
-            mat.SetColor("_FlowColor", new Color(1f, 0.4f, 0.4f));
-            mat.SetFloat("_FlowSpeed", 1.5f);
+            mat.SetColor("_FlowColor", ParasiteTowerColorScheme.DangerOrange);
+            mat.SetFloat("_FlowSpeed", 0.7f);
         }
         else
         {
             mat.SetColor("_LowHealthColor", ParasiteTowerColorScheme.CriticalRed);
             mat.SetColor("_MidHealthColor", ParasiteTowerColorScheme.WarningYellow);
-            mat.SetColor("_HighHealthColor", ParasiteTowerColorScheme.HealthGreen);
+            mat.SetColor("_HighHealthColor", ParasiteTowerColorScheme.HpFillBaseHigh);
             mat.SetColor("_GlowColor", ParasiteTowerColorScheme.BioGlowCyan);
-            mat.SetColor("_FlowColor", new Color(0.8f, 1f, 0.9f));
-            mat.SetFloat("_FlowSpeed", 1.2f);
+            mat.SetColor("_FlowColor", ParasiteTowerColorScheme.HpFillBaseHigh);
+            mat.SetFloat("_FlowSpeed", 0.6f);
         }
         mat.SetColor("_BorderColor", ParasiteTowerColorScheme.BioBorderDim);
-        mat.SetFloat("_GlowIntensity", 0.8f);
-        mat.SetFloat("_FlowWidth", 0.12f);
-        mat.SetFloat("_FlowIntensity", 0.8f);
+        mat.SetFloat("_GlowIntensity", 0.35f);
+        mat.SetFloat("_FlowWidth", 0.06f);
+        mat.SetFloat("_FlowIntensity", 0.3f);
         return mat;
     }
 
