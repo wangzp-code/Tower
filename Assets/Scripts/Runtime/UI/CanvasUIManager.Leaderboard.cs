@@ -261,7 +261,7 @@ public partial class CanvasUIManager
     {
         if (rows == null || rows.Count == 0)
         {
-            Txt(_rankBody, "★", 28, new Color(0.3f, 0.3f, 0.3f), 36);
+            Txt(_rankBody, "★", 28, new Color(0.28f, 0.30f, 0.38f), 36);
             Txt(_rankBody, "暂无记录", 13, SteelBlue, 24);
             Txt(_rankBody, "完成一次短局即可上榜", 11, DarkStatText, 18);
             return;
@@ -292,7 +292,7 @@ public partial class CanvasUIManager
             var data = rows[i];
             bool isMe = !string.IsNullOrEmpty(data.uid) && !string.IsNullOrEmpty(myUid) && data.uid == myUid;
 
-            Color rankColor = i == 0 ? new Color(0.96f,0.77f,0.33f) :
+            Color rankColor = i == 0 ? new Color(0.45f, 0.38f, 0.22f) :
                               i == 1 ? new Color(0.79f,0.82f,0.90f) :
                               i == 2 ? new Color(0.80f,0.50f,0.20f) : new Color(0.36f,0.38f,0.48f);
             Color rowTxt = isMe ? Cyan : new Color(0.80f, 0.85f, 0.93f);
@@ -591,7 +591,7 @@ public partial class CanvasUIManager
 
             hasData = true;
 
-            Color rankColor = slot == 0 ? new Color(0.96f,0.77f,0.33f) :
+            Color rankColor = slot == 0 ? new Color(0.45f, 0.38f, 0.22f) :
                               slot == 1 ? new Color(0.79f,0.82f,0.90f) :
                               new Color(0.80f,0.50f,0.20f);
 

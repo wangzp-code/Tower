@@ -329,7 +329,7 @@ public partial class CanvasUIManager
 
     void BuildCombat()
     {
-        _combatPanel = Panel("Combat", new Color(0.06f,0.04f,0.10f));
+        _combatPanel = Panel("Combat", ParasiteTowerColorScheme.CombatPanelBg);
         var rt = _combatPanel.GetComponent<RectTransform>();
 
         // ParasiteBackground Shader 动态生物膜背景 (完整替换静态网格)
@@ -351,7 +351,7 @@ public partial class CanvasUIManager
         gradientRT.anchorMin = Vector2.zero; gradientRT.anchorMax = Vector2.one;
         gradientRT.offsetMin = Vector2.zero; gradientRT.offsetMax = Vector2.zero;
         var gradientImg = gradientGo.GetComponent<Image>();
-        gradientImg.color = new Color(0.05f, 0.03f, 0.10f, 0.35f);  // 更淡, 不遮 Shader 细节
+        gradientImg.color = new Color(0.02f, 0.015f, 0.045f, 0.30f);  // 更淡, 不遮 Shader 细节
 
         // 添加角落装饰光效 (增强氛围)
         AddCornerLight(rt, new Vector2(0, 1), new Color(0.12f, 0.22f, 0.35f), 0.1f);
@@ -491,11 +491,11 @@ public partial class CanvasUIManager
         pTraitBtnGo.GetComponent<Button>().targetGraphic = pTraitBtnGo.GetComponent<Image>();
         pTraitBtnGo.GetComponent<Button>().onClick.AddListener(() => ShowHostTraitInfo());
 
-        _cPTraits = TxtAnchored(pTraitBtnRT, "", 12, Cyan, new Vector2(0,0), new Vector2(0.78f,1), 6, 2);
+        _cPTraits = TxtAnchored(pTraitBtnRT, "", 12, ParasiteTowerColorScheme.CombatTraitText, new Vector2(0,0), new Vector2(0.78f,1), 6, 2);
         _cPTraits.alignment = TextAnchor.MiddleLeft;
         _cPTraits.fontStyle = FontStyle.Bold;
 
-        var pViewLabel = TxtAnchored(pTraitBtnRT, "[查看]", 11, Cyan, new Vector2(0.78f, 0), new Vector2(1, 1), 2, 2);
+        var pViewLabel = TxtAnchored(pTraitBtnRT, "[查看]", 11, ParasiteTowerColorScheme.InfoBlue, new Vector2(0.78f, 0), new Vector2(1, 1), 2, 2);
         pViewLabel.alignment = TextAnchor.MiddleCenter;
         _cPTraitBtn = pTraitBtnGo;
 
@@ -581,12 +581,12 @@ public partial class CanvasUIManager
         traitOL.effectDistance = new Vector2(1, 1);
         var traitBtn = traitBtnGo.GetComponent<Button>();
 
-        _cETraits = TxtAnchored(traitBtnRT, "", 12, Mag, new Vector2(0,0), new Vector2(0.78f,1), 6, 2);
+        _cETraits = TxtAnchored(traitBtnRT, "", 12, ParasiteTowerColorScheme.DangerOrange, new Vector2(0,0), new Vector2(0.78f,1), 6, 2);
         _cETraits.alignment = TextAnchor.MiddleLeft;
         _cETraits.fontStyle = FontStyle.Bold;
 
         // "查看" label
-        var viewLabel = TxtAnchored(traitBtnRT, "[查看]", 11, Cyan, new Vector2(0.78f, 0), new Vector2(1, 1), 2, 2);
+        var viewLabel = TxtAnchored(traitBtnRT, "[查看]", 11, ParasiteTowerColorScheme.InfoBlue, new Vector2(0.78f, 0), new Vector2(1, 1), 2, 2);
         viewLabel.alignment = TextAnchor.MiddleCenter;
 
         var btnImage = traitBtnGo.GetComponent<Image>();
@@ -767,7 +767,7 @@ public partial class CanvasUIManager
         for (int si = 0; si < 3; si++)
         {
             int idx = si;
-            var sb = BtnGo(skillBar.transform, "", 10, Cyan, 0);
+            var sb = BtnGo(skillBar.transform, "", 10, ParasiteTowerColorScheme.TextPrimary, 0);
             var sbBtnRT = sb.GetComponent<RectTransform>();
             sbBtnRT.sizeDelta = new Vector2(0, 0);
             sb.GetComponent<Image>().color = new Color(0.06f, 0.10f, 0.14f, 0.92f);
@@ -778,7 +778,7 @@ public partial class CanvasUIManager
             _skillBarLabels[si] = Txt(sbVL, "", 11, Gold, 14).GetComponent<Text>();
             _skillBarLabels[si].alignment = TextAnchor.MiddleCenter;
             _skillBarLabels[si].fontStyle = FontStyle.Bold;
-            _skillBarUses[si] = Txt(sbVL, "", 9, Cyan, 12).GetComponent<Text>();
+            _skillBarUses[si] = Txt(sbVL, "", 9, ParasiteTowerColorScheme.TextSecondary, 12).GetComponent<Text>();
             _skillBarUses[si].alignment = TextAnchor.MiddleCenter;
             sb.SetActive(false);
         }
@@ -979,7 +979,7 @@ public partial class CanvasUIManager
         // Action buttons layout - using anchor-based positioning
         // Attack | Possess | Ultimate (top row), Defend | Flee (bottom row)
         
-        _cAtkBtn = CreateCombatButton(actGo.transform, "攻击", new Color(0.95f,0.45f,0.25f), 0.03f, 0.52f, 0.33f, 0.92f);
+        _cAtkBtn = CreateCombatButton(actGo.transform, "攻击", ParasiteTowerColorScheme.CriticalRed, 0.03f, 0.52f, 0.33f, 0.92f);
         var atkLabel = _cAtkBtn.GetComponentInChildren<Text>();
         var atkHold = _cAtkBtn.gameObject.AddComponent<HoldButton>();
         atkHold.onTrigger = () => CompleteGameSystem.Instance?.PlayerAttack();
@@ -988,14 +988,14 @@ public partial class CanvasUIManager
         atkHold.onStart = () => { atkLabel.text = "自动攻击"; };
         atkHold.onEnd = () => { atkLabel.text = "攻击"; };
 
-        _cPossBtn = CreateCombatButton(actGo.transform, "附身", new Color(0.65f, 0.35f, 0.95f), 0.35f, 0.52f, 0.62f, 0.92f, () => ShowPossessPanel());
+        _cPossBtn = CreateCombatButton(actGo.transform, "附身", ParasiteTowerColorScheme.AbyssPurple, 0.35f, 0.52f, 0.62f, 0.92f, () => ShowPossessPanel());
 
-        _cUltBtn = CreateCombatButton(actGo.transform, "终极技", new Color(0.95f,0.75f,0.3f), 0.68f, 0.52f, 0.97f, 0.92f, () => CompleteGameSystem.Instance?.UseUltimate());
+        _cUltBtn = CreateCombatButton(actGo.transform, "终极技", ParasiteTowerColorScheme.AccentGold, 0.68f, 0.52f, 0.97f, 0.92f, () => CompleteGameSystem.Instance?.UseUltimate());
         _cUltLabel = _cUltBtn.GetComponentInChildren<Text>();
 
-        _cDefBtn = CreateCombatButton(actGo.transform, "防御", new Color(0.25f, 0.8f, 0.65f), 0.03f, 0.15f, 0.33f, 0.48f, () => CompleteGameSystem.Instance?.PlayerDefend());
+        _cDefBtn = CreateCombatButton(actGo.transform, "防御", ParasiteTowerColorScheme.InfoBlue, 0.03f, 0.15f, 0.33f, 0.48f, () => CompleteGameSystem.Instance?.PlayerDefend());
 
-        _cFleeBtn = CreateCombatButton(actGo.transform, "逃跑", new Color(0.6f, 0.55f, 0.65f), 0.35f, 0.15f, 0.62f, 0.48f, () => CompleteGameSystem.Instance?.PlayerFlee());
+        _cFleeBtn = CreateCombatButton(actGo.transform, "逃跑", ParasiteTowerColorScheme.TextSecondary, 0.35f, 0.15f, 0.62f, 0.48f, () => CompleteGameSystem.Instance?.PlayerFlee());
 
         // Form switch row at very bottom
         var fr = new GameObject("Forms", typeof(RectTransform), typeof(HorizontalLayoutGroup));
@@ -1024,7 +1024,7 @@ public partial class CanvasUIManager
         hostRT.anchorMax = new Vector2(1, 0.90f);
         hostRT.offsetMin = new Vector2(8, 0); hostRT.offsetMax = new Vector2(-8, 0);
 
-        _cHostName = TxtAnchored(hostRT, "", 12, Cyan, new Vector2(0, 0), new Vector2(0.38f, 1), 8, 0);
+        _cHostName = TxtAnchored(hostRT, "", 12, ParasiteTowerColorScheme.InfoBlue, new Vector2(0, 0), new Vector2(0.38f, 1), 8, 0);
         _cHostName.alignment = TextAnchor.MiddleLeft;
         _cHostName.fontStyle = FontStyle.Bold;
 

@@ -98,14 +98,14 @@ public partial class CanvasUIManager
         _rptTitle = Txt(vl, "", 30, Mag, 44).GetComponent<Text>();
         _rptTitle.fontStyle = FontStyle.Bold;
         _rptTitle.alignment = TextAnchor.MiddleCenter;
-        _rptTitle.GetComponent<Outline>().effectColor = new Color(0.5f, 0.1f, 0.3f, 0.6f);
+        _rptTitle.GetComponent<Outline>().effectColor = new Color(0.40f, 0.22f, 0.32f, 0.08f);
         _rptTitle.GetComponent<Outline>().effectDistance = new Vector2(2f, 2f);
 
         // 评级
         _rptRank = Txt(vl, "", 40, Gold, 55).GetComponent<Text>();
         _rptRank.fontStyle = FontStyle.Bold;
         _rptRank.alignment = TextAnchor.MiddleCenter;
-        _rptRank.GetComponent<Outline>().effectColor = new Color(0.8f, 0.6f, 0.1f, 0.6f);
+        _rptRank.GetComponent<Outline>().effectColor = new Color(0.45f, 0.38f, 0.22f, 0.08f);
         _rptRank.GetComponent<Outline>().effectDistance = new Vector2(2f, 2f);
 
         Spacer(vl, 8);
@@ -114,7 +114,7 @@ public partial class CanvasUIManager
         var sep1 = new GameObject("Sep1", typeof(RectTransform), typeof(Image));
         sep1.transform.SetParent(vl.transform, false);
         sep1.AddComponent<LayoutElement>().preferredHeight = 1;
-        sep1.GetComponent<Image>().color = new Color(0f, 1f, 0.816f, 0.25f);
+        sep1.GetComponent<Image>().color = new Color(0.28f, 0.36f, 0.48f, 0.10f);
 
         Spacer(vl, 8);
 
@@ -132,7 +132,7 @@ public partial class CanvasUIManager
         var sep2 = new GameObject("Sep2", typeof(RectTransform), typeof(Image));
         sep2.transform.SetParent(vl.transform, false);
         sep2.AddComponent<LayoutElement>().preferredHeight = 1;
-        sep2.GetComponent<Image>().color = new Color(0f, 1f, 0.816f, 0.15f);
+        sep2.GetComponent<Image>().color = new Color(0.28f, 0.36f, 0.48f, 0.06f);
 
         Spacer(vl, 10);
 
@@ -140,7 +140,7 @@ public partial class CanvasUIManager
         _rptScore = Txt(vl, "", 22, Cyan, 32).GetComponent<Text>();
         _rptScore.fontStyle = FontStyle.Bold;
         _rptScore.alignment = TextAnchor.MiddleCenter;
-        _rptScore.GetComponent<Outline>().effectColor = new Color(0f, 0.6f, 0.6f, 0.5f);
+        _rptScore.GetComponent<Outline>().effectColor = new Color(0.28f, 0.36f, 0.48f, 0.10f);
         _rptScore.GetComponent<Outline>().effectDistance = new Vector2(1f, 1f);
 
         _rptEcho = Txt(vl, "", 13, Purp, 20).GetComponent<Text>();
@@ -152,7 +152,7 @@ public partial class CanvasUIManager
         var sep3 = new GameObject("Sep3", typeof(RectTransform), typeof(Image));
         sep3.transform.SetParent(vl.transform, false);
         sep3.AddComponent<LayoutElement>().preferredHeight = 1;
-        sep3.GetComponent<Image>().color = new Color(0f, 1f, 0.816f, 0.15f);
+        sep3.GetComponent<Image>().color = new Color(0.28f, 0.36f, 0.48f, 0.06f);
 
         Txt(vl, "⊞ 构筑回顾", 13, Cyan, 22).GetComponent<Text>().alignment = TextAnchor.MiddleCenter;
         Spacer(vl, 4);
@@ -303,7 +303,7 @@ public partial class CanvasUIManager
         var sep = new GameObject("Sep", typeof(RectTransform), typeof(Image));
         sep.transform.SetParent(vl.transform, false);
         sep.AddComponent<LayoutElement>().preferredHeight = 1;
-        sep.GetComponent<Image>().color = new Color(0f, 1f, 0.816f, 0.25f);
+        sep.GetComponent<Image>().color = new Color(0.28f, 0.36f, 0.48f, 0.10f);
 
         Spacer(vl, 8);
         _stKills = MakeReportRow(vl, "击杀数");

@@ -1623,7 +1623,38 @@ public partial class CompleteGameSystem : SingletonBase<CompleteGameSystem>
 
         CombatLog.Clear();
         LastCombatMessage = "";
+
+        // 卡组构筑 + Boss 献祭 + 战斗初始化 — 协程阻塞等待玩家输入
+        StartCoroutine(StartCombatFlow(monster));
+        return true;
+    }
+
+    /// <summary>StartCombat 的阻塞协程 — 卡组构筑 / Boss 献祭真正等玩家确认</summary>
+    System.Collections.IEnumerator StartCombatFlow(MonsterRuntime monster)
+    {
+        // 1. 卡组构筑 (非阻塞即自动跳过)
+        var fdb = FormDeckBuilder.Instance;
+        if (fdb != null)
+        {
+            fdb.TryShow(_ => { });
+            while (fdb.IsShowing) yield return null;
+        }
+
         CurrentEnemy = monster;
+
+        // 2. Boss 献祭
+        if (monster.isBoss && !(ForceTutorial && GameManager.Instance.CurrentFloor == 1))
+        {
+            var bss = BossSacrificeSystem.Instance;
+            if (bss != null)
+            {
+                bss.TryShow(() => { });
+                while (bss.IsShowing) yield return null;
+            }
+            AudioManager.Instance?.PlaySFX("boss");
+            MetaProgressSystem.Instance?.OnMonsterEncounter(monster.id);
+        }
+
         AudioManager.Instance?.PlaySFX(monster.isBoss ? "boss" : "alert");
         MetaProgressSystem.Instance?.OnMonsterEncounter(monster.id);
         CurrentScreen = RunScreen.Combat;
@@ -1633,6 +1664,9 @@ public partial class CompleteGameSystem : SingletonBase<CompleteGameSystem>
 
         EventBus.Emit(EventTypes.CombatStarted);
         CorruptionSkillManager.Instance?.OnCombatStart();
+
+        // 共生双形态尝试激活
+        SymbioticFormSystem.Instance?.TryEnterCombat();
 
         // 进入战斗时强制关闭 move 教程
         if (_currentTutStepId == "move") DismissTutorial("move");
@@ -1654,6 +1688,12 @@ public partial class CompleteGameSystem : SingletonBase<CompleteGameSystem>
         if (_ultCooldown > 0) _ultCooldown--;
 
         AddCombatLog($"⚔️ 遭遇 {monster.name}！(HP:{monster.hp} ATK:{monster.atk} DEF:{monster.def})");
+
+        // 起源故事触发 (30% 概率, 持有 3+ 形态时)
+        if (UnityEngine.Random.value < 0.3f)
+        {
+            OriginStorySystem.Instance?.TryTrigger();
+        }
         if (UltReady) CheckTutorial("ultReady");
         
         // 伏击：怪物先手攻击
@@ -1661,8 +1701,14 @@ public partial class CompleteGameSystem : SingletonBase<CompleteGameSystem>
         {
             AddCombatLog($"<color=#ff006e>【伏击！】敌人突袭 — 第1回合你无法反击！</color>");
             _combatRound++;
-            // 怪物先手攻击
             EnemyTurn();
+        }
+        // 🧬 器官先攻: 有 FirstStrike 器官时 20% 概率让敌人首回合跳过
+        else if (BioAssemblyHelper.FirstStrikeChance() > 0 && UnityEngine.Random.value < BioAssemblyHelper.FirstStrikeChance())
+        {
+            AddCombatLog($"<color=#66ffcc>🧬 先攻！器官让敌人首回合跳过，你抢占先机！</color>");
+            _combatRound++;
+            _enemyStunTurns = Mathf.Max(_enemyStunTurns, 1);
         }
         
         // 攻击提示只在第一次战斗时显示（玩家还没有击杀记录时）
@@ -1684,7 +1730,7 @@ public partial class CompleteGameSystem : SingletonBase<CompleteGameSystem>
         {
             CheckSoftHint();
         }
-        return true;
+        yield break;
     }
 
     public void PlayerAttack()
@@ -1749,6 +1795,22 @@ public partial class CompleteGameSystem : SingletonBase<CompleteGameSystem>
         int effectiveDef = CurrentEnemy.def;
         if (HasTrait(CurrentEnemy, "护甲") && _combatRound <= 3)
             effectiveDef *= 2;
+
+        // 🧬 器官: 降低敌人 DEF 固定值 + 无视 DEF 比例
+        int bioDefReduce = BioAssemblyHelper.DefReduceFlat();
+        if (bioDefReduce > 0)
+        {
+            effectiveDef = Mathf.Max(0, effectiveDef - bioDefReduce);
+            dmgTags.Add($"<color=#66ffcc>🧬DEF-{bioDefReduce}</color>");
+        }
+        float bioIgnoreDef = BioAssemblyHelper.IgnoreDefRatio();
+        if (bioIgnoreDef > 0)
+        {
+            int ignore = Mathf.RoundToInt(CurrentEnemy.def * bioIgnoreDef);
+            effectiveDef = Mathf.Max(0, effectiveDef - ignore);
+            dmgTags.Add($"<color=#66ffcc>🧬无视{Mathf.RoundToInt(bioIgnoreDef*100)}%DEF</color>");
+        }
+
         int rawDamage = Mathf.Max(1, Mathf.RoundToInt(finalAtk - effectiveDef));
 
         // 连击加成
@@ -1874,6 +1936,10 @@ public partial class CompleteGameSystem : SingletonBase<CompleteGameSystem>
             AddCombatLog($"<color=#88aa44>🌿 荆棘反伤 -{thornsDmg}HP</color>");
         }
 
+        // === 共生协同攻击 — 主形态攻击后副形态追加 ===
+        if (damage > 0 && CurrentEnemy.hp > 0)
+            SymbioticFormSystem.Instance?.DealSynergyDamage(this);
+
         // 共鸣效果：毒DOT
         float resonancePoisonDot = FormResonanceSystem.Instance?.GetActiveEffectValue("poison_dot") ?? 0;
         if (resonancePoisonDot > 0 && CurrentEnemy.hp > 0)
@@ -1889,6 +1955,83 @@ public partial class CompleteGameSystem : SingletonBase<CompleteGameSystem>
             int poisonDmg = Mathf.Max(1, Mathf.CeilToInt(CurrentEnemy.maxHp * 0.05f));
             CurrentEnemy.hp -= poisonDmg;
             AddCombatLog($"<color=#aa44ff>● 遗产毒素 -{poisonDmg}HP</color>");
+        }
+
+        // === 🧬 器官被动: 流血/中毒DOT ===
+        if (damage > 0 && CurrentEnemy.hp > 0)
+        {
+            float bleedChance = BioAssemblyHelper.BleedChance();
+            if (bleedChance > 0 && UnityEngine.Random.value < bleedChance)
+            {
+                CurrentEnemy.hasBleedApplied = true;
+                AddCombatLog($"<color=#ff6666>🧬 流血触发！</color>");
+            }
+            int poisonFlat = BioAssemblyHelper.PoisonDotFlat();
+            if (poisonFlat > 0)
+            {
+                int pdmg = Mathf.Min(poisonFlat, CurrentEnemy.hp - 1);
+                if (pdmg > 0)
+                {
+                    CurrentEnemy.hp -= pdmg;
+                    AddCombatLog($"<color=#aa44ff>🧬 器官毒素 -{pdmg}HP</color>");
+                }
+            }
+            // 器官流血DOT (直接伤害, 因为游戏当前没有DOT框架)
+            int bleedFlat = BioAssemblyHelper.BleedDot();
+            if (bleedFlat > 0)
+            {
+                int bdmg = Mathf.Min(bleedFlat, CurrentEnemy.hp - 1);
+                if (bdmg > 0)
+                {
+                    CurrentEnemy.hp -= bdmg;
+                    AddCombatLog($"<color=#ff6666>🧬 流血 -{bdmg}HP</color>");
+                }
+            }
+            // 器官恐惧 (跳过下次攻击)
+            float fear = BioAssemblyHelper.FearChance();
+            if (fear > 0 && UnityEngine.Random.value < fear)
+            {
+                AddCombatLog($"<color=#cc66ff>🧬 恐惧！敌人下回合跳过！</color>");
+                _enemyStunTurns = Mathf.Max(_enemyStunTurns, 1);
+            }
+            // 器官蛛网眩晕 (跳过下次攻击)
+            float silk = BioAssemblyHelper.SilkStunChance();
+            if (silk > 0 && UnityEngine.Random.value < silk)
+            {
+                AddCombatLog($"<color=#cc99ff>🧬 蛛网眩晕！敌人下回合跳过！</color>");
+                _enemyStunTurns = Mathf.Max(_enemyStunTurns, 1);
+            }
+            // 器官 AOE (对所有敌人伤害)
+            if (BioAssemblyHelper.HasAoe())
+            {
+                AddCombatLog($"<color=#66ffff>🧬 AOE 横扫！</color>");
+                // 当前只有单敌人, 所以额外+20%伤害
+                int aoeBonus = Mathf.RoundToInt(damage * 0.2f);
+                damage += aoeBonus;
+                CurrentEnemy.hp -= aoeBonus;
+            }
+        }
+
+        // === 🧬 器官被动: 额外攻击 (MultiAttack) ===
+        int extraAtks = BioAssemblyHelper.ExtraAttackCount();
+        for (int e = 0; e < extraAtks && CurrentEnemy.hp > 0; e++)
+        {
+            int extraDmg = Mathf.Max(1, Mathf.RoundToInt(damage * 0.6f));
+            CurrentEnemy.hp -= extraDmg;
+            AudioManager.Instance?.PlaySFX("hit", 0.4f);
+            DamageNumberPool.Instance?.SpawnDamage(extraDmg, false);
+            AddCombatLog($"<color=#ffaa66>🧬 额外攻击! -{extraDmg}HP</color>");
+        }
+
+        // === 🧬 器官被动: 污染爆发 ===
+        if (CurrentEnemy.hp > 0)
+        {
+            int pollBurst = BioAssemblyHelper.PollutionBurstDamage(player.pollution);
+            if (pollBurst > 0)
+            {
+                CurrentEnemy.hp -= pollBurst;
+                AddCombatLog($"<color=#aa66ff>🧬 污染爆发！-{pollBurst}HP</color>");
+            }
         }
 
         // 特效：伤害飘字 + 暴击闪烁 + 屏幕震动
@@ -2498,6 +2641,17 @@ public partial class CompleteGameSystem : SingletonBase<CompleteGameSystem>
 
         var player = GameManager.Instance.Player;
 
+        // 🧬 器官恐惧/蛛网眩晕: 敌人跳过本回合
+        if (_enemyStunTurns > 0)
+        {
+            _enemyStunTurns--;
+            CurrentEnemy._intent = RollMonsterIntent(CurrentEnemy);
+            AddCombatLog($"<color=#cc66ff>🧬 {CurrentEnemy.name} 被眩晕/恐惧, 跳过本回合!</color>");
+            EventBus.Emit(EventTypes.TurnEnd);
+            CorruptionSkillManager.Instance?.OnTurnEnd();
+            return;
+        }
+
         // 滚动本回合敌人意图
         if (CurrentEnemy._intent == null)
         {
@@ -2573,12 +2727,19 @@ public partial class CompleteGameSystem : SingletonBase<CompleteGameSystem>
                     {
                         if (player.hp <= 0)
                         {
-                            player.hp = 0;
-                            OnPlayerDefeated();
+                            bool chained = false;
+                            if (SymbioticFormSystem.Instance != null)
+                                chained = SymbioticFormSystem.Instance.TryFormChain(this);
+                            if (!chained)
+                            {
+                                player.hp = 0;
+                                OnPlayerDefeated();
+                            }
                         }
                         CurrentEnemy._intent = RollMonsterIntent(CurrentEnemy);
                         EventBus.Emit(EventTypes.TurnEnd);
                         CorruptionSkillManager.Instance?.OnTurnEnd();
+                        BioAssemblySystem.Instance?.OnTurnEnd();
                         GameManager.Instance.NotifyPlayerStatsChanged();
                         return;
                     }
@@ -2703,6 +2864,59 @@ public partial class CompleteGameSystem : SingletonBase<CompleteGameSystem>
 
         player.hp -= damage;
 
+        // === 🧬 器官被动: 闪避 / 相位闪避 ===
+        if (damage > 0)
+        {
+            // 相位闪避: 完全躲避所有伤害
+            float phase = BioAssemblyHelper.PhaseDodgeChance();
+            if (phase > 0 && UnityEngine.Random.value < phase)
+            {
+                player.hp += damage; // 加回去
+                damage = 0;
+                AddCombatLog($"<color=#88ccff>🧬 相位躲避！完全无伤！</color>");
+                AudioManager.Instance?.PlaySFX("evade");
+            }
+            else
+            {
+                // 普通闪避: 30% 几率让伤害减半
+                float dodge = BioAssemblyHelper.DodgeRate();
+                if (dodge > 0 && UnityEngine.Random.value < dodge)
+                {
+                    int reduced = Mathf.RoundToInt(damage * 0.5f);
+                    int save = damage - reduced;
+                    player.hp += save;
+                    damage = reduced;
+                    AddCombatLog($"<color=#88ccff>🧬 闪避成功！伤害减半 → {reduced}</color>");
+                }
+            }
+        }
+
+        // === 🧬 器官被动: 污染吸收 ===
+        if (damage > 0)
+        {
+            float drain = BioAssemblyHelper.PollutionDrainChance();
+            if (drain > 0 && UnityEngine.Random.value < drain)
+            {
+                float reducedPollution = Mathf.Max(0, player.pollution - 1f);
+                float actual = player.pollution - reducedPollution;
+                player.pollution = reducedPollution;
+                AddCombatLog($"<color=#66cc88>🧬 污染吸收 -{actual:F1}%</color>");
+            }
+        }
+
+        // === 🧬 器官被动: 反击 ===
+        if (damage > 0 && CurrentEnemy.hp > 0)
+        {
+            float counter = BioAssemblyHelper.CounterChance();
+            if (counter > 0 && UnityEngine.Random.value < counter)
+            {
+                int counterDmg = Mathf.Max(1, Mathf.RoundToInt(player.attack * 0.4f));
+                CurrentEnemy.hp -= counterDmg;
+                AddCombatLog($"<color=#ffaa66>🧬 反击！-{counterDmg}HP</color>");
+                DamageNumberPool.Instance?.SpawnDamage(counterDmg, false);
+            }
+        }
+
         // 特效：受伤红闪 + 伤害飘字
         if (damage > 0)
         {
@@ -2716,8 +2930,15 @@ public partial class CompleteGameSystem : SingletonBase<CompleteGameSystem>
 
         if (player.hp <= 0)
         {
-            player.hp = 0;
-            OnPlayerDefeated();
+            // 形态链: 共生副形态替死
+            bool chained = false;
+            if (SymbioticFormSystem.Instance != null)
+                chained = SymbioticFormSystem.Instance.TryFormChain(this);
+            if (!chained)
+            {
+                player.hp = 0;
+                OnPlayerDefeated();
+            }
         }
 
         // 滚动下一回合意图
@@ -2726,6 +2947,16 @@ public partial class CompleteGameSystem : SingletonBase<CompleteGameSystem>
         EventBus.Emit(EventTypes.TurnEnd);
         CorruptionSkillManager.Instance?.OnTurnEnd();
         FormResonanceSystem.Instance?.OnTurnEnd();
+        BioAssemblySystem.Instance?.OnTurnEnd();
+
+        // 🧬 器官 flat regen (每回合直接 HP 数, 区别于遗产比例 regenPerTurn)
+        int bioFlatRegen = BioAssemblySystem.Instance?.GetFlatRegenPerTurn() ?? 0;
+        if (bioFlatRegen > 0 && player.hp > 0 && player.hp < player.maxHp)
+        {
+            int actual = Mathf.Min(bioFlatRegen, player.maxHp - player.hp);
+            player.hp += actual;
+            AddCombatLog($"<color=#66ffcc>🧬 器官再生 +{actual}HP</color>");
+        }
 
         // 净化回血（低污染奖励）
         int pureRegen = PollutionPassiveSystem.GetPurificationRegen(player.pollution, player.maxHp);
@@ -3599,7 +3830,8 @@ public partial class CompleteGameSystem : SingletonBase<CompleteGameSystem>
                 AddCombatLog("★ 寄生乐园 — 污染+20");
             }
 
-            ExecutePossessSuccess(fullHpInherit, extraPollution);
+            // === 先觉醒 QTE (阻塞) — 过了才真正附身 ===
+            StartCoroutine(PossessWithQTECoroutine(type, fullHpInherit, extraPollution));
 
             if (GameManager.Instance.CurrentFloor >= 2 && TutorialStage < 2)
             {
@@ -3645,6 +3877,99 @@ public partial class CompleteGameSystem : SingletonBase<CompleteGameSystem>
             // 失败后不结束战斗，敌人回合
             EnemyTurn(false);
         }
+    }
+
+
+    // ————————————————————————————————————————
+    /// <summary>附身协程：先觉醒 QTE，过了才真正附身</summary>
+    System.Collections.IEnumerator PossessWithQTECoroutine(string type, bool fullHpInherit, int extraPollution)
+    {
+        var player = GameManager.Instance.Player;
+        var target = CurrentEnemy;
+
+        // 先跑 QTE (阻塞) — 这是附身的"意识连接"关卡，玩家必须交互
+        var qte = PossessionQTESystem.Instance;
+        QTEResult status = QTEResult.Fail;
+        if (qte != null)
+        {
+            CanvasUIManager.Instance?.ShowFlashBanner("⚡ 意识连接中...", new Color(0.3f, 1f, 0.7f), 1.5f);
+            yield return qte.RunQTEAndWait(target.name, target.id);
+            status = qte.LastStatus;
+        }
+
+        switch (status)
+        {
+            case QTEResult.Perfect:
+                AddCombatLog("<color=#00ffd0>✨ 神经连接完美！觉醒成功！</color>");
+                PollutionSystem.Instance?.ReducePollution(5f);
+                player.evolutionPoints += 50;
+                CanvasUIManager.Instance?.ShowFlashBanner("✨ 神经觉醒！+50EP 污染-5%", new Color(0.3f, 1f, 0.7f), 2f);
+                MetaProgressSystem.Instance?.OnFormBondIncrease(target.id, 1);
+                extraPollution = Mathf.Max(extraPollution - 5, -10);
+                fullHpInherit = true;
+
+                // Step 2: 弹器官选择面板
+                yield return InstallOrgansFromMonster(target.id);
+
+                ExecutePossessSuccess(fullHpInherit, extraPollution);
+                break;
+
+            case QTEResult.Fail:
+                AddCombatLog("<color=#ffaa00>⚠ 意识连接有噪点... 附身成功, 但觉醒缺失</color>");
+                PollutionSystem.Instance?.GainPollution(5f);
+
+                // Step 2: 弹器官选择面板 (有器官但少奖励)
+                yield return InstallOrgansFromMonster(target.id);
+
+                ExecutePossessSuccess(fullHpInherit, extraPollution + 5);
+                break;
+
+            case QTEResult.Timeout:
+                AddCombatLog("<color=#ff006e>💥 连接超时！意识被敌人反噬！</color>");
+                PollutionSystem.Instance?.GainPollution(20f);
+                CanvasUIManager.Instance?.ShowFlashBanner("💥 连接断裂 污染+20%", new Color(1f, 0.3f, 0.3f), 1.8f);
+                // 敌人趁机反击一次
+                yield return new WaitForSeconds(0.25f);
+                EnemyTurn(false);
+                break;
+        }
+    }
+
+    /// <summary>
+    /// Step 2: 从目标怪身上选器官 → 装入 BioAssemblySystem → 触发 combo
+    /// 阻塞协程: 弹出 OrganSelectPanel, 等玩家确认后安装
+    /// </summary>
+    System.Collections.IEnumerator InstallOrgansFromMonster(string monsterId)
+    {
+        var osp = OrganSelectPanel.Instance;
+        var bas = BioAssemblySystem.Instance;
+        if (osp == null || bas == null) yield break;
+
+        bool done = false;
+        osp.Show(monsterId, pickedOrgans =>
+        {
+            if (pickedOrgans != null && pickedOrgans.Count > 0)
+            {
+                // 安装器官 + 触发 combo
+                var combos = bas.InstallFromMonster(pickedOrgans);
+
+                // 记录日志
+                string organNames = string.Join(", ", pickedOrgans.ConvertAll(o => o.displayName));
+                AddCombatLog($"🧬 拼装: {organNames}");
+
+                foreach (var c in combos)
+                    AddCombatLog($"✨ Combo: {c.emoji} {c.displayName}!");
+            }
+            done = true;
+        });
+
+        // 阻塞等玩家确认 (面板关闭后 done 才变 true)
+        while (!done && osp.IsShowing)
+        {
+            yield return null;
+        }
+        // 面板关闭后再等一帧确保 UI 完全消失
+        yield return new WaitForSeconds(0.1f);
     }
 
     void ExecutePossessSuccess(bool fullHpInherit, int extraPollution)

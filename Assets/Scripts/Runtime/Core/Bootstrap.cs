@@ -184,6 +184,15 @@ public class Bootstrap : SingletonBase<Bootstrap>
         EnsureManager<PerformanceManager>();
         EnsureManager<DamageNumberPool>();
         EnsureManager<PossessionCinematic>();
+        EnsureManager<PossessionQTESystem>();
+        EnsureManager<PollutionThresholdSystem>();
+        EnsureManager<BossSacrificeSystem>();
+        EnsureManager<SymbioticFormSystem>();
+        EnsureManager<FormDeckBuilder>();
+        EnsureManager<OriginStorySystem>();
+        EnsureManager<BioAssemblySystem>();
+        EnsureManager<OrganSelectPanel>();
+        EnsureManager<BioAssemblyHUD>();
 
         InitializeHotUpdate();
 

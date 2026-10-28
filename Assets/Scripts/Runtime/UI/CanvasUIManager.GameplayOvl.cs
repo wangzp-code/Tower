@@ -11,7 +11,7 @@ public partial class CanvasUIManager
     // ========== ALTAR ==========
     void BuildAltar()
     {
-        _altarOvl = Panel("Altar", new Color(0.06f, 0.04f, 0.10f, 0.88f));
+        _altarOvl = Panel("Altar", new Color(0.06f, 0.04f, 0.10f, 0.95f));
         var vl = AddVL(_altarOvl, 20, 10);
         Spacer(vl, 200);
         Txt(vl, "— 祭坛抉择 —", 22, Gold, 35);
@@ -34,7 +34,7 @@ public partial class CanvasUIManager
         abtn.GetComponent<Button>().onClick.AddListener(() => CompleteGameSystem.Instance?.ChooseAltar(true));
 
         var (conCard, cvl) = InfoCard(row.transform, new Color(0.06f,0.06f,0.2f,0.9f), 200);
-        _alConN = Txt(cvl, "", 15, Cyan, 24).GetComponent<Text>();
+        _alConN = Txt(cvl, "", 15, ParasiteTowerColorScheme.TextPrimary, 24).GetComponent<Text>();
         _alConD = Txt(cvl, "", 11, Bright, 80).GetComponent<Text>();
         _alConD.alignment = TextAnchor.UpperCenter;
         var cbtn = PrimaryBtn(cvl.transform, "选择保守", 13, 38);
@@ -45,7 +45,7 @@ public partial class CanvasUIManager
 
     void BuildCollapse()
     {
-        _collapseOvl = Panel("Collapse", new Color(0.15f,0,0,0.8f));
+        _collapseOvl = Panel("Collapse", new Color(0.15f,0,0,0.95f));
         var vl = AddVL(_collapseOvl, 25, 10);
         Spacer(vl, 220);
         Txt(vl, "⚠ 污染崩溃 ⚠", 26, BrightRed, 40);
@@ -68,7 +68,7 @@ public partial class CanvasUIManager
 
     void BuildPossessPanel()
     {
-        _possessOvl = Panel("PossessOvl", new Color(0.06f,0.04f,0.10f,0.88f));
+        _possessOvl = Panel("PossessOvl", new Color(0.06f,0.04f,0.10f,0.95f));
         var rt = _possessOvl.GetComponent<RectTransform>();
 
         // Main card — 居中紧凑, 不再撑满屏幕
@@ -117,7 +117,7 @@ public partial class CanvasUIManager
             "成功率+10%\n进化点+2",
             "100%成功\n污染+20 (需60%+污染)"
         };
-        Color[] optColors = { new Color(0.9f,0.4f,0.2f), Gold, Cyan, Mag };
+        Color[] optColors = { ParasiteTowerColorScheme.UiSoftRed, Gold, ParasiteTowerColorScheme.InfoBlue, Mag };
 
         for (int i = 0; i < 4; i++)
         {
@@ -315,7 +315,7 @@ public partial class CanvasUIManager
 
     void BuildRoutePanel()
     {
-        _routeOvl = Panel("RouteOvl", new Color(0.06f,0.04f,0.10f,0.88f));
+        _routeOvl = Panel("RouteOvl", new Color(0.06f,0.04f,0.10f,0.95f));
         var vl = AddVL(_routeOvl, 20, 10);
         Spacer(vl, 180);
         Txt(vl, "选择前方路线", 24, Gold, 40);
@@ -326,7 +326,7 @@ public partial class CanvasUIManager
         {
             var card = CardGo(vl.transform, CardBg, 90);
             var cvl = AddVL(card, 10, 4);
-            _routeLabels[i] = Txt(cvl, "", 18, Cyan, 26).GetComponent<Text>();
+            _routeLabels[i] = Txt(cvl, "", 18, ParasiteTowerColorScheme.TextPrimary, 26).GetComponent<Text>();
             _routeDescs[i] = Txt(cvl, "", 12, Bright, 40).GetComponent<Text>();
             _routeDescs[i].alignment = TextAnchor.UpperCenter;
 
@@ -342,7 +342,7 @@ public partial class CanvasUIManager
     void SyncRoute(CompleteGameSystem gs)
     {
         if (gs.PendingRoutes == null) return;
-        Color[] routeColors = { Cyan, Purp, Gold };
+        Color[] routeColors = { ParasiteTowerColorScheme.InfoBlue, Purp, Gold };
         for (int i = 0; i < 3; i++)
         {
             if (i < gs.PendingRoutes.Length)
@@ -359,7 +359,7 @@ public partial class CanvasUIManager
 
     void BuildDeathFormPanel()
     {
-        _deathFormOvl = Panel("DeathFormOvl", new Color(0.15f,0,0,0.85f));
+        _deathFormOvl = Panel("DeathFormOvl", new Color(0.15f,0,0,0.95f));
         var vl = AddVL(_deathFormOvl, 20, 10);
         Spacer(vl, 200);
         Txt(vl, "⚠ 宿主死亡 ⚠", 26, BrightRed, 40);
@@ -385,14 +385,14 @@ public partial class CanvasUIManager
 
     void BuildDeathRollbackPanel()
     {
-        _deathRollbackOvl = Panel("DeathRollbackOvl", new Color(0.08f,0.02f,0.12f,0.92f));
+        _deathRollbackOvl = Panel("DeathRollbackOvl", new Color(0.08f,0.02f,0.12f,0.95f));
         var vl = AddVL(_deathRollbackOvl, 20, 12);
         Spacer(vl, 180);
         Txt(vl, "☠ 意识崩坏", 28, BrightRed, 40);
         Txt(vl, "检测到记忆锚点信号...", 14, Dim, 24);
         Spacer(vl, 20);
 
-        var infoGo = Txt(vl, "", 15, Cyan, 80);
+        var infoGo = Txt(vl, "", 15, ParasiteTowerColorScheme.TextPrimary, 80);
         _rollbackInfoTxt = infoGo.GetComponent<Text>();
         _rollbackInfoTxt.alignment = TextAnchor.MiddleCenter;
 
@@ -454,7 +454,7 @@ public partial class CanvasUIManager
 
     void BuildFormReplacePanel()
     {
-        _formReplaceOvl = Panel("FormReplaceOvl", new Color(0.05f,0.02f,0.10f,0.90f));
+        _formReplaceOvl = Panel("FormReplaceOvl", new Color(0.05f,0.02f,0.10f,0.95f));
         var vl = AddVL(_formReplaceOvl, 20, 10);
         Spacer(vl, 180);
         Txt(vl, "↩ 卡槽已满", 24, Gold, 36);

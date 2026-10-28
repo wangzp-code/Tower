@@ -193,31 +193,63 @@ public partial class CanvasUIManager
         var panel = ovl;
         var root = panel.GetComponent<RectTransform>();
 
-        // Panel Image 变成几乎透明，让 BgImg 成为主背景
-        var panelImg = panel.GetComponent<Image>();
-        panelImg.color = new Color(bgColor.r, bgColor.g, bgColor.b, 0.08f);
+        // ── 关键修复: 重构图层顺序 ──
+        // Unity UI 子物体总是渲染在父物体 Image 之上
+        // 旧结构: Panel Image(半透明) → BgImg(上层,穿透!) → BgDarken
+        // 新结构: Panel Image(透明容器) → BgImg(底层艺术) → BlockBg(中层遮挡+暗化) → BgDarken(顶层极薄)
 
+        // Panel Image 改为完全透明容器, 仅负责 raycast 阻挡
+        var panelImg = panel.GetComponent<Image>();
+        panelImg.color = new Color(bgColor.r, bgColor.g, bgColor.b, 0f);
+
+        // 移除 Panel 自带的 Outline/Shadow (移到 BlockBg 上才能可见)
+        foreach (var ol in panel.GetComponents<Outline>()) Destroy(ol);
+        foreach (var sh in panel.GetComponents<Shadow>()) Destroy(sh);
+
+        bool hasArt = false;
         if (!string.IsNullOrEmpty(bgTexture))
         {
             var tex = LoadTex("UI/" + bgTexture);
             if (tex != null)
             {
+                hasArt = true;
+                // ═══ 底层: 艺术纹理 (完全不透明, 自身即可阻挡主页面) ═══
                 var bgGo = new GameObject("BgImg", typeof(RectTransform), typeof(RawImage), typeof(CanvasGroup));
                 bgGo.transform.SetParent(root, false);
                 Stretch(bgGo);
                 var bgRI = bgGo.GetComponent<RawImage>();
                 bgRI.texture = tex;
-                // 背景图直接原色显示 (alpha=1.0), 让艺术感完全透出
-                bgRI.color = new Color(1f, 1f, 1f, 1f);
+                bgRI.color = new Color(1f, 1f, 1f, 1f);  // 完全不透明!
                 bgGo.GetComponent<CanvasGroup>().blocksRaycasts = false;
-
-                // 只加一层极薄的暗化, 保证文字可读
-                var darkGo = new GameObject("BgDarken", typeof(RectTransform), typeof(Image));
-                darkGo.transform.SetParent(root, false);
-                Stretch(darkGo);
-                darkGo.GetComponent<Image>().color = new Color(0.02f, 0.015f, 0.05f, 0.25f);
-                darkGo.GetComponent<Image>().raycastTarget = false;
             }
+        }
+
+        // ═══ 中层: 深色遮挡+暗化层 (始终存在, 保证完全遮盖主页面) ═══
+        // 有艺术纹理时 alpha=0.72 → 72% 暗化 + 28% 艺术透出
+        // 无艺术纹理时 alpha=0.95 → 接近不透明纯深色
+        float blockAlpha = hasArt ? 0.72f : 0.95f;
+        var blockGo = new GameObject("BlockBg", typeof(RectTransform), typeof(Image), typeof(Outline), typeof(Shadow));
+        blockGo.transform.SetParent(root, false);
+        Stretch(blockGo);
+        var blockImg = blockGo.GetComponent<Image>();
+        blockImg.color = new Color(bgColor.r, bgColor.g, bgColor.b, blockAlpha);
+
+        var blockOl = blockGo.GetComponent<Outline>();
+        blockOl.effectColor = ParasiteTowerArtOptimization.UIPolish.PanelStyle.BorderColor;
+        blockOl.effectDistance = new Vector2(1, 1);
+
+        var blockSh = blockGo.GetComponent<Shadow>();
+        blockSh.effectColor = new Color(0, 0, 0, 0.25f);
+        blockSh.effectDistance = new Vector2(2, -2);
+
+        if (hasArt)
+        {
+            // ═══ 顶层: 极薄暗化 (仅保证文字边缘可读) ═══
+            var darkGo = new GameObject("BgDarken", typeof(RectTransform), typeof(Image));
+            darkGo.transform.SetParent(root, false);
+            Stretch(darkGo);
+            darkGo.GetComponent<Image>().color = new Color(0.02f, 0.015f, 0.05f, 0.08f);
+            darkGo.GetComponent<Image>().raycastTarget = false;
         }
 
         // Header bar (fixed top 8%)
@@ -231,6 +263,9 @@ public partial class CanvasUIManager
         hhl.childForceExpandWidth = false; hhl.childForceExpandHeight = false;
         hhl.childControlWidth = true; hhl.childControlHeight = true;
         hhl.spacing = 8;
+
+        // Header 底部渐变条（极薄暗色向下淡出）
+        GradientSeparator(header.transform, height: 1f, accentWidth: 0.35f, accent: titleColor);
 
         if (!string.IsNullOrEmpty(titleIcon))
         {
@@ -248,13 +283,23 @@ public partial class CanvasUIManager
                 UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(header.GetComponent<RectTransform>());
                 wrapRT.sizeDelta = new Vector2(40, 40); // 兜底
                 BuildAspectIcon(icoWrap.transform, iconTex, 0, 1); // cover, 0 padding
+
+                // 图标外层发光描边
+                var iconGlow = icoWrap.AddComponent<Outline>();
+                iconGlow.effectColor = new Color(titleColor.r, titleColor.g, titleColor.b, 0.4f);
+                iconGlow.effectDistance = new Vector2(1, 1);
             }
         }
 
+        // 标题：保持 TxtGo 默认的黑色锐利 Outline (清晰度关键!)，只额外加一层极淡柔发光
         var titleTxt = TxtGo(header.transform, title, 22, titleColor);
         titleTxt.fontStyle = FontStyle.Bold;
         titleTxt.alignment = TextAnchor.MiddleLeft;
         titleTxt.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
+        // 只加一层极淡 accent 柔发光 — 装饰效果，不影响轮廓锐度
+        var glow = titleTxt.gameObject.AddComponent<Outline>();
+        glow.effectColor = new Color(titleColor.r, titleColor.g, titleColor.b, 0.08f);
+        glow.effectDistance = new Vector2(4, 4);
 
         var closeGo = new GameObject("X", typeof(RectTransform), typeof(Image), typeof(Button), typeof(Outline), typeof(Outline));
         closeGo.transform.SetParent(header.transform, false);
@@ -296,19 +341,17 @@ public partial class CanvasUIManager
         closeBtn.onClick.AddListener(() => StartCoroutine(CloseOverlayAnimated(panel)));
 
         var closeShadow = closeGo.AddComponent<Shadow>();
-        closeShadow.effectColor = new Color(0.5f, 0f, 0f, 0.35f);
+        closeShadow.effectColor = new Color(0.3f, 0.05f, 0.08f, 0.15f);
         closeShadow.effectDistance = new Vector2(1, -1);
 
         var closeFeedback = closeGo.AddComponent<ButtonPressFeedback>();
         closeFeedback.SetCloseButtonStyle(true);
 
-        // Separator line under header
-        var sepGo = new GameObject("HSep", typeof(RectTransform), typeof(Image));
-        sepGo.transform.SetParent(root, false);
+        // Separator line under header — 中间 accent 亮色, 两端淡出
+        var sepGo = GradientSeparator(root, height: 1f, accentWidth: 0.5f, accent: titleColor);
         var sepRT = sepGo.GetComponent<RectTransform>();
-        sepRT.anchorMin = new Vector2(0.05f, 0.915f); sepRT.anchorMax = new Vector2(0.95f, 0.917f);
+        sepRT.anchorMin = new Vector2(0.06f, 0.915f); sepRT.anchorMax = new Vector2(0.94f, 0.917f);
         sepRT.offsetMin = Vector2.zero; sepRT.offsetMax = Vector2.zero;
-        sepGo.GetComponent<Image>().color = new Color(0f, 1f, 0.816f, 0.2f);
 
         // Scrollable content area (92% of screen)
         var scrollGo = new GameObject("Scroll", typeof(RectTransform), typeof(ScrollRect));

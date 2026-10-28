@@ -256,21 +256,28 @@ public partial class CanvasUIManager
         csf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
         scroll.content = contentRT;
 
-        // ── Section 1: Title area (compact, upper zone) ──
-        Spacer(contentVL, 60);
+        // ── Section 1: Title area — 发光主标题 + 渐变分隔线 ──
+        Spacer(contentVL, 40);
 
-        var titleTxt = Txt(contentVL, LocalizationData.T("你 也 是 我"), 22, new Color(Cyan.r, Cyan.g, Cyan.b, 0.6f), 28);
+        var titleTxt = Txt(contentVL, LocalizationData.T("你 也 是 我"), 28, new Color(Cyan.r, Cyan.g, Cyan.b, 0.85f), 36);
         titleTxt.GetComponent<Text>().fontStyle = FontStyle.Bold;
         titleTxt.GetComponent<Text>().alignment = TextAnchor.MiddleCenter;
+        // 保留默认黑色锐利 Outline，只加一层极淡 accent 柔发光 (4px, alpha 0.15)
+        var gl = titleTxt.gameObject.AddComponent<Outline>();
+        gl.effectColor = new Color(Cyan.r, Cyan.g, Cyan.b, 0.15f);
+        gl.effectDistance = new Vector2(4, 4);
 
-        Spacer(contentVL, 4);
-        var subTxt = Txt(contentVL, "YOU ARE ALSO ME", 11, new Color(0.45f, 0.42f, 0.55f, 0.7f), 18);
+        Spacer(contentVL, 6);
+        var subTxt = Txt(contentVL, "YOU ARE ALSO ME", 10, new Color(0.45f, 0.42f, 0.55f, 0.65f), 16);
         subTxt.GetComponent<Text>().alignment = TextAnchor.MiddleCenter;
 
-        // ── Section 2: Central hero breathing room ──
-        Spacer(contentVL, 120);
+        // 发光渐变分隔线
+        var hlSep = GradientSeparator(contentGo.transform, height: 1.5f, accentWidth: 0.45f, accent: Cyan);
+        var hlSepLE = hlSep.AddComponent<LayoutElement>();
+        hlSepLE.preferredHeight = 8; hlSepLE.flexibleHeight = 0;
 
-        Spacer(contentVL, 18);
+        // ── Section 2: Central hero breathing room — 用发光装饰填充空洞 ──
+        Spacer(contentVL, 40);
 
         // ── Section 4: Iteration summary card + action buttons ──
         _menuContinueSpacer = new GameObject("ContinueGroup", typeof(RectTransform), typeof(VerticalLayoutGroup));
@@ -875,16 +882,13 @@ public partial class CanvasUIManager
 
     void BuildMenuLastRunCard(Transform parent)
     {
-        var card = new GameObject("LastRunCard", typeof(RectTransform), typeof(Image));
-        card.transform.SetParent(parent, false);
-        var cardLE = card.AddComponent<LayoutElement>();
-        cardLE.preferredHeight = 110;
-        var cardImg = card.GetComponent<Image>();
-        cardImg.color = new Color(0.06f, 0.05f, 0.12f, 0.6f);
-
-        var outline = card.AddComponent<Outline>();
-        outline.effectColor = new Color(Cyan.r, Cyan.g, Cyan.b, 0.15f);
-        outline.effectDistance = new Vector2(1, 1);
+        // 增强卡片：渐变底 + 双层发光描边 + 顶部高光 + 立体阴影
+        var (card, cardImg, _, _) = EnhancedCardGo(parent,
+            baseColor: new Color(0.08f, 0.06f, 0.14f, 0.95f),
+            accent: Cyan,
+            height: 110f,
+            cardName: "LastRunCard");
+        cardImg.raycastTarget = true;
 
         var innerVL = new GameObject("Inner", typeof(RectTransform), typeof(VerticalLayoutGroup));
         innerVL.transform.SetParent(card.transform, false);
@@ -941,14 +945,18 @@ public partial class CanvasUIManager
         _menuLastRunPoll.fontStyle = FontStyle.Bold;
         _menuLastRunPoll.gameObject.AddComponent<LayoutElement>().preferredWidth = 30;
 
-        // Poll bar background
-        var barBg = new GameObject("BarBg", typeof(RectTransform), typeof(Image), typeof(LayoutElement));
+        // Poll bar background (加深 + 边框描边)
+        var barBg = new GameObject("BarBg", typeof(RectTransform), typeof(Image), typeof(LayoutElement), typeof(Outline));
         barBg.transform.SetParent(pollRow.transform, false);
-        barBg.GetComponent<Image>().color = new Color(0.1f, 0.08f, 0.16f, 0.8f);
+        barBg.GetComponent<Image>().color = new Color(0.08f, 0.06f, 0.14f, 0.95f);
         barBg.GetComponent<LayoutElement>().flexibleWidth = 1;
-        barBg.GetComponent<LayoutElement>().preferredHeight = 6;
+        barBg.GetComponent<LayoutElement>().preferredHeight = 8;
+        var barBgOl = barBg.GetComponent<Outline>();
+        barBgOl.effectColor = new Color(Cyan.r, Cyan.g, Cyan.b, 0.12f);
+        barBgOl.effectDistance = new Vector2(1, 1);
 
-        var barFill = new GameObject("BarFill", typeof(RectTransform), typeof(Image));
+        // 填充条 + 发光效果
+        var barFill = new GameObject("BarFill", typeof(RectTransform), typeof(Image), typeof(Outline));
         barFill.transform.SetParent(barBg.transform, false);
         _menuPollBar = barFill.GetComponent<Image>();
         _menuPollBar.color = Cyan;
@@ -956,9 +964,21 @@ public partial class CanvasUIManager
         bfRT.anchorMin = Vector2.zero;
         bfRT.anchorMax = new Vector2(0.09f, 1);
         bfRT.offsetMin = Vector2.zero; bfRT.offsetMax = Vector2.zero;
+        // 填充条发光
+        var fillGlow = barFill.GetComponent<Outline>();
+        fillGlow.effectColor = new Color(Cyan.r, Cyan.g, Cyan.b, 0.5f);
+        fillGlow.effectDistance = new Vector2(1, 1);
 
+        // LastRunCard 点击反馈 + 悬停发光
         var btn = card.AddComponent<Button>();
         btn.targetGraphic = cardImg;
+        btn.transition = Selectable.Transition.ColorTint;
+        var btnCols = btn.colors;
+        btnCols.normalColor = Color.white;
+        btnCols.highlightedColor = new Color(1.12f, 1.12f, 1.12f, 1f); // 略亮
+        btnCols.pressedColor = new Color(0.88f, 0.88f, 0.88f, 1f);
+        btn.colors = btnCols;
+        card.AddComponent<ButtonPressFeedback>();
         btn.onClick.AddListener(() => {
             if (SaveSystem.Instance != null && SaveSystem.Instance.GetSaveInfo(0) != null)
                 GameManager.Instance?.LoadGame(0);
@@ -976,14 +996,7 @@ public partial class CanvasUIManager
         btnImg.color = bgColor;
         btnImg.raycastTarget = true;
 
-        var ol = btnGo.AddComponent<Outline>();
-        ol.effectColor = filled ? new Color(0.4f, 0.35f, 0.55f, 0.35f) : ParasiteTowerArtOptimization.UIPolish.ButtonStyle.NormalBorder;
-        ol.effectDistance = new Vector2(1, 1);
-
-        var shadow = btnGo.AddComponent<Shadow>();
-        shadow.effectColor = new Color(0, 0, 0, 0.36f);
-        shadow.effectDistance = new Vector2(0, -2);
-
+        // 文字层（先创建，EnhanceButton 会处理 Outline）
         var txtGo = new GameObject("T", typeof(RectTransform), typeof(Text), typeof(Outline));
         txtGo.transform.SetParent(btnGo.transform, false);
         Stretch(txtGo);
@@ -995,10 +1008,12 @@ public partial class CanvasUIManager
         txt.alignment = TextAnchor.MiddleCenter;
         txt.text = label;
         txt.raycastTarget = false;
-
         var textOl = txtGo.GetComponent<Outline>();
         textOl.effectColor = new Color(0, 0, 0, 0.45f);
         textOl.effectDistance = new Vector2(1, 1);
+
+        // 按钮视觉增强：渐变底 + 顶部高光 + 双层描边 + 立体阴影
+        EnhanceButton(btnGo, textColor, bgColor);
 
         var btn = btnGo.GetComponent<Button>();
         btn.targetGraphic = btnImg;
@@ -1189,7 +1204,7 @@ public partial class CanvasUIManager
         btn.transform.SetParent(container.transform, false);
         btn.GetComponent<Image>().color = new Color(0.07f, 0.05f, 0.12f, 0.55f);
         var btnOutline = btn.GetComponent<Outline>();
-        btnOutline.effectColor = new Color(col.r, col.g, col.b, 0.25f);
+        btnOutline.effectColor = new Color(col.r, col.g, col.b, 0.12f);
         btnOutline.effectDistance = new Vector2(UIDesignTokens.Effect.OutlineNormal, UIDesignTokens.Effect.OutlineNormal);
 
         // 添加内层发光边框

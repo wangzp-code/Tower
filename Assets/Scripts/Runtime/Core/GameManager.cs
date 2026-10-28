@@ -263,6 +263,10 @@ public class GameManager : SingletonBase<GameManager>
         CurrentFloor = 1;
         IsNewGame = true;
 
+        // Bug#3 修复: 新 run 开始时重置污染阈值触发标志
+        // 因为 PollutionThresholdSystem 是 DontDestroyOnLoad, 旧 run 的 flag 会残留
+        PollutionThresholdSystem.Instance?.ResetTriggers();
+
         ChangeState(GameState.Playing);
         ShowGameScreen();
 
@@ -477,6 +481,10 @@ public class GameManager : SingletonBase<GameManager>
         Player.baseAttack += altarAtk;
         Player.formSlots += altarFormSlot;
         Player.evolutionPoints += altarEvoRate * 10;
+
+        // 🧬 新 run 重置拼装系统 — 清空所有器官 + 属性
+        BioAssemblySystem.Instance?.ClearAll();
+        PollutionThresholdSystem.Instance?.ResetTriggers();
     }
 
     private GameMode ParseGameMode(string mode)

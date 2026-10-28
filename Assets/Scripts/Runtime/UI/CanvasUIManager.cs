@@ -20,7 +20,7 @@ public partial class CanvasUIManager : MonoBehaviour
     }
 
     static Font _font;
-    static Font F()
+    public static Font F()
     {
         if (_font != null) return _font;
         _font = ThemeUIFonts.Get(16);
@@ -131,6 +131,9 @@ public partial class CanvasUIManager : MonoBehaviour
     Transform _cFormRow;
     int _lastPlayerHp = -1, _lastEnemyHp = -1;
     float _playerHpDisplay = 1f, _enemyHpDisplay = 1f;
+    Coroutine _pHpFlash, _eHpFlash;
+    Color _pLastHpColor; Color _eLastHpColor;
+    bool _pColorDirty = true, _eColorDirty = true;
     int _lastPlayerAtk = -1, _lastPlayerDef = -1;
     bool _ultPulsing;
     Coroutine _ultPulse;
@@ -156,7 +159,8 @@ public partial class CanvasUIManager : MonoBehaviour
     Vector2 _tutorialProgressBarPos;
 
     // 主色调 - 生物朋克配色 (来自 ParasiteTowerColorScheme)
-    static readonly Color Cyan = ParasiteTowerColorScheme.HealthGreen;
+    static readonly Color Cyan = ParasiteTowerColorScheme.TextPrimary;  // 冷灰白: 按钮文字/Trait/占位符
+    static readonly Color InfoCyan = ParasiteTowerColorScheme.InfoBlue;  // 冷灰蓝: 状态/DEF色
     static readonly Color Mag = ParasiteTowerColorScheme.CriticalRed;
     static readonly Color Purp = ParasiteTowerColorScheme.AbyssPurple;
     static readonly Color Gold = ParasiteTowerColorScheme.AccentGold;
@@ -197,8 +201,8 @@ public partial class CanvasUIManager : MonoBehaviour
     static readonly Color UnlockedCardBg = new Color(0.05f, 0.15f, 0.1f);
     static readonly Color CanUnlockCardBg = new Color(0.18f, 0.14f, 0.08f);
     static readonly Color LockedCardBg = ParasiteTowerColorScheme.UiPanelBg;
-    static readonly Color CyanBorder15 = new Color(ParasiteTowerColorScheme.HealthGreen.r, ParasiteTowerColorScheme.HealthGreen.g, ParasiteTowerColorScheme.HealthGreen.b, 0.15f);
-    static readonly Color CyanBorder25 = new Color(ParasiteTowerColorScheme.HealthGreen.r, ParasiteTowerColorScheme.HealthGreen.g, ParasiteTowerColorScheme.HealthGreen.b, 0.25f);
+    static readonly Color CyanBorder15 = ParasiteTowerColorScheme.GlowBorderDim;
+    static readonly Color CyanBorder25 = ParasiteTowerColorScheme.GlowBorder;
 
     // 间距令牌
     const float SpaceTiny = 4f;
@@ -410,6 +414,9 @@ public partial class CanvasUIManager : MonoBehaviour
             _lastPlayerDef = -1;
             _playerHpDisplay = 1f;
             _enemyHpDisplay = 1f;
+            _pColorDirty = true; _eColorDirty = true;
+            if (_pHpFlash != null) { StopCoroutine(_pHpFlash); _pHpFlash = null; }
+            if (_eHpFlash != null) { StopCoroutine(_eHpFlash); _eHpFlash = null; }
             _ultPulsing = false;
             _lastCombatLogCount = -1;
             if (_ultPulse != null) { StopCoroutine(_ultPulse); _ultPulse = null; }
@@ -1169,22 +1176,43 @@ public partial class CanvasUIManager : MonoBehaviour
             if (Mathf.Abs(_playerHpDisplay - hr) < 0.005f) _playerHpDisplay = hr;
             _cPHpFill.fillAmount=_playerHpDisplay;
             if (_cPHpFill.material != null && _cPHpFill.material.HasProperty("_FillAmount"))
+            {
                 ShaderMaterialManager.Instance?.UpdateHpBarFill(_cPHpFill, _playerHpDisplay);
+                _cPHpFill.color = Color.white; // Shader 忽略此值, 但保持一致
+            }
             else
-                _cPHpFill.color=hr>0.6f?ParasiteTowerColorScheme.HealthGreen:hr>0.3f?ParasiteTowerColorScheme.WarningYellow:ParasiteTowerColorScheme.CriticalRed;
-            if (_lastPlayerHp > 0 && p.hp < _lastPlayerHp)
+            {
+                // 没有 Shader material → 用 Image.color 渲染, 但只在阈值跨限时改, 避免每帧写
+                Color targetColor = hr>0.6f?ParasiteTowerColorScheme.HpFillBaseHigh:hr>0.3f?ParasiteTowerColorScheme.HpFillBaseMid:ParasiteTowerColorScheme.HpFillBaseLow;
+                if (_pColorDirty || targetColor != _pLastHpColor)
+                {
+                    _cPHpFill.color = targetColor;
+                    _pLastHpColor = targetColor;
+                    _pColorDirty = false;
+                }
+            }
+            if (_lastPlayerHp >= 0 && p.hp < _lastPlayerHp)
             {
                 int dmgDelta = _lastPlayerHp - p.hp;
-                StartCoroutine(UIAnimationSystem.Flash(_cPHpFill, Color.white, 0.15f));
-                DamageNumberPool.Instance?.SpawnDamage(dmgDelta, false);
-                ScreenEffectsManager.Instance?.Shake(0.06f, 0.08f);
-                if (_cPCardOutline) StartCoroutine(UIAnimationSystem.DamageShake(_cPCardOutline.transform.parent.GetComponent<RectTransform>(), 0.08f));
+                if (dmgDelta >= 1)
+                {
+                    // 防重入: 停掉上一个 Flash 再开新的
+                    if (_pHpFlash != null) { StopCoroutine(_pHpFlash); _pHpFlash = null; }
+                    _pHpFlash = StartCoroutine(UIAnimationSystem.Flash(_cPHpFill, Color.white, 0.12f, 1));
+                    DamageNumberPool.Instance?.SpawnDamage(dmgDelta, false);
+                    ScreenEffectsManager.Instance?.Shake(0.06f, 0.08f);
+                    if (_cPCardOutline) StartCoroutine(UIAnimationSystem.DamageShake(_cPCardOutline.transform.parent.GetComponent<RectTransform>(), 0.08f));
+                }
             }
-            else if (_lastPlayerHp > 0 && p.hp > _lastPlayerHp)
+            else if (_lastPlayerHp >= 0 && p.hp > _lastPlayerHp)
             {
                 int healDelta = p.hp - _lastPlayerHp;
-                DamageNumberPool.Instance?.SpawnHeal(healDelta);
-                if (_cPHpFill) StartCoroutine(UIAnimationSystem.Flash(_cPHpFill, ParasiteTowerColorScheme.HealthGreen, 0.2f));
+                if (healDelta >= 1)
+                {
+                    DamageNumberPool.Instance?.SpawnHeal(healDelta);
+                    if (_pHpFlash != null) { StopCoroutine(_pHpFlash); _pHpFlash = null; }
+                    _pHpFlash = StartCoroutine(UIAnimationSystem.Flash(_cPHpFill, ParasiteTowerColorScheme.HpFillBaseHigh, 0.15f, 1));
+                }
             }
         }
         _lastPlayerHp = p.hp;
@@ -1292,17 +1320,32 @@ public partial class CanvasUIManager : MonoBehaviour
                 if (Mathf.Abs(_enemyHpDisplay - er) < 0.005f) _enemyHpDisplay = er;
                 _cEHpFill.fillAmount=_enemyHpDisplay;
                 if (_cEHpFill.material != null && _cEHpFill.material.HasProperty("_FillAmount"))
+                {
                     ShaderMaterialManager.Instance?.UpdateHpBarFill(_cEHpFill, _enemyHpDisplay);
+                    _cEHpFill.color = Color.white;
+                }
                 else
-                    _cEHpFill.color=er>0.6f?new Color(0.9f,0.2f,0.2f):er>0.3f?ParasiteTowerColorScheme.DangerOrange:ParasiteTowerColorScheme.CriticalRed;
-                if (_lastEnemyHp > 0 && e.hp < _lastEnemyHp)
+                {
+                    Color targetColor = er>0.6f?new Color(0.9f,0.2f,0.2f):er>0.3f?ParasiteTowerColorScheme.DangerOrange:ParasiteTowerColorScheme.CriticalRed;
+                    if (_eColorDirty || targetColor != _eLastHpColor)
+                    {
+                        _cEHpFill.color = targetColor;
+                        _eLastHpColor = targetColor;
+                        _eColorDirty = false;
+                    }
+                }
+                if (_lastEnemyHp >= 0 && e.hp < _lastEnemyHp)
                 {
                     int eDmgDelta = _lastEnemyHp - e.hp;
-                    StartCoroutine(UIAnimationSystem.Flash(_cEHpFill, Color.white, 0.15f));
-                    var ecRT = _cEHpFill.transform.parent.GetComponent<RectTransform>();
-                    if (ecRT) StartCoroutine(UIAnimationSystem.DamageShake(ecRT, 0.1f));
-                    DamageNumberPool.Instance?.SpawnDamage(eDmgDelta, eDmgDelta > 20);
-                    ScreenEffectsManager.Instance?.Shake(0.1f, 0.1f);
+                    if (eDmgDelta >= 1)
+                    {
+                        if (_eHpFlash != null) { StopCoroutine(_eHpFlash); _eHpFlash = null; }
+                        _eHpFlash = StartCoroutine(UIAnimationSystem.Flash(_cEHpFill, Color.white, 0.12f, 1));
+                        var ecRT = _cEHpFill.transform.parent.GetComponent<RectTransform>();
+                        if (ecRT) StartCoroutine(UIAnimationSystem.DamageShake(ecRT, 0.1f));
+                        DamageNumberPool.Instance?.SpawnDamage(eDmgDelta, eDmgDelta > 20);
+                        ScreenEffectsManager.Instance?.Shake(0.1f, 0.1f);
+                    }
                 }
             }
             _lastEnemyHp = e.hp;
@@ -1321,7 +1364,7 @@ public partial class CanvasUIManager : MonoBehaviour
             // Possess rate — 颜色分级
             float possRate = gs.CalculatePossessChance(e);
             ST(_cRate, $"{Mathf.RoundToInt(possRate*100)}%");
-            if (_cRate) _cRate.color = possRate>=0.6f?ParasiteTowerColorScheme.HealthGreen:possRate>=0.3f?ParasiteTowerColorScheme.WarningYellow:ParasiteTowerColorScheme.CriticalRed;
+            if (_cRate) _cRate.color = possRate>=0.6f?ParasiteTowerColorScheme.HpFillBaseHigh:possRate>=0.3f?ParasiteTowerColorScheme.HpFillBaseMid:ParasiteTowerColorScheme.HpFillBaseLow;
             if(_cPossFill)
             {
                 _cPossFill.fillAmount = Mathf.Clamp01(possRate);
@@ -1447,7 +1490,7 @@ public partial class CanvasUIManager : MonoBehaviour
                 pollutionTierInfo = $" [{bonusStr}]";
             }
         }
-        if (_cBtmHud) { _cBtmHud.supportRichText = true; int ba = p.attack + Mathf.CeilToInt(p.attackBonus); int bd = p.defense + Mathf.CeilToInt(p.defenseBonus); string bas = p.attackBonus > 0 ? $"{ba}(+{Mathf.CeilToInt(p.attackBonus)})" : $"{p.attack}"; string bds = p.defenseBonus > 0 ? $"{bd}(+{Mathf.CeilToInt(p.defenseBonus)})" : $"{p.defense}"; _cBtmHud.text = $"<color=#{ColorUtility.ToHtmlStringRGB(ParasiteTowerColorScheme.DangerOrange)}>⚔{bas}</color> <color=#{ColorUtility.ToHtmlStringRGB(ParasiteTowerColorScheme.InfoBlue)}>◆{bds}</color> <color=#{ColorUtility.ToHtmlStringRGB(ParasiteTowerColorScheme.HealthGreen)}>EP:{p.evolutionPoints}</color> <color=#{ColorUtility.ToHtmlStringRGB(Purp)}>◇{gs.SkillFragments.Count}</color> <color=#{ColorUtility.ToHtmlStringRGB(ParasiteTowerColorScheme.GetPollutionColor(p.pollution/100f))}>☢{p.pollution:F0}%{pollutionTierInfo}</color>{resonanceStr}"; }
+        if (_cBtmHud) { _cBtmHud.supportRichText = true; int ba = p.attack + Mathf.CeilToInt(p.attackBonus); int bd = p.defense + Mathf.CeilToInt(p.defenseBonus); string bas = p.attackBonus > 0 ? $"{ba}(+{Mathf.CeilToInt(p.attackBonus)})" : $"{p.attack}"; string bds = p.defenseBonus > 0 ? $"{bd}(+{Mathf.CeilToInt(p.defenseBonus)})" : $"{p.defense}"; _cBtmHud.text = $"<color=#{ColorUtility.ToHtmlStringRGB(ParasiteTowerColorScheme.DangerOrange)}>⚔{bas}</color> <color=#{ColorUtility.ToHtmlStringRGB(ParasiteTowerColorScheme.InfoBlue)}>◆{bds}</color> <color=#{ColorUtility.ToHtmlStringRGB(ParasiteTowerColorScheme.TextPrimary)}>EP:{p.evolutionPoints}</color> <color=#{ColorUtility.ToHtmlStringRGB(Purp)}>◇{gs.SkillFragments.Count}</color> <color=#{ColorUtility.ToHtmlStringRGB(ParasiteTowerColorScheme.GetPollutionColor(p.pollution/100f))}>☢{p.pollution:F0}%{pollutionTierInfo}</color>{resonanceStr}"; }
 
         // 战斗面板污染特效 — 与 ScreenEffectsManager 全局特效形成互补
         // 全局特效处理全屏叠加色、暗角、RGB分离、扫描线、Glitch
@@ -2786,7 +2829,7 @@ public partial class CanvasUIManager : MonoBehaviour
         ST(_rptHost, $"{rpt.longestHost}（{hostMins*60+hostSecs}秒）");
 
         ST(_rptPollution, $"{rpt.maxPollution:F0}%");
-        if (_rptPollution) _rptPollution.color = rpt.maxPollution >= 80 ? Mag : rpt.maxPollution >= 50 ? Gold : Cyan;
+        if (_rptPollution) _rptPollution.color = rpt.maxPollution >= 80 ? Mag : rpt.maxPollution >= 50 ? Gold : InfoCyan;
 
         ST(_rptForm, rpt.finalForm);
 
@@ -3146,6 +3189,162 @@ public partial class CanvasUIManager : MonoBehaviour
         return go;
     }
 
+    // ═══════════════════════════════════════════════════════════
+    // 视觉增强基元 — 生物朋克质感升级
+    // ═══════════════════════════════════════════════════════════
+
+    /// <summary>渐变矩形：用 RawImage + MakeGradientTex 绘制垂直渐变。</summary>
+    GameObject GradientRect(Transform parent, string name,
+        Vector2 anchorMin, Vector2 anchorMax, Vector2 offsetMin, Vector2 offsetMax,
+        Color top, Color bottom, bool raycast = false)
+    {
+        var go = new GameObject(name, typeof(RectTransform), typeof(RawImage));
+        go.transform.SetParent(parent, false);
+        var rt = go.GetComponent<RectTransform>();
+        rt.anchorMin = anchorMin; rt.anchorMax = anchorMax;
+        rt.offsetMin = offsetMin; rt.offsetMax = offsetMax;
+        var ri = go.GetComponent<RawImage>();
+        ri.texture = MakeGradientTex(64, top, bottom);
+        ri.color = Color.white;
+        ri.raycastTarget = raycast;
+        return go;
+    }
+
+    /// <summary>增强卡片：底色 + 微妙垂直渐变 + 发光描边 + 顶部高光带 + 右下立体阴影。</summary>
+    (GameObject root, Image baseImg, Outline glowOl, Outline edgeOl) EnhancedCardGo(
+        Transform parent, Color baseColor, Color accent, float height,
+        string cardName = "EnhCard")
+    {
+        // 底托：纯色 + 极暗半透 — 让底图透出
+        var baseGo = new GameObject(cardName, typeof(RectTransform), typeof(Image));
+        baseGo.transform.SetParent(parent, false);
+        var baseImg = baseGo.GetComponent<Image>();
+        baseImg.color = new Color(baseColor.r, baseColor.g, baseColor.b, Mathf.Max(baseColor.a, 0.82f));
+        baseImg.raycastTarget = false;
+        baseGo.AddComponent<LayoutElement>().preferredHeight = height;
+
+        // 渐变层：极暗对比（底部比顶部亮一点点，增加体积感）
+        var gradTex = MakeGradientTex(64,
+            new Color(baseColor.r * 0.55f, baseColor.g * 0.55f, baseColor.b * 0.55f, 0.55f),
+            new Color(baseColor.r * 1.05f, baseColor.g * 1.05f, baseColor.b * 1.05f, 0.12f));
+        var gradGo = new GameObject("Grad", typeof(RectTransform), typeof(RawImage));
+        gradGo.transform.SetParent(baseGo.transform, false);
+        Stretch(gradGo);
+        gradGo.GetComponent<RawImage>().texture = gradTex;
+        gradGo.GetComponent<RawImage>().raycastTarget = false;
+
+        // 顶部高光带 — 极淡（alpha 0.12）
+        var topHL = GradientRect(baseGo.transform, "TopHL",
+            new Vector2(0, 1), new Vector2(1, 1), new Vector2(8, -2), new Vector2(-8, 0),
+            new Color(accent.r, accent.g, accent.b, 0.12f),
+            new Color(accent.r, accent.g, accent.b, 0f), false);
+
+        // 双层描边：
+        // 内层黑边 — 定义锐利轮廓
+        var edgeOl = baseGo.AddComponent<Outline>();
+        edgeOl.effectColor = new Color(0, 0, 0, 0.42f);
+        edgeOl.effectDistance = new Vector2(1, 1);
+
+        // 外层 accent 发光 — 极淡呼吸感
+        var glowOl = baseGo.AddComponent<Outline>();
+        glowOl.effectColor = new Color(accent.r, accent.g, accent.b, 0.10f);
+        glowOl.effectDistance = new Vector2(2, 2);
+
+        // 立体阴影（右下偏移，极弱）
+        var sh = baseGo.AddComponent<Shadow>();
+        sh.effectColor = new Color(0, 0, 0, 0.22f);
+        sh.effectDistance = new Vector2(2, -2);
+
+        return (baseGo, baseImg, glowOl, edgeOl);
+    }
+
+    /// <summary>StylizedHeader: 标题 — 保持默认黑 Outline 清晰度 + 加一层极淡柔发光。</summary>
+    void StylizedHeader(Transform parent, string title, int fontSize, Color accent, bool centered = true)
+    {
+        var titleTxt = TxtGo(parent, title, fontSize, accent);
+        titleTxt.fontStyle = FontStyle.Bold;
+        titleTxt.alignment = centered ? TextAnchor.MiddleCenter : TextAnchor.MiddleLeft;
+        // 只额外加一层极淡柔发光（alpha 0.08 距离 4px）
+        var glow = titleTxt.gameObject.AddComponent<Outline>();
+        glow.effectColor = new Color(accent.r, accent.g, accent.b, 0.08f);
+        glow.effectDistance = new Vector2(4, 4);
+    }
+
+    /// <summary>渐变分隔线：中间极淡 accent，两端淡出透明。</summary>
+    GameObject GradientSeparator(Transform parent, float height = 1f, float accentWidth = 0.4f,
+        Color? accent = null)
+    {
+        Color c = accent ?? ParasiteTowerColorScheme.GlowAccent;
+        var go = new GameObject("GradSep", typeof(RectTransform), typeof(RawImage));
+        go.transform.SetParent(parent, false);
+        var rt = go.GetComponent<RectTransform>();
+        rt.anchorMin = new Vector2(0.08f, 0.5f);
+        rt.anchorMax = new Vector2(0.92f, 0.5f);
+        rt.pivot = new Vector2(0.5f, 0.5f);
+        rt.sizeDelta = new Vector2(0, height);
+        var ri = go.GetComponent<RawImage>();
+        ri.color = Color.white;
+        ri.raycastTarget = false;
+
+        // 水平渐变: 左透明 → accent(极淡) → 透明
+        var w = 128;
+        var tex = new Texture2D(w, 1, TextureFormat.ARGB32, false);
+        tex.wrapMode = TextureWrapMode.Clamp;
+        float a = Mathf.Clamp01(accentWidth);
+        for (int x = 0; x < w; x++)
+        {
+            float dist = Mathf.Abs((float)x / w - 0.5f);
+            float alpha = dist < a / 2f ? 1f : Mathf.Clamp01(1f - (dist - a / 2f) / (0.5f - a / 2f));
+            tex.SetPixel(x, 0, new Color(c.r, c.g, c.b, alpha * 0.12f));
+        }
+        tex.Apply();
+        ri.texture = tex;
+        return go;
+    }
+
+    /// <summary>按钮增强：渐变底 + 顶部高光(极淡) + 双层描边(极弱发光)。</summary>
+    void EnhanceButton(GameObject btnGo, Color accent, Color baseColor)
+    {
+        var baseImg = btnGo.GetComponent<Image>();
+        if (baseImg == null) return;
+        var rt = btnGo.GetComponent<RectTransform>();
+        bool raycast = baseImg.raycastTarget;
+        baseImg.raycastTarget = false; // 渐变层接管视觉，原 Image 留作 targetGraphic 色源
+
+        // 渐变底（底部稍亮，极暗对比）
+        var gradGo = new GameObject("Grad", typeof(RectTransform), typeof(RawImage));
+        gradGo.transform.SetParent(btnGo.transform, false);
+        gradGo.transform.SetAsFirstSibling();
+        Stretch(gradGo);
+        var tex = MakeGradientTex(64,
+            new Color(baseColor.r * 0.55f, baseColor.g * 0.55f, baseColor.b * 0.55f, 1f),
+            new Color(baseColor.r * 1.08f, baseColor.g * 1.08f, baseColor.b * 1.08f, 0.82f));
+        gradGo.GetComponent<RawImage>().texture = tex;
+        gradGo.GetComponent<RawImage>().raycastTarget = false;
+
+        // 顶部高光带 — 极淡（alpha 0.10）
+        var topHL = GradientRect(btnGo.transform, "TopHL",
+            new Vector2(0, 1), new Vector2(1, 1), new Vector2(6, -1), new Vector2(-6, 0),
+            new Color(accent.r, accent.g, accent.b, 0.10f),
+            new Color(accent.r, accent.g, accent.b, 0f), false);
+        topHL.transform.SetAsLastSibling();
+
+        // 双层描边：
+        // 移除旧 Outline
+        var oldOLs = btnGo.GetComponents<Outline>();
+        foreach (var ol in oldOLs) Destroy(ol);
+        // 内层黑边（锐利轮廓）
+        var edge = btnGo.AddComponent<Outline>();
+        edge.effectColor = new Color(0, 0, 0, 0.42f);
+        edge.effectDistance = new Vector2(1, 1);
+        // 外层 accent 发光（极淡呼吸感）
+        var glow = btnGo.AddComponent<Outline>();
+        glow.effectColor = new Color(accent.r, accent.g, accent.b, 0.12f);
+        glow.effectDistance = new Vector2(2, 2);
+
+        baseImg.raycastTarget = raycast;
+    }
+
     Text TxtGo(Transform parent, string text, int size, Color col)
     {
         var go = new GameObject("T", typeof(RectTransform), typeof(Text), typeof(Shadow));
@@ -3481,15 +3680,12 @@ public partial class CanvasUIManager : MonoBehaviour
     // 主按钮：深青背景 + Cyan 文字 + outline 发光
     GameObject PrimaryBtn(Transform parent, string label, int fontSize = 16, int height = 56)
     {
-        var go = new GameObject("PriBtn", typeof(RectTransform), typeof(Image), typeof(Button), typeof(Outline), typeof(LayoutElement));
+        var go = new GameObject("PriBtn", typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
         go.transform.SetParent(parent, false);
         go.GetComponent<LayoutElement>().preferredHeight = height;
         var img = go.GetComponent<Image>();
         img.color = new Color(0.06f, 0.18f, 0.15f, 0.95f);
         img.raycastTarget = true;
-        var ol = go.GetComponent<Outline>();
-        ol.effectColor = ParasiteTowerArtOptimization.UIPolish.ButtonStyle.NormalBorder;
-        ol.effectDistance = new Vector2(1, 1);
         var btn = go.GetComponent<Button>();
         btn.targetGraphic = img;
         var cb = btn.colors;
@@ -3498,7 +3694,8 @@ public partial class CanvasUIManager : MonoBehaviour
         cb.pressedColor = new Color(0.04f, 0.12f, 0.10f, 1f);
         cb.disabledColor = new Color(0.06f, 0.06f, 0.08f, 0.6f);
         btn.colors = cb;
-        go.AddComponent<Shadow>().effectColor = new Color(0, 0, 0, 0.3f);
+        // 视觉增强：渐变底 + 顶部高光 + 双层描边
+        EnhanceButton(go, Cyan, img.color);
         go.AddComponent<ButtonPressFeedback>();
         var txt = TxtGo(go.transform, label, fontSize, Cyan);
         txt.fontStyle = FontStyle.Bold;
@@ -3510,15 +3707,12 @@ public partial class CanvasUIManager : MonoBehaviour
     // 次按钮：透明背景 + accent 色 outline
     GameObject SecondaryBtn(Transform parent, string label, Color accent, int fontSize = 14, int height = 44)
     {
-        var go = new GameObject("SecBtn", typeof(RectTransform), typeof(Image), typeof(Button), typeof(Outline), typeof(LayoutElement));
+        var go = new GameObject("SecBtn", typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
         go.transform.SetParent(parent, false);
         go.GetComponent<LayoutElement>().preferredHeight = height;
         var img = go.GetComponent<Image>();
         img.color = new Color(0.08f, 0.06f, 0.12f, 0.35f);
         img.raycastTarget = true;
-        var ol = go.GetComponent<Outline>();
-        ol.effectColor = new Color(accent.r, accent.g, accent.b, 0.45f);
-        ol.effectDistance = new Vector2(1, 1);
         var btn = go.GetComponent<Button>();
         btn.targetGraphic = img;
         var cb = btn.colors;
@@ -3526,7 +3720,7 @@ public partial class CanvasUIManager : MonoBehaviour
         cb.highlightedColor = new Color(accent.r * 0.18f, accent.g * 0.18f, accent.b * 0.18f, 0.65f);
         cb.pressedColor = new Color(0.04f, 0.04f, 0.06f, 0.95f);
         btn.colors = cb;
-        go.AddComponent<Shadow>().effectColor = new Color(0, 0, 0, 0.22f);
+        EnhanceButton(go, accent, img.color);
         go.AddComponent<ButtonPressFeedback>();
         var txt = TxtGo(go.transform, label, fontSize, accent);
         txt.alignment = TextAnchor.MiddleCenter;
@@ -3537,15 +3731,12 @@ public partial class CanvasUIManager : MonoBehaviour
     // 危险按钮：暗红背景 + SoftRed 文字
     GameObject DangerBtn(Transform parent, string label, int fontSize = 14, int height = 44)
     {
-        var go = new GameObject("DanBtn", typeof(RectTransform), typeof(Image), typeof(Button), typeof(Outline), typeof(LayoutElement));
+        var go = new GameObject("DanBtn", typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
         go.transform.SetParent(parent, false);
         go.GetComponent<LayoutElement>().preferredHeight = height;
         var img = go.GetComponent<Image>();
         img.color = new Color(0.15f, 0.05f, 0.05f, 0.9f);
         img.raycastTarget = true;
-        var ol = go.GetComponent<Outline>();
-        ol.effectColor = new Color(1f, 0.3f, 0.3f, 0.35f);
-        ol.effectDistance = new Vector2(1, 1);
         var btn = go.GetComponent<Button>();
         btn.targetGraphic = img;
         var cb = btn.colors;
@@ -3553,7 +3744,7 @@ public partial class CanvasUIManager : MonoBehaviour
         cb.highlightedColor = new Color(0.24f, 0.09f, 0.09f, 1f);
         cb.pressedColor = new Color(0.10f, 0.03f, 0.03f, 1f);
         btn.colors = cb;
-        go.AddComponent<Shadow>().effectColor = new Color(0, 0, 0, 0.26f);
+        EnhanceButton(go, SoftRed, img.color);
         go.AddComponent<ButtonPressFeedback>();
         var txt = TxtGo(go.transform, label, fontSize, SoftRed);
         txt.alignment = TextAnchor.MiddleCenter;
