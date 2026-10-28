@@ -173,103 +173,139 @@ public class OrganSelectPanel : MonoBehaviour
         ovImg.color = new Color(0, 0, 0, 0.6f);
         _overlay = ovGo;
 
-        // 面板背景 — 用 anchor 占 overlay 的 88% 宽 + 78% 高, 确保任何屏幕都不溢出
+        // ===============================================
+        // 面板新布局 (0.05-0.92 纵向, 留出系统安全区)
+        // 按 referenceResolution 1080×1920 的比例:
+        //   Panel   : anchor (0.06, 0.05) → (0.94, 0.92)   ≈ 宽 972, 高 1670
+        //   Header  : y=0.85 → 0.92 (标题区 ~117px)
+        //   Grid    : y=0.44 → 0.85 (2x2卡片 ~685px)
+        //   SlotRow : y=0.23 → 0.44 (5槽 BIG ~351px)
+        //   Btns    : y=0.06 → 0.23 (按钮 + hint ~284px)
+        // ===============================================
+
+        // 面板背景
         var panelGo = new GameObject("Panel", typeof(RectTransform), typeof(Image));
         panelGo.transform.SetParent(ovGo.transform, false);
         var panelRT = panelGo.GetComponent<RectTransform>();
-        panelRT.anchorMin = new Vector2(0.06f, 0.11f);
-        panelRT.anchorMax = new Vector2(0.94f, 0.89f);
+        panelRT.anchorMin = new Vector2(0.06f, 0.05f);
+        panelRT.anchorMax = new Vector2(0.94f, 0.92f);
         panelRT.offsetMin = Vector2.zero;
         panelRT.offsetMax = Vector2.zero;
         var panelImg = panelGo.GetComponent<Image>();
         panelImg.color = panelBg;
         AddOutline(panelGo, new Color(0.3f, 0.7f, 1f, 0.25f));
 
-        // 标题
+        // ===== Header 区 (0.85 → 0.92) =====
         var titleGo = new GameObject("Title", typeof(RectTransform));
         titleGo.transform.SetParent(panelGo.transform, false);
         var titleRT = titleGo.GetComponent<RectTransform>();
-        titleRT.anchorMin = titleRT.anchorMax = new Vector2(0.5f, 1f);
-        titleRT.pivot = new Vector2(0.5f, 1f);
-        titleRT.anchoredPosition = new Vector2(0, -40);
-        titleRT.sizeDelta = new Vector2(-20, 64);
-        var titleTxt = MakeText(titleGo.transform, $"🧬 从 <color={ColorHex(accentGreen)}>{_monsterName}</color> 身上拆器官", 36, Color.white, _font);
+        titleRT.anchorMin = new Vector2(0.02f, 0.85f);
+        titleRT.anchorMax = new Vector2(0.98f, 0.92f);
+        titleRT.offsetMin = Vector2.zero; titleRT.offsetMax = Vector2.zero;
+        var titleHLG = titleGo.AddComponent<HorizontalLayoutGroup>();
+        titleHLG.spacing = 12;
+        titleHLG.childAlignment = TextAnchor.MiddleLeft;
+        titleHLG.childControlWidth = true;
+        titleHLG.childControlHeight = true;
+        titleHLG.childForceExpandWidth = true;
+        titleHLG.childForceExpandHeight = true;
+
+        var titleTxt = MakeText(titleGo.transform, $"🧬 从 <color={ColorHex(accentGreen)}>{_monsterName}</color> 身上拆器官", 34, Color.white, _font);
+        titleTxt.alignment = TextAnchor.MiddleLeft;
         AddShadow(titleTxt, new Color(0, 0, 0, 0.6f), new Vector2(2, -2));
 
-        // 副标题
-        var subTxt = MakeText(panelGo.transform, "点击选择 " + pickCountMin + "-" + pickCountMax + " 个器官装入手套", 22, new Color(0.8f, 0.85f, 0.95f), _font);
-        PinTop(subTxt.rectTransform, titleRT, -54, 0, 48);
+        // 副标题 (单独一行, 标题下方)
+        var subTxt = MakeText(panelGo.transform, "点击选择 " + pickCountMin + "-" + pickCountMax + " 个器官装入手套", 20, new Color(0.7f, 0.75f, 0.9f), _font);
+        var subRT = subTxt.rectTransform;
+        subRT.anchorMin = new Vector2(0.02f, 0.81f);
+        subRT.anchorMax = new Vector2(0.98f, 0.85f);
+        subRT.offsetMin = Vector2.zero; subRT.offsetMax = Vector2.zero;
+        subTxt.alignment = TextAnchor.MiddleLeft;
 
-        // 倒计时 (右上角)
+        // 倒计时 (Header 区右上角, 同一行)
         var cdGo = new GameObject("Countdown", typeof(RectTransform));
-        cdGo.transform.SetParent(panelGo.transform, false);
+        cdGo.transform.SetParent(titleGo.transform, false);
         var cdRT = cdGo.GetComponent<RectTransform>();
-        cdRT.anchorMin = new Vector2(1f, 1f); cdRT.anchorMax = new Vector2(1f, 1f);
-        cdRT.pivot = new Vector2(1f, 1f);
-        cdRT.sizeDelta = new Vector2(120, 44);
-        cdRT.anchoredPosition = new Vector2(-24, -42);
+        cdRT.sizeDelta = new Vector2(130, 0);
         _countdownText = MakeText(cdGo.transform, "⏱ 90s", 22, accentGreen, _font);
         _countdownText.alignment = TextAnchor.MiddleRight;
         AddShadow(_countdownText, new Color(0, 0, 0, 0.6f), new Vector2(1, -1));
 
-        // ===== 器官选择区 (2x2 网格, 自适应) =====
+        // ===== 器官选择区 (2x2 网格, 0.44 → 0.85) =====
         var gridGo = new GameObject("Grid", typeof(RectTransform));
         gridGo.transform.SetParent(panelGo.transform, false);
         var gridRT = gridGo.GetComponent<RectTransform>();
-        gridRT.anchorMin = new Vector2(0.05f, 0.18f);
-        gridRT.anchorMax = new Vector2(0.95f, 0.65f);
+        gridRT.anchorMin = new Vector2(0.04f, 0.44f);
+        gridRT.anchorMax = new Vector2(0.96f, 0.81f);
         gridRT.offsetMin = Vector2.zero;
         gridRT.offsetMax = Vector2.zero;
 
-        // 2 列布局 — 从 gridRT.sizeDelta 动态算
         int cols = 2;
         int rows = Mathf.Max(1, Mathf.CeilToInt((float)_available.Count / cols));
-        float gapX = 16;
-        float gapY = 20;
+        float gapX = 14;
+        float gapY = 14;
 
-        // 用 LayoutUtility 获取 grid 的实际尺寸 (设置后等一帧才有, 先用 approx)
-        // 先手动算: grid width * 0.5 - gap/2
-        // 但更好的做法: 直接用 grid.rect.width/height 在 LateUpdate 里设置 —— 这里用 coroutine
         StartCoroutine(LayoutGridNextFrame(gridRT, gridGo, cols, rows, gapX, gapY));
 
-        // ===== 当前槽位状态 =====
+        // ===== 当前槽位状态 (BIG, 0.23 → 0.44) =====
+        var slotAreaGo = new GameObject("SlotArea", typeof(RectTransform));
+        slotAreaGo.transform.SetParent(panelGo.transform, false);
+        var slotAreaRT = slotAreaGo.GetComponent<RectTransform>();
+        slotAreaRT.anchorMin = new Vector2(0.03f, 0.23f);
+        slotAreaRT.anchorMax = new Vector2(0.97f, 0.44f);
+        slotAreaRT.offsetMin = Vector2.zero;
+        slotAreaRT.offsetMax = Vector2.zero;
+        // 槽位区背景条 (视觉分隔)
+        var slotAreaImg = slotAreaGo.AddComponent<Image>();
+        slotAreaImg.color = new Color(0.12f, 0.1f, 0.18f, 0.65f);
+
+        // 槽位区标题 (小字提示)
+        var slotAreaTitle = MakeText(slotAreaGo.transform, "身体槽位状态", 16, new Color(0.6f, 0.7f, 0.9f), _font);
+        var satRT = slotAreaTitle.rectTransform;
+        satRT.anchorMin = new Vector2(0.02f, 0.85f);
+        satRT.anchorMax = new Vector2(0.98f, 1f);
+        satRT.offsetMin = Vector2.zero; satRT.offsetMax = Vector2.zero;
+        slotAreaTitle.alignment = TextAnchor.MiddleLeft;
+
+        // 5 槽 (在 slotArea 下半部分)
         _slotRows = new GameObject("SlotRow", typeof(RectTransform)).GetComponent<RectTransform>();
-        _slotRows.SetParent(panelGo.transform, false);
-        _slotRows.anchorMin = new Vector2(0.03f, 0.08f);
-        _slotRows.anchorMax = new Vector2(0.97f, 0.16f);
+        _slotRows.SetParent(slotAreaGo.transform, false);
+        _slotRows.anchorMin = new Vector2(0.02f, 0.02f);
+        _slotRows.anchorMax = new Vector2(0.98f, 0.8f);
         _slotRows.offsetMin = Vector2.zero;
         _slotRows.offsetMax = Vector2.zero;
-        // BuildSlotRow 改为用 LayoutGroup, 自动填满宽度
 
-        // ===== 确认/跳过按钮 — 底部自适应 =====
+        // ===== 确认/跳过按钮 + hint (0.06 → 0.23) =====
         var btnContainerGo = new GameObject("Btns", typeof(RectTransform));
         btnContainerGo.transform.SetParent(panelGo.transform, false);
         var btnContainerRT = btnContainerGo.GetComponent<RectTransform>();
-        btnContainerRT.anchorMin = new Vector2(0.05f, 0f);
-        btnContainerRT.anchorMax = new Vector2(0.95f, 0.08f);
+        btnContainerRT.anchorMin = new Vector2(0.04f, 0.06f);
+        btnContainerRT.anchorMax = new Vector2(0.96f, 0.18f);
         btnContainerRT.offsetMin = Vector2.zero;
         btnContainerRT.offsetMax = Vector2.zero;
-        var hlg = btnContainerGo.AddComponent<HorizontalLayoutGroup>();
-        hlg.spacing = 20;
-        hlg.childAlignment = TextAnchor.MiddleCenter;
-        hlg.childControlWidth = true;
-        hlg.childControlHeight = true;
-        hlg.childForceExpandWidth = true;
-        hlg.childForceExpandHeight = true;
+        var btnHLG = btnContainerGo.AddComponent<HorizontalLayoutGroup>();
+        btnHLG.spacing = 18;
+        btnHLG.childAlignment = TextAnchor.MiddleCenter;
+        btnHLG.childControlWidth = true;
+        btnHLG.childControlHeight = true;
+        btnHLG.childForceExpandWidth = true;
+        btnHLG.childForceExpandHeight = true;
 
-        var okBtn = MakeBtn(btnContainerGo.transform, "✅ 确认拼装", 26, accentGreen, _font, OnConfirm);
+        var okBtn = MakeBtn(btnContainerGo.transform, "✅ 确认拼装", 28, accentGreen, _font, OnConfirm);
         var okRT = okBtn.GetComponent<RectTransform>();
         okRT.sizeDelta = new Vector2(0, 0);
 
-        var skipBtn = MakeBtn(btnContainerGo.transform, "⏭ 跳过附身", 20, new Color(0.7f, 0.7f, 0.85f), _font, OnSkip);
+        var skipBtn = MakeBtn(btnContainerGo.transform, "⏭ 跳过附身", 22, new Color(0.7f, 0.7f, 0.85f), _font, OnSkip);
         var skRT = skipBtn.GetComponent<RectTransform>();
         skRT.sizeDelta = new Vector2(0, 0);
 
+        // hint 独立一行, 按钮区上方 (不再遮挡槽位!)
         _hintText = MakeText(panelGo.transform, "", 16, accentRed, _font);
         var hintRT = _hintText.rectTransform;
-        hintRT.anchorMin = hintRT.anchorMax = new Vector2(0.5f, 0.16f);
-        hintRT.pivot = new Vector2(0.5f, 0.5f);
-        hintRT.sizeDelta = new Vector2(-60, 28);
+        hintRT.anchorMin = new Vector2(0.04f, 0.18f);
+        hintRT.anchorMax = new Vector2(0.96f, 0.22f);
+        hintRT.offsetMin = Vector2.zero; hintRT.offsetMax = Vector2.zero;
+        _hintText.alignment = TextAnchor.MiddleCenter;
         _hintText.gameObject.SetActive(false);
 
         // Fade in
