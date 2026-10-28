@@ -43,6 +43,7 @@ public class OrganSelectPanel : MonoBehaviour
     RectTransform _slotRows;
     Text _slotLabel;
     Text _hintText;
+    Text _countdownText;
 
     void Awake()
     {
@@ -111,6 +112,32 @@ public class OrganSelectPanel : MonoBehaviour
         DestroyOverlay();
     }
 
+    /// <summary>
+    /// 更新右上角倒计时显示 — 由 CompleteGameSystem 协程每帧调用
+    /// </summary>
+    /// <param name="remaining">剩余秒数</param>
+    public void UpdateCountdown(float remaining)
+    {
+        if (_countdownText == null || !_countdownText.gameObject.activeSelf) return;
+        int secs = Mathf.CeilToInt(remaining);
+        _countdownText.text = secs > 0 ? $"⏱ {secs}s" : "⏱ 0s";
+
+        // 最后 15 秒变黄, 最后 5 秒变红闪烁
+        if (secs <= 5)
+        {
+            float flash = Mathf.PingPong(Time.unscaledTime * 6f, 0.6f) + 0.4f;
+            _countdownText.color = Color.Lerp(new Color(1f, 0.2f, 0.2f), new Color(1f, 0.6f, 0.4f), 1f - flash);
+        }
+        else if (secs <= 15)
+        {
+            _countdownText.color = new Color(1f, 0.85f, 0.3f);
+        }
+        else
+        {
+            _countdownText.color = accentGreen;
+        }
+    }
+
     // ==================== UI 构建 ====================
 
     void BuildOverlay()
@@ -172,6 +199,18 @@ public class OrganSelectPanel : MonoBehaviour
         // 副标题
         var subTxt = MakeText(panelGo.transform, "点击选择 " + pickCountMin + "-" + pickCountMax + " 个器官装入手套", 22, new Color(0.8f, 0.85f, 0.95f), _font);
         PinTop(subTxt.rectTransform, titleRT, -54, 0, 48);
+
+        // 倒计时 (右上角)
+        var cdGo = new GameObject("Countdown", typeof(RectTransform));
+        cdGo.transform.SetParent(panelGo.transform, false);
+        var cdRT = cdGo.GetComponent<RectTransform>();
+        cdRT.anchorMin = new Vector2(1f, 1f); cdRT.anchorMax = new Vector2(1f, 1f);
+        cdRT.pivot = new Vector2(1f, 1f);
+        cdRT.sizeDelta = new Vector2(120, 44);
+        cdRT.anchoredPosition = new Vector2(-24, -42);
+        _countdownText = MakeText(cdGo.transform, "⏱ 90s", 22, accentGreen, _font);
+        _countdownText.alignment = TextAnchor.MiddleRight;
+        AddShadow(_countdownText, new Color(0, 0, 0, 0.6f), new Vector2(1, -1));
 
         // ===== 器官选择区 (2x2 网格, 自适应) =====
         var gridGo = new GameObject("Grid", typeof(RectTransform));

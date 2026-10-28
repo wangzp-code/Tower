@@ -16,8 +16,8 @@ public class BioAssemblyHUD : MonoBehaviour
 
     // ===== 配置 =====
     [Header("位置")]
-    public float anchoredX = 50f;        // 左下锚点 X
-    public float anchoredY = 50f;        // 左下锚点 Y
+    public float anchoredX = 0f;          // 中心锚点 X (anchor 改为底部中间)
+    public float anchoredY = 120f;        // 底部锚点 Y (避开底部战斗按钮区)
     public float slotWidth = 100f;       // 单槽宽度
     public float slotHeight = 100f;      // 单槽高度
     public float slotGap = 12f;          // 槽间距
@@ -81,6 +81,7 @@ public class BioAssemblyHUD : MonoBehaviour
             bas.OnComboTriggered -= HandleComboTriggered;
             bas.OnOrganChaos -= HandleOrganChaos;
             bas.OnChaosFusion -= HandleChaosFusion;
+            bas.OnBodyComplete -= HandleBodyComplete;
         }
     }
 
@@ -125,6 +126,7 @@ public class BioAssemblyHUD : MonoBehaviour
         bas.OnComboTriggered += HandleComboTriggered;
         bas.OnOrganChaos += HandleOrganChaos;
         bas.OnChaosFusion += HandleChaosFusion;
+        bas.OnBodyComplete += HandleBodyComplete;
     }
 
     IEnumerator UpdateLoop()
@@ -161,13 +163,13 @@ public class BioAssemblyHUD : MonoBehaviour
         _font = CanvasUIManager.F();
         _canvas = canvas;
 
-        // Root
+        // Root — 底部中间锚定, 避开底部战斗按钮区 (anchoredY=120)
         var rootGo = new GameObject("BioAssemblyHUD", typeof(RectTransform));
         rootGo.transform.SetParent(_canvas.transform, false);
         _rootRT = rootGo.GetComponent<RectTransform>();
-        _rootRT.anchorMin = new Vector2(0, 0);
-        _rootRT.anchorMax = new Vector2(0, 0);
-        _rootRT.pivot = new Vector2(0, 0);
+        _rootRT.anchorMin = new Vector2(0.5f, 0f);
+        _rootRT.anchorMax = new Vector2(0.5f, 0f);
+        _rootRT.pivot = new Vector2(0.5f, 0f);
         _rootRT.sizeDelta = new Vector2(5 * slotWidth + 4 * slotGap, slotHeight + 80);
         _rootRT.anchoredPosition = new Vector2(anchoredX, anchoredY);
 
@@ -323,6 +325,54 @@ public class BioAssemblyHUD : MonoBehaviour
     {
         // 全槽紫色闪烁 + 黑场 2s
         StartCoroutine(ChaosFusionAnim());
+    }
+
+    /// <summary>5 槽全满 — 炫酷拼装完成特效</summary>
+    void HandleBodyComplete()
+    {
+        StartCoroutine(BodyCompleteAnim());
+    }
+
+    System.Collections.IEnumerator BodyCompleteAnim()
+    {
+        // 1. 横幅提示
+        CanvasUIManager.Instance?.ShowFlashBanner("✨ 身体拼装完成！", new Color(0.5f, 1f, 0.8f), 3.0f);
+
+        // 2. 脉冲放大 + 彩虹轮廓闪烁
+        float dur = 1.8f;
+        float t = 0;
+        while (t < dur)
+        {
+            t += Time.deltaTime;
+            float p = t / dur;
+
+            // root 脉冲缩放 (1→1.15→1)
+            float pulse = 1f + Mathf.Sin(p * Mathf.PI) * 0.12f;
+            _rootRT.localScale = new Vector3(pulse, pulse, 1f);
+
+            // 每个槽彩虹轮廓循环
+            for (int i = 0; i < 5; i++)
+            {
+                if (_slotOutlines[i] == null) continue;
+                float hue = (p + i * 0.2f) % 1f;
+                _slotOutlines[i].color = Color.HSVToRGB(hue, 0.9f, 1f);
+                var c = _slotOutlines[i].color; c.a = 0.9f; _slotOutlines[i].color = c;
+
+                // 槽背景闪白
+                if (_slotImgs[i] != null)
+                {
+                    float flash = Mathf.Sin((p * 8f + i) * Mathf.PI) * 0.5f + 0.5f;
+                    var ic = _slotImgs[i].color;
+                    ic.r = Mathf.Lerp(ic.r, 0.8f, flash * 0.3f);
+                    ic.g = Mathf.Lerp(ic.g, 1f, flash * 0.4f);
+                    ic.b = Mathf.Lerp(ic.b, 0.9f, flash * 0.3f);
+                    _slotImgs[i].color = ic;
+                }
+            }
+            yield return null;
+        }
+        _rootRT.localScale = Vector3.one;
+        RefreshAll();
     }
 
     System.Collections.IEnumerator ChaosFusionAnim()

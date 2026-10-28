@@ -40,6 +40,8 @@ public class BioAssemblySystem : MonoBehaviour
     public event Action<PartSlot> OnOrganChaos;
     /// <summary>强制融合时触发 (游戏结束型事件)</summary>
     public event Action OnChaosFusion;
+    /// <summary>5 槽全部装满瞬间触发 — 拼装完成特效</summary>
+    public event Action OnBodyComplete;
 
     void Awake()
     {
@@ -60,6 +62,7 @@ public class BioAssemblySystem : MonoBehaviour
     public InstalledOrgan Install(OrganDefinition def)
     {
         if (def == null) return null;
+        int beforeFill = FilledCount;
         InstalledOrgan old = GetSlot(def.slot);
         var inst = new InstalledOrgan
         {
@@ -70,6 +73,12 @@ public class BioAssemblySystem : MonoBehaviour
         OnOrganChanged?.Invoke(def.slot, inst);
         ApplyStatsToPlayer();
         TriggerAllCombos();
+
+        // 从 4 槽 → 5 槽 (完成身体拼装) → 触发完成特效
+        if (beforeFill < 5 && FilledCount == 5)
+        {
+            OnBodyComplete?.Invoke();
+        }
         return old;
     }
 

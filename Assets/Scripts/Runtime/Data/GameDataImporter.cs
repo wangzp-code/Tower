@@ -60,13 +60,15 @@ public static class GameDataImporter
     static readonly (string id, string name, int hp, int atk, int def, int zone, bool boss, Color color, string[] traits, string[] axes)[] FallbackDefinitions = new[]
     {
         ("human", "寄生体", 120, 8, 6, 0, false, new Color(0f, 1f, 0.82f), new string[]{}, new[]{"parasite"}),
-        ("rat", "实验鼠", 45, 8, 1, 1, false, new Color(0.52f, 0.27f, 0.07f), new[]{"迅捷"}, new[]{"swift"}),
-        ("roach", "辐射蟑螂", 65, 7, 3, 1, false, new Color(0.4f, 0.26f, 0.13f), new[]{"厚皮"}, new[]{"tank"}),
-        ("slime", "失败体-α", 85, 11, 2, 1, false, new Color(0.2f, 0.8f, 0.2f), new[]{"再生"}, new[]{"tank","parasite"}),
-        ("dog", "看门犬", 65, 10, 2, 1, false, new Color(0.4f, 0.4f, 0.4f), new[]{"忠诚"}, new[]{"sentinel"}),
-        ("gecko", "壁虎变体", 55, 14, 1, 1, false, new Color(0.49f, 0.8f, 0.49f), new[]{"弹性"}, new[]{"swift"}),
-        ("drone", "故障无人机", 50, 11, 4, 1, false, new Color(0.27f, 0.53f, 0.7f), new[]{"电击"}, new[]{"sentinel","swift"}),
-        ("boss1", "实验主管", 250, 24, 7, 1, true, new Color(0.67f, 0f, 0f), new[]{"领袖","再生"}, new[]{"sentinel","tank"}),
+        // zone=1 前期怪 HP ×1.8 (ShortCurve hpMult 0.55 会砍一半, 实际接近原值)
+        ("rat", "实验鼠", 80, 9, 2, 1, false, new Color(0.52f, 0.27f, 0.07f), new[]{"迅捷"}, new[]{"swift"}),
+        ("roach", "辐射蟑螂", 110, 8, 4, 1, false, new Color(0.4f, 0.26f, 0.13f), new[]{"厚皮"}, new[]{"tank"}),
+        ("slime", "失败体-α", 150, 12, 3, 1, false, new Color(0.2f, 0.8f, 0.2f), new[]{"再生"}, new[]{"tank","parasite"}),
+        ("dog", "看门犬", 120, 11, 3, 1, false, new Color(0.4f, 0.4f, 0.4f), new[]{"忠诚"}, new[]{"sentinel"}),
+        ("gecko", "壁虎变体", 95, 15, 2, 1, false, new Color(0.49f, 0.8f, 0.49f), new[]{"弹性"}, new[]{"swift"}),
+        ("drone", "故障无人机", 90, 12, 5, 1, false, new Color(0.27f, 0.53f, 0.7f), new[]{"电击"}, new[]{"sentinel","swift"}),
+        ("boss1", "实验主管", 350, 26, 8, 1, true, new Color(0.67f, 0f, 0f), new[]{"领袖","再生"}, new[]{"sentinel","tank"}),
+        // zone>=2 不动 (本来就够强)
         ("wolf", "培育狼", 140, 22, 7, 2, false, new Color(0.53f, 0f, 0f), new[]{"狂暴"}, new[]{"hunter"}),
         ("spider", "酸液蜘蛛", 120, 20, 9, 2, false, new Color(0.29f, 0f, 0f), new[]{"蛛网"}, new[]{"toxic","sentinel"}),
         ("bat", "铁爪猴", 100, 26, 4, 2, false, new Color(0.16f, 0.04f, 0.04f), new[]{"吸血"}, new[]{"hunter","parasite"}),

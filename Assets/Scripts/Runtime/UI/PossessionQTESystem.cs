@@ -24,10 +24,10 @@ public class PossessionQTESystem : MonoBehaviour
     public static PossessionQTESystem Instance { get; private set; }
 
     [Header("QTE 配置")]
-    public float qteDuration = 2.5f;           // 总时间 2.5s
+    public float qteDuration = 6.0f;           // 玩家操作阶段总时间 (秒)
     public int minSpots = 3;                   // 最少 3 个光点
     public int maxSpots = 5;                   // 最多 5 个光点
-    public float spotShowInterval = 0.45f;     // 光点间隔
+    public float spotShowInterval = 0.55f;     // 光点闪现间隔 (展示阶段)
 
     // 运行时状态
     bool _active;
@@ -104,12 +104,16 @@ public class PossessionQTESystem : MonoBehaviour
         _active = true;
         _qteSolved = true; // 默认全对, 点错会变 false
         _currentIndex = 0;
-        _timer = qteDuration;
 
-        BuildOverlay();
+        BuildOverlay();  // ← 先构建 _sequence
+
+        // 根据光点数量动态算玩家操作时间: 基础 2s + 每个光点 1.5s
+        // 3 光点 = 6.5s,  5 光点 = 9.5s
+        float dynamicDuration = 2f + _sequence.Count * 1.5f;
+        _timer = dynamicDuration;
 
         _instructionText.text = $"⚡ 神经连接 · 点击 {_sequence.Count} 个突触光斑";
-        _timerText.text = qteDuration.ToString("0.0") + "s";
+        _timerText.text = dynamicDuration.ToString("0.0") + "s";
 
         // 倒计时开场
         float intro = 0.8f;
@@ -141,7 +145,8 @@ public class PossessionQTESystem : MonoBehaviour
             if (_timerText != null)
             {
                 _timerText.text = _timer.ToString("0.0") + "s";
-                _timerText.color = _timer < 0.7f ? new Color(1f, 0.3f, 0.3f) : new Color(0.8f, 0.9f, 1f);
+                // 最后 2 秒开始变红警告
+                _timerText.color = _timer < 2f ? new Color(1f, 0.3f, 0.3f) : new Color(0.8f, 0.9f, 1f);
             }
             yield return null;
         }

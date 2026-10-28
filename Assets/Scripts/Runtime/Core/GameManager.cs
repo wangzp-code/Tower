@@ -25,9 +25,9 @@ public class GameManager : SingletonBase<GameManager>
     public class PlayerData
     {
         public int level = 1;
-        public int hp = 100;
-        public int maxHp = 100;
-        public int attack = 10;
+        public int hp = 120;
+        public int maxHp = 120;
+        public int attack = 8;
         public int defense = 5;
         public float pollution;
         public string selectedClass = "titan";
@@ -47,8 +47,8 @@ public class GameManager : SingletonBase<GameManager>
         public int deathReviveCharges;
         public bool noDeathRun = true;
 
-        public int baseMaxHp = 100;
-        public int baseAttack = 10;
+        public int baseMaxHp = 120;
+        public int baseAttack = 8;
         public int baseDefense = 5;
         public int classFogRadius = 5;
 
@@ -426,9 +426,9 @@ public class GameManager : SingletonBase<GameManager>
         Player = new PlayerData
         {
             level = 1,
-            maxHp = 100,
-            hp = 100,
-            attack = 10,
+            maxHp = 120,
+            hp = 120,
+            attack = 8,
             defense = 5,
             pollution = 0f,
             selectedClass = "titan",
@@ -443,8 +443,8 @@ public class GameManager : SingletonBase<GameManager>
             collapseResistCharges = 0,
             deathReviveCharges = 0,
             noDeathRun = true,
-            baseMaxHp = 100,
-            baseAttack = 10,
+            baseMaxHp = 120,
+            baseAttack = 8,
             baseDefense = 5,
             classFogRadius = 5,
             formBondCounts = new Dictionary<string, int>(),

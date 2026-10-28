@@ -24,34 +24,12 @@ public class OriginStorySystem : MonoBehaviour
     }
 
     // ————————————————————————————————————————
-    // 10 个手写故事, 按楼层 / 场景适配
+    // 故事库 — formId 必须与 GameDataImporter.FallbackDefinitions 里的 id 完全一致
+    // zone 1 早期 → zone 5 深层
     // ————————————————————————————————————————
     public static readonly OriginStory[] Stories = new[]
     {
-        new OriginStory
-        {
-            formId = "dog",
-            title = "看门犬的日记",
-            body = "📓 <b>实验日志 #47-D</b>\n" +
-                   "它原本是基地守卫犬, 编号 D-47.\n" +
-                   "感染寄生虫后却成了它的保护者.\n" +
-                   "它的眼睛里还残留着对前主人的忠诚...",
-            optRead = "[读取记忆] 获得 Trait: 忠诚 (对研究员类敌人伤害 +50%)",
-            optDevour = "[吞噬记忆] 永久 ATK +8",
-            optRelease = "[释放记忆] 形态消失, 解锁 Legacy '救赎'"
-        },
-        new OriginStory
-        {
-            formId = "cockroach",
-            title = "辐射蟑螂的最后愿望",
-            body = "📜 <b>幸存者留言</b>\n" +
-                   "\"如果你读到这个, 说明我已经变成了一只蟑螂。\"\n" +
-                   "\"但我记得我是谁 — 生物研究员李明。\"\n" +
-                   "\"请...替我看看这一切何时结束。\"",
-            optRead = "[读取记忆] 对实验室类敌人 +30% 闪避",
-            optDevour = "[吞噬记忆] HP +15",
-            optRelease = "[释放记忆] 形态消失, EP +200"
-        },
+        // === zone 1 前期 ===
         new OriginStory
         {
             formId = "rat",
@@ -59,10 +37,35 @@ public class OriginStorySystem : MonoBehaviour
             body = "🗺 <b>地下地图残片</b>\n" +
                    "变异鼠群留下的爪印通向更深层.\n" +
                    "它们似乎知道我们不知道的东西...\n" +
-                   "也许, 它们也在寻找什么?",
+                   "也许, 它们也在寻找那些被寄生前的人。",
             optRead = "[读取记忆] 解锁 '暗视' Trait (探索时提前显示怪物)",
             optDevour = "[吞噬记忆] DEF +5",
             optRelease = "[释放记忆] 形态消失, 下一场战斗必出 Fragment"
+        },
+        new OriginStory
+        {
+            formId = "roach",
+            title = "辐射蟑螂的最后愿望",
+            body = "📜 <b>幸存者留言</b>\n" +
+                   "\"如果你读到这个, 说明我已经变成了一只蟑螂。\"\n" +
+                   "\"寄生虫选择了我。或者, 我选择了寄生虫。\"\n" +
+                   "\"替我看看... 那些实验室的门后面, 到底是什么。\"",
+            optRead = "[读取记忆] 对实验室类敌人 +30% 闪避",
+            optDevour = "[吞噬记忆] HP +15",
+            optRelease = "[释放记忆] 形态消失, EP +200"
+        },
+        new OriginStory
+        {
+            formId = "dog",
+            title = "看门犬的日记",
+            body = "📓 <b>感染日志 #47-D</b>\n" +
+                   "它原本是基地守卫犬, 编号 D-47.\n" +
+                   "寄生虫钻进它的爪子后, 它成了它的保护者.\n" +
+                   "它的眼睛里还残留着对前主人的忠诚...\n" +
+                   "但, 寄生虫说, 主人已经变成了你这样。",
+            optRead = "[读取记忆] 获得 Trait: 忠诚 (对研究员类敌人伤害 +50%)",
+            optDevour = "[吞噬记忆] 永久 ATK +8",
+            optRelease = "[释放记忆] 形态消失, 解锁 Legacy '救赎'"
         },
         new OriginStory
         {
@@ -70,12 +73,38 @@ public class OriginStorySystem : MonoBehaviour
             title = "粘液的身份",
             body = "🧪 <b>培养舱档案</b>\n" +
                    "\"实验体 S-09: 不稳定, 但适应性极强.\"\n" +
-                   "\"最初是... 不, 我们不确定它原本是什么.\"\n" +
-                   "\"它可能自己也不知道。\"",
+                   "\"最初是... 不, 我们不确定它原本是什么人。\"\n" +
+                   "\"寄生虫抹掉了名字, 只留下形状。\"",
             optRead = "[读取记忆] 获得 '分裂' Trait (濒死时分裂成两个)",
             optDevour = "[吞噬记忆] ATK +5, DEF +5",
             optRelease = "[释放记忆] 形态消失, 污染 -20%"
         },
+        new OriginStory
+        {
+            formId = "gecko",
+            title = "壁虎变体的遗书",
+            body = "🪶 <b>脱落的皮肤里夹着纸条</b>\n" +
+                   "\"我用了三个月才发现自己不再需要心脏。\"\n" +
+                   "\"旧我已经走了, 寄生虫替我付了葬礼费。\"\n" +
+                   "\"替我活下去吧, 但别像我那样 — 忘记了自己的名字。\"",
+            optRead = "[读取记忆] 获得 '断尾重生' Trait (濒死恢复 30% HP)",
+            optDevour = "[吞噬记忆] 速度 +15% (先攻概率提升)",
+            optRelease = "[释放记忆] 形态消失, 污染归零"
+        },
+        new OriginStory
+        {
+            formId = "drone",
+            title = "故障无人机的日志",
+            body = "🤖 <b>无人机内部存储器</b>\n" +
+                   "\"警告: 检测到非标准生物信号。\"\n" +
+                   "\"警告: 已覆盖所有安全协议。\"\n" +
+                   "\"...你好, 我是陈博士。如果你看到这个 —\"\n" +
+                   "\"我现在也是它的一部分了。\"",
+            optRead = "[读取记忆] 获得 '电击过载' Trait (对机甲类 +40% 伤害)",
+            optDevour = "[吞噬记忆] DEF +8",
+            optRelease = "[释放记忆] 形态消失, 污染 -25%, EP +150"
+        },
+        // === zone 2 中期 ===
         new OriginStory
         {
             formId = "bat",
@@ -83,34 +112,23 @@ public class OriginStorySystem : MonoBehaviour
             body = "🔊 <b>声波记录片段</b>\n" +
                    "...听到回声...\n" +
                    "\"不, 那不是回声。那是信号。\"\n" +
-                   "它在呼叫什么人... 或者什么东西?",
+                   "它在呼叫着什么人...\n" +
+                   "也许, 是曾经被附身前的自己。",
             optRead = "[读取记忆] 获得 '超声定位' Trait (开局先手攻击)",
             optDevour = "[吞噬记忆] 速度 +20% (先攻概率提升)",
             optRelease = "[释放记忆] 形态消失, 解锁 Legacy '星群'"
         },
         new OriginStory
         {
-            formId = "guardian",
-            title = "远古守护者",
-            body = "🗿 <b>符文石板</b>\n" +
-                   "\"我们守护了这里千年。\"\n" +
-                   "\"但我们失败了。寄生虫从内部瓦解了我们。\"\n" +
-                   "\"现在, 你要选择继续守护, 还是让这一切终结。\"",
-            optRead = "[读取记忆] 获得 '守护誓约' Trait (防御时 HP -10% 以下自动反弹)",
-            optDevour = "[吞噬记忆] DEF +15",
-            optRelease = "[释放记忆] 形态消失, 解锁 Legacy '断世者'"
-        },
-        new OriginStory
-        {
-            formId = "mutant",
-            title = "蜕变者的自述",
-            body = "🩸 <b>手札残页</b>\n" +
-                   "\"我记得疼。非常疼。\"\n" +
-                   "\"然后我记得不再疼了。\"\n" +
-                   "\"但也不记得别的。\"",
-            optRead = "[读取记忆] 获得 '痛觉钝化' Trait (免疫污染伤害)",
-            optDevour = "[吞噬记忆] HP +25, ATK +5",
-            optRelease = "[释放记忆] 形态消失, 污染归零"
+            formId = "wolf",
+            title = "培育狼的嚎叫",
+            body = "🐺 <b>血爪刻痕</b>\n" +
+                   "墙上用血写着四个字, 然后是无数爪痕:\n" +
+                   "\"我属于我自己。\"\n" +
+                   "狼群不接受圈养。它们只接受... 另一个选择。",
+            optRead = "[读取记忆] 获得 '狂暴化' Trait (HP<50% ATK ×1.4)",
+            optDevour = "[吞噬记忆] ATK +10",
+            optRelease = "[释放记忆] 形态消失, 污染 -20%"
         },
         new OriginStory
         {
@@ -119,11 +137,52 @@ public class OriginStorySystem : MonoBehaviour
             body = "🕸 <b>蛛网包裹物</b>\n" +
                    "蛛网深处裹着一个金属盒, 已经锈迹斑斑.\n" +
                    "但里面的纸条字迹仍然清晰:\n" +
-                   "\"下一个转角, 会有你想找的答案。\"",
+                   "\"第 0 层, 不是结束。是开始。\"\n" +
+                   "\"你我都是他的实验品。但... 你有选择。\"",
             optRead = "[读取记忆] 获得 '织网' Trait (可封锁敌人一次攻击)",
             optDevour = "[吞噬记忆] ATK +10",
             optRelease = "[释放记忆] 形态消失, 下一层 Boss HP -25%"
         },
+        new OriginStory
+        {
+            formId = "wasp",
+            title = "毒刺里的名字",
+            body = "💡 <b>蜂毒注射日志</b>\n" +
+                   "\"编号 W-03: 实验成功。\"\n" +
+                   "\"她再也不会疼了。\"\n" +
+                   "\"但她也再也不会说话了。\"\n" +
+                   "毒刺上还刻着她的名字。",
+            optRead = "[读取记忆] 获得 '痛觉钝化' Trait (免疫污染伤害)",
+            optDevour = "[吞噬记忆] HP +25, ATK +5",
+            optRelease = "[释放记忆] 形态消失, 污染归零"
+        },
+        new OriginStory
+        {
+            formId = "guard",
+            title = "失控警卫的遗言",
+            body = "🪪 <b>掉落的 ID 卡</b>\n" +
+                   "照片上的人, 穿着你现在还能叫\"制服\"的东西.\n" +
+                   "他的名字用马克笔划掉了, 但还能辨认:\n" +
+                   "\"第 7 层, 第 12 通道... 他们在下面做什么?\"\n" +
+                   "卡片背面: <b>已感染, 待命</b>",
+            optRead = "[读取记忆] 获得 '守护誓约' Trait (防御时 HP -10% 以下自动反弹)",
+            optDevour = "[吞噬记忆] DEF +15",
+            optRelease = "[释放记忆] 形态消失, 解锁 Legacy '断世者'"
+        },
+        new OriginStory
+        {
+            formId = "vine",
+            title = "绞缠藤蔓的年轮",
+            body = "🌿 <b>树干切面</b>\n" +
+                   "它的年轮里刻着三个日期:\n" +
+                   "第一个是它被种下的日子.\n" +
+                   "第二个是它吸收第一个人的日子.\n" +
+                   "第三个... 它说不出来了。",
+            optRead = "[读取记忆] 获得 '根须束缚' Trait (有概率让敌人跳过一回合)",
+            optDevour = "[吞噬记忆] HP +20, DEF +5",
+            optRelease = "[释放记忆] 形态消失, 污染 -15%"
+        },
+        // === zone 3+ 深层 ===
         new OriginStory
         {
             formId = "worm",
@@ -131,20 +190,34 @@ public class OriginStorySystem : MonoBehaviour
             body = "🪱 <b>神经节点记录</b>\n" +
                    "在它的梦里, 你看到了一个名字:\n" +
                    "\"...终焉...\"\n" +
-                   "它从深处爬上来, 只告诉了你这一个词.",
+                   "它从深处爬上来, 只告诉了你这一个词.\n" +
+                   "寄生虫在它脑子里, 但那个名字, 是它自己的。",
             optRead = "[读取记忆] 获得 '深渊之眼' Trait (Boss 血量可见)",
             optDevour = "[吞噬记忆] HP +30",
             optRelease = "[释放记忆] 形态消失, 污染 -30%, EP +100"
         },
         new OriginStory
         {
-            formId = "",  // 通用 — 任意形态均可
-            title = "实验室的秘密",
-            body = "🧫 <b>实验记录 #666</b>\n" +
-                   "\"Phase 3 注入后, 宿主表现异常.\"\n" +
-                   "\"它... 在和我们说话?\"\n" +
-                   "\"不, 它在和它自己说话。\"\n" +
-                   "\"它在回忆我们。\"",
+            formId = "beetle",
+            title = "装甲甲虫的甲壳",
+            body = "🛡 <b>甲壳刻文</b>\n" +
+                   "它的背甲上刻着一行虫纹:\n" +
+                   "\"我们不是铠甲。我们是棺木。\"\n" +
+                   "它保护着身体里的那个旧我,\n" +
+                   "不让寄生虫吞掉他最后的记忆。",
+            optRead = "[读取记忆] 获得 '铁壁' Trait (受到致命伤害时保留 1 HP)",
+            optDevour = "[吞噬记忆] DEF +18",
+            optRelease = "[释放记忆] 形态消失, HP 全回满"
+        },
+        new OriginStory
+        {
+            formId = "",  // 通用 — 任何没有专属故事的形态
+            title = "寄生虫的独白",
+            body = "🧬 <b>寄生体视角</b>\n" +
+                   "\"我让你更强了。\"\n" +
+                   "\"我让你活过了那些你本该死的时刻。\"\n" +
+                   "\"你叫我恶魔。你叫我诅咒。\"\n" +
+                   "\"但如果你是我, 你会做同样的选择。\"",
             optRead = "[读取记忆] 获得 '共鸣' Trait (附身成功率 +15%)",
             optDevour = "[吞噬记忆] 全属性 +3",
             optRelease = "[释放记忆] 形态消失, 污染减半"
@@ -177,19 +250,43 @@ public class OriginStorySystem : MonoBehaviour
 
         PlayerPrefs.SetInt("OriginStoryShown_" + GameManager.Instance.CurrentFloor, 1);
 
-        // 选故事 (优先匹配当前形态)
+        // 选故事: 先遍历 ownedForms 找有专属故事的形态, 优先展示
         var gs = CompleteGameSystem.Instance;
-        _currentFormId = player.currentFormId;
+        _currentFormId = null;
         _current = null;
-        foreach (var s in Stories)
+
+        // 优先: 遍历所有 ownedForms (含 currentFormId), 第一个找到故事的就用
+        foreach (var fid in player.ownedForms)
         {
-            if (!string.IsNullOrEmpty(s.formId) && s.formId == _currentFormId)
+            foreach (var s in Stories)
             {
-                _current = s;
-                break;
+                if (!string.IsNullOrEmpty(s.formId) && s.formId == fid)
+                {
+                    _current = s;
+                    _currentFormId = fid;
+                    break;
+                }
+            }
+            if (_current != null) break;
+        }
+
+        // 没找到专属故事 → 从 "通用" 和 "zone 匹配" 的故事里随机挑一个
+        if (_current == null)
+        {
+            var candidates = new List<OriginStory>();
+            foreach (var s in Stories)
+                if (string.IsNullOrEmpty(s.formId)) candidates.Add(s); // 通用故事
+            if (candidates.Count > 0)
+            {
+                _current = candidates[UnityEngine.Random.Range(0, candidates.Count)];
+                _currentFormId = player.currentFormId;
+            }
+            else
+            {
+                _current = Stories[UnityEngine.Random.Range(0, Stories.Length)];
+                _currentFormId = player.currentFormId;
             }
         }
-        if (_current == null) _current = Stories[UnityEngine.Random.Range(0, Stories.Length)];
 
         BuildOverlay();
     }

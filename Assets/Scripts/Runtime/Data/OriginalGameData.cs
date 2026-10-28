@@ -50,11 +50,12 @@ public static class OriginalGameData
 
     public static readonly ClassStats[] ClassBaseStats = new ClassStats[]
     {
-        new ClassStats{id="titan",hp=45,maxHp=45,atk=3,def=3,fogRadius=5},
-        new ClassStats{id="ghost",hp=28,maxHp=28,atk=5,def=1,fogRadius=7},
-        new ClassStats{id="swarm",hp=35,maxHp=35,atk=4,def=1,fogRadius=6},
-        new ClassStats{id="blood",hp=32,maxHp=32,atk=6,def=1,fogRadius=6},
-        new ClassStats{id="mech",hp=40,maxHp=40,atk=4,def=2,fogRadius=4}
+        // 基础 HP 60-75, ATK 7-9, 保证 Short 模式下 5-8 次击杀前期怪
+        new ClassStats{id="titan",hp=85,maxHp=85,atk=7,def=5,fogRadius=5},
+        new ClassStats{id="ghost",hp=65,maxHp=65,atk=9,def=2,fogRadius=7},
+        new ClassStats{id="swarm",hp=75,maxHp=75,atk=8,def=2,fogRadius=6},
+        new ClassStats{id="blood",hp=70,maxHp=70,atk=9,def=2,fogRadius=6},
+        new ClassStats{id="mech",hp=80,maxHp=80,atk=8,def=4,fogRadius=4}
     };
 
     // Achievements

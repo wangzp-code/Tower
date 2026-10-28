@@ -2,6 +2,7 @@ using UnityEngine;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using BioAssembly;
 
 public partial class CompleteGameSystem : SingletonBase<CompleteGameSystem>
 {
@@ -3956,17 +3957,54 @@ public partial class CompleteGameSystem : SingletonBase<CompleteGameSystem>
         {
             if (pickedOrgans != null && pickedOrgans.Count > 0)
             {
+                // 先记住安装前的 Combo 列表, 后面对比哪些是新触发的
+                var oldCombos = new HashSet<string>();
+                foreach (var c in bas.DetectAllCombos()) oldCombos.Add(c.ruleId);
+
                 var combos = bas.InstallFromMonster(pickedOrgans);
-                string organNames = string.Join(", ", pickedOrgans.ConvertAll(o => o.displayName));
-                AddCombatLog($"🧬 拼装: {organNames}");
-                foreach (var c in combos)
-                    AddCombatLog($"✨ Combo: {c.emoji} {c.displayName}!");
+
+                // — 详细拼装日志: 每个器官的属性/被动 —
+                AddCombatLog($"🧬 拼装完成! 已安装 {pickedOrgans.Count} 个器官:");
+                foreach (var organ in pickedOrgans)
+                {
+                    var slotName = organ.slot switch
+                    {
+                        PartSlot.Head => "头", PartSlot.Torso => "躯干",
+                        PartSlot.ArmL => "左臂", PartSlot.ArmR => "右臂",
+                        PartSlot.Legs => "腿", _ => "?"
+                    };
+                    var sb = new System.Text.StringBuilder();
+                    sb.Append($"  {organ.iconChar} <b>{organ.displayName}</b> (");
+                    sb.Append(slotName);
+                    sb.Append(")");
+                    var attrs = new List<string>();
+                    if (organ.atkBonus != 0) attrs.Add($"ATK+{organ.atkBonus}");
+                    if (organ.hpBonus != 0) attrs.Add($"HP+{organ.hpBonus}");
+                    if (organ.defBonus != 0) attrs.Add($"DEF+{organ.defBonus}");
+                    if (attrs.Count > 0) sb.Append(" · ").Append(string.Join(" ", attrs));
+                    if (organ.passiveType != BioAssembly.PassiveEffect.None)
+                        sb.Append($"\n    ↳ <color=#aaf>{BioAssemblyHelper.PassiveDisplayName(organ.passiveType, organ.passiveValue)}</color>");
+                    AddCombatLog(sb.ToString());
+                }
+
+                // — 新触发的 Combo —
+                var newCombos = combos.Where(c => !oldCombos.Contains(c.ruleId)).ToList();
+                if (newCombos.Count > 0)
+                {
+                    AddCombatLog($"✨ <b>新 Combo 激活!</b>");
+                    foreach (var c in newCombos)
+                        AddCombatLog($"  {c.emoji} {c.displayName}");
+                }
+                else if (combos.Count > 0)
+                {
+                    // 没有新触发, 但已有 Combo 仍在 — 只提示已装器官
+                }
             }
             done = true;
         });
 
         // 阻塞等玩家确认 — 但加场景 guard: 切状态自动 ForceClose, 不卡死协程
-        float timeout = 30f;
+        float timeout = 90f;
         float elapsed = 0f;
         while (!done && osp.IsShowing)
         {
@@ -3977,8 +4015,9 @@ public partial class CompleteGameSystem : SingletonBase<CompleteGameSystem>
                 osp.ForceClose();
                 break;
             }
-            // 安全兜底: 30 秒超时自动关闭
+            // 安全兜底: 90 秒超时自动关闭
             elapsed += Time.deltaTime;
+            osp.UpdateCountdown(Mathf.Max(0f, timeout - elapsed));
             if (elapsed > timeout) { osp.ForceClose(); break; }
             yield return null;
         }
@@ -5870,11 +5909,12 @@ public partial class CompleteGameSystem : SingletonBase<CompleteGameSystem>
         int monsterDef = Mathf.Max(1, Mathf.RoundToInt(baseDef.def));
         if (isElite) monsterDef = Mathf.RoundToInt(baseDef.def * 1.3f);
 
-        // Tutorial: 看门犬在教程阶段 HP=1，maxHP固定为80，显示 1/80
+        // Tutorial: 看门犬教程阶段 — 正常 HP 让玩家多打几轮, 有机会触发附身
         if (IsInTutorial && floor == 1 && baseDef.id == "dog")
         {
-            monsterHp = 1;
-            monsterMaxHp = 80;
+            monsterHp = Mathf.Max(monsterHp, 60);
+            monsterMaxHp = monsterHp;
+            monsterAtk = Mathf.Min(monsterAtk, 6); // 教程里怪也别太凶
         }
 
         return new MonsterRuntime

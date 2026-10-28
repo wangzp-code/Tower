@@ -117,4 +117,33 @@ public static class BioAssemblyHelper
         float ratio = Mathf.Clamp01((currentPollution - 60f) / 40f);
         return Mathf.RoundToInt(5f + ratio * 15f); // 污染60%时+5, 100%时+20
     }
+
+    /// <summary>被动效果类型 → 显示文案 (供日志/UI 展示)</summary>
+    public static string PassiveDisplayName(PassiveEffect pe, float val)
+    {
+        string fmt = val >= 1 ? $"{val:0}" : $"{val*100:0}%";
+        switch (pe)
+        {
+            case PassiveEffect.None: return "—";
+            case PassiveEffect.RegenPerTurn: return $"💚 每回合回 {fmt} HP";
+            case PassiveEffect.BleedOnHit: return $"🩸 {fmt} 概率流血";
+            case PassiveEffect.FirstStrike: return $"⚡ {fmt} 先攻概率";
+            case PassiveEffect.CritRate: return $"💥 {fmt} 暴击率";
+            case PassiveEffect.DodgeRate: return $"👟 {fmt} 闪避率";
+            case PassiveEffect.DefReduceEnemy: return $"🛠 降低敌人 DEF {(int)val}";
+            case PassiveEffect.AoeAttack: return "🌊 AOE 攻击";
+            case PassiveEffect.IgnoreDef: return $"🔧 {fmt} 无视 DEF";
+            case PassiveEffect.MultiAttack: return "⚔ 额外一次攻击";
+            case PassiveEffect.PoisonDot: return $"☠ {fmt} DOT";
+            case PassiveEffect.SilkWebStun: return $"🕸 {fmt} 概率眩晕";
+            case PassiveEffect.PhaseDodge: return $"🌫 {fmt} 相位躲避";
+            case PassiveEffect.LifeSteal: return $"🩸 吸血 {fmt}";
+            case PassiveEffect.FearChance: return $"😱 {fmt} 恐惧";
+            case PassiveEffect.CounterChance: return $"🛡 {fmt} 反击概率";
+            case PassiveEffect.OverloadCdReduction: return $"🔄 CD -{fmt}";
+            case PassiveEffect.PollutionDrain: return $"💠 {fmt} 减少污染";
+            case PassiveEffect.PollutionDamage: return "🔮 污染爆发";
+            default: return pe.ToString();
+        }
+    }
 }
