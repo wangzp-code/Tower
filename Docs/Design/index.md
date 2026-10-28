@@ -38,6 +38,8 @@
 | [mode_curves](mode_curves.md) | Short/Expedition/Classic 难度曲线 |
 | [shop_system](shop_system.md) | 商品、礼包、限购 |
 | [daily_login_system](daily_login_system.md) | 每日签到奖励 |
+| [bio_assembly_system](bio_assembly_system.md) | 生物拼装：5 槽器官 + 8 组 Combo + 污染联动（架构总览） |
+| [bio_assembly_api_reference](bio_assembly_api_reference.md) | Bio-Assembly 全部 7 文件公开 API 参考 |
 
 ---
 
@@ -54,7 +56,8 @@ CompleteGameSystem (核心玩法引擎)
 ├── PollutionSystem + PollutionPassiveSystem (污染5阶段)
 ├── FormResonanceSystem (共鸣 + 熟练度)
 ├── LegacyManager (遗产 + 腐蚀)
-└── AnchorSystem (死亡回滚)
+├── AnchorSystem (死亡回滚)
+└── BioAssemblySystem (生物拼装: 5槽器官 + Combo + 污染联动)
 
 数据层
 ├── ModeFloorCurves (难度曲线)
@@ -81,3 +84,4 @@ CompleteGameSystem (核心玩法引擎)
 | v1.0 | 2026-06 | 初始文档创建 |
 | v1.1 | 2026-06 | 更新修复后的系统设计 |
 | v2.0 | 2026-06-23 | 全面更新：新增共鸣/锚点/曲线文档，修正过时内容，添加伤害标签/soft cap/远征抉择/短局节奏压缩等 |
+| v2.1 | 2026-06-27 | 新增 Bio-Assembly 系统：拼装架构总览 + API 参考，更新构筑子系统架构图 |

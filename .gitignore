@@ -50,3 +50,20 @@ crashlytics-build.properties
 # OS
 .DS_Store
 Thumbs.db
+
+# ===== 项目临时/调试文件 =====
+# Unity crash reports
+mono_crash.*.json
+crash.dmp
+
+# Unity Editor logs
+unity.log
+Editor.log
+upm.log
+
+# 临时代码/导出
+temp.cs
+all_code.txt
+
+# AI 生成的临时图片（根目录）
+jimeng*.png
