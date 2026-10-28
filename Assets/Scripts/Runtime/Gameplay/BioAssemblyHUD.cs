@@ -132,6 +132,16 @@ public class BioAssemblyHUD : MonoBehaviour
         bas.OnChaosFusion += HandleChaosFusion;
     }
 
+    IEnumerator UpdateLoop()
+    {
+        var wait = new WaitForSeconds(0.05f);
+        while (true)
+        {
+            UpdateChaosVisuals();
+            yield return wait;
+        }
+    }
+
     // ==================== 构建 ====================
 
     void BuildHUD()
