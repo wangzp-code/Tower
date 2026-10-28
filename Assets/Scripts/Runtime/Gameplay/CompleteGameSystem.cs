@@ -3741,10 +3741,21 @@ public partial class CompleteGameSystem : SingletonBase<CompleteGameSystem>
             return;
         }
 
-        // 加入：100%成功，跳过判定
+        // 加入：100%成功，跳过概率判定 — 但仍然走 QTE + 拼装流程
         if (type == "join")
         {
-            ExecutePossessSuccess(false, 15);
+            AddCombatLog($"◎ [join] 强行附身成功！(100%)");
+            AudioManager.Instance?.PlaySFX("possess");
+
+            // 寄生乐园：附身成功 +20 污染
+            if (ActiveSignature != null && ActiveSignature.id == "parasiteParadise")
+                PollutionSystem.Instance.GainPollution(20);
+
+            // 走完整 QTE + 拼装流程 (和其他成功路径一致)
+            StartCoroutine(PossessWithQTECoroutine(type, false, 15));
+
+            if (GameManager.Instance.CurrentFloor >= 2 && TutorialStage < 2)
+                AdvanceTutorialStage(2);
             return;
         }
 
