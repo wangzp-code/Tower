@@ -51,6 +51,29 @@ public class OrganSelectPanel : MonoBehaviour
         gameObject.name = "OrganSelectPanel";
     }
 
+    void Start()
+    {
+        // 订阅状态切换 — 切出 Combat 时自动关闭弹框, 避免场景残留
+        var gm = GameManager.Instance;
+        if (gm != null) gm.OnGameStateChanged += HandleGameStateChanged;
+    }
+
+    void OnDestroy()
+    {
+        if (Instance == this) Instance = null;
+        var gm = GameManager.Instance;
+        if (gm != null) gm.OnGameStateChanged -= HandleGameStateChanged;
+    }
+
+    void HandleGameStateChanged(GameManager.GameState state)
+    {
+        // 切出战斗 → 强制关闭器官选择面板
+        if (state != GameManager.GameState.Combat && IsShowing)
+        {
+            ForceClose();
+        }
+    }
+
     /// <summary>显示面板</summary>
     /// <param name="monsterId">目标怪物的唯一 ID</param>
     /// <param name="onConfirm">玩家确认选择后的回调 (传入选中的器官列表)</param>

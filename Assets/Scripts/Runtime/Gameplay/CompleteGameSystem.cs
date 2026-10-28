@@ -3956,25 +3956,32 @@ public partial class CompleteGameSystem : SingletonBase<CompleteGameSystem>
         {
             if (pickedOrgans != null && pickedOrgans.Count > 0)
             {
-                // 安装器官 + 触发 combo
                 var combos = bas.InstallFromMonster(pickedOrgans);
-
-                // 记录日志
                 string organNames = string.Join(", ", pickedOrgans.ConvertAll(o => o.displayName));
                 AddCombatLog($"🧬 拼装: {organNames}");
-
                 foreach (var c in combos)
                     AddCombatLog($"✨ Combo: {c.emoji} {c.displayName}!");
             }
             done = true;
         });
 
-        // 阻塞等玩家确认 (面板关闭后 done 才变 true)
+        // 阻塞等玩家确认 — 但加场景 guard: 切状态自动 ForceClose, 不卡死协程
+        float timeout = 30f;
+        float elapsed = 0f;
         while (!done && osp.IsShowing)
         {
+            // 场景切走 (非 Combat) → 自动关闭, 协程安全退出
+            if (GameManager.Instance == null
+                || GameManager.Instance.CurrentState != GameManager.GameState.Combat)
+            {
+                osp.ForceClose();
+                break;
+            }
+            // 安全兜底: 30 秒超时自动关闭
+            elapsed += Time.deltaTime;
+            if (elapsed > timeout) { osp.ForceClose(); break; }
             yield return null;
         }
-        // 面板关闭后再等一帧确保 UI 完全消失
         yield return new WaitForSeconds(0.1f);
     }
 
