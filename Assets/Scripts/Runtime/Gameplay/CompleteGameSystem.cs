@@ -3725,20 +3725,15 @@ public partial class CompleteGameSystem : SingletonBase<CompleteGameSystem>
         var player = GameManager.Instance.Player;
         var target = CurrentEnemy;
 
-        // 检查是否只剩本命英雄（无法附身）
-        if (IsOnlyBaseFormAlive())
+        // ===== BioAssembly 体系: 附身检查升级 =====
+        // 过去被卡: IsOnlyBaseFormAlive() + CanAcceptNewForm() (旧形态卡槽体系)
+        // 现在: 拼装是 BioAssembly 5 槽独立管理, 旧形态卡槽只 Warn 不 Block
+        bool oldFormBlock = IsOnlyBaseFormAlive() || !CanAcceptNewForm();
+        if (oldFormBlock)
         {
-            AddCombatLog("只剩本命英雄，无法附身");
-            AudioManager.Instance?.PlaySFX("error");
-            return;
-        }
-
-        // 检查是否有可用卡槽容纳新形态（死亡卡槽不可覆盖）
-        if (!CanAcceptNewForm())
-        {
-            AddCombatLog("没有可用卡槽，无法附身！");
-            AudioManager.Instance?.PlaySFX("error");
-            return;
+            // 旧卡槽满了 → 器官拼装照样能装 (BioAssembly 自己管 5 槽)
+            // 但形态切换可能失败, 给个提示让玩家知道是"器官拿到了但形态槽满"
+            AddCombatLog("⚠ 形态卡槽有限, 但器官拼装不受限制 (可继续附身)");
         }
 
         // 加入：100%成功，跳过概率判定 — 但仍然走 QTE + 拼装流程
