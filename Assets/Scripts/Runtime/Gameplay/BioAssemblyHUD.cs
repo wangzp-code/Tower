@@ -52,6 +52,7 @@ public class BioAssemblyHUD : MonoBehaviour
     }
 
     bool _built;
+    Coroutine _updateLoopCoro;
 
     void Start()
     {
@@ -82,6 +83,7 @@ public class BioAssemblyHUD : MonoBehaviour
             bas.OnOrganChaos -= HandleOrganChaos;
             bas.OnChaosFusion -= HandleChaosFusion;
         }
+        if (_updateLoopCoro != null) StopCoroutine(_updateLoopCoro);
     }
 
     void HandleGameStateChanged(GameManager.GameState state)
@@ -96,15 +98,27 @@ public class BioAssemblyHUD : MonoBehaviour
             {
                 BuildHUD();
                 HookEvents();
-                StartCoroutine(UpdateLoop());
+                _updateLoopCoro = StartCoroutine(UpdateLoop());
                 _built = true;
             }
-            gameObject.SetActive(true);
+            else if (_updateLoopCoro == null)
+            {
+                // SetActive(false) 会停掉 coroutine, 回来时重启
+                _updateLoopCoro = StartCoroutine(UpdateLoop());
+            }
+            // 显示 HUD 根元素 (UI 元素挂在 Canvas 下的 rootGo, 不是 gameObject 本身)
+            if (_rootRT != null) _rootRT.gameObject.SetActive(true);
             RefreshAll();
         }
         else
         {
-            gameObject.SetActive(false);
+            // 停止 coroutine + 隐藏 HUD 根元素
+            if (_updateLoopCoro != null)
+            {
+                StopCoroutine(_updateLoopCoro);
+                _updateLoopCoro = null;
+            }
+            if (_rootRT != null) _rootRT.gameObject.SetActive(false);
         }
     }
 
@@ -403,16 +417,6 @@ public class BioAssemblyHUD : MonoBehaviour
             _slotImgs[i].color = new Color(0.07f, 0.05f, 0.12f, 0.85f);
             _slotOutlines[i].color = TagColor(organ.def.comboTag);
             var _tmpC = _slotOutlines[i].color; _tmpC.a = 0.5f; _slotOutlines[i].color = _tmpC;
-        }
-    }
-
-    IEnumerator UpdateLoop()
-    {
-        var wait = new WaitForSeconds(0.05f);
-        while (true)
-        {
-            UpdateChaosVisuals();
-            yield return wait;
         }
     }
 
