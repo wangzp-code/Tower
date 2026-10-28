@@ -88,8 +88,9 @@ public class BioAssemblyHUD : MonoBehaviour
     {
         try
         {
-            bool show = state == GameManager.GameState.Playing
-                     || state == GameManager.GameState.Combat
+            // HUD 只在"战斗"或"战斗中暂停"显示
+            // Playing = 地图探索, 不显示; MainMenu = 菜单, 不显示
+            bool show = state == GameManager.GameState.Combat
                      || state == GameManager.GameState.Paused;
 
             if (show)
@@ -101,13 +102,12 @@ public class BioAssemblyHUD : MonoBehaviour
                     StartCoroutine(UpdateLoop());
                     _built = true;
                 }
-                // 显示 HUD 根元素 (UI 元素挂在 Canvas 下的 rootGo)
                 if (_rootRT != null) _rootRT.gameObject.SetActive(true);
                 RefreshAll();
             }
             else
             {
-                // 隐藏 HUD 根元素
+                // 地图探索 / 菜单 / 过场 / GameOver → 隐藏
                 if (_rootRT != null) _rootRT.gameObject.SetActive(false);
             }
         }
