@@ -52,11 +52,10 @@ public class BioAssemblyHUD : MonoBehaviour
     }
 
     bool _built;
-    Coroutine _updateLoopCoro;
 
     void Start()
     {
-        // 订阅 GameManager 状态切换 —— 只在 Playing/Combat 场景构建
+        // 订阅 GameManager 状态切换 —— 只在 Playing/Combat 时构建
         var gm = GameManager.Instance;
         if (gm != null)
         {
@@ -65,7 +64,7 @@ public class BioAssemblyHUD : MonoBehaviour
         }
         else
         {
-            // 兜底：GameManager 还没初始化, 默认隐藏
+            // 兜底: 默认隐藏, 等 GameManager 就绪后状态切换事件会重新触发
             gameObject.SetActive(false);
         }
     }
@@ -83,42 +82,38 @@ public class BioAssemblyHUD : MonoBehaviour
             bas.OnOrganChaos -= HandleOrganChaos;
             bas.OnChaosFusion -= HandleChaosFusion;
         }
-        if (_updateLoopCoro != null) StopCoroutine(_updateLoopCoro);
     }
 
     void HandleGameStateChanged(GameManager.GameState state)
     {
-        bool show = state == GameManager.GameState.Playing
-                 || state == GameManager.GameState.Combat
-                 || state == GameManager.GameState.Paused;
+        try
+        {
+            bool show = state == GameManager.GameState.Playing
+                     || state == GameManager.GameState.Combat
+                     || state == GameManager.GameState.Paused;
 
-        if (show)
-        {
-            if (!_built)
+            if (show)
             {
-                BuildHUD();
-                HookEvents();
-                _updateLoopCoro = StartCoroutine(UpdateLoop());
-                _built = true;
+                if (!_built)
+                {
+                    BuildHUD();
+                    HookEvents();
+                    StartCoroutine(UpdateLoop());
+                    _built = true;
+                }
+                // 显示 HUD 根元素 (UI 元素挂在 Canvas 下的 rootGo)
+                if (_rootRT != null) _rootRT.gameObject.SetActive(true);
+                RefreshAll();
             }
-            else if (_updateLoopCoro == null)
+            else
             {
-                // SetActive(false) 会停掉 coroutine, 回来时重启
-                _updateLoopCoro = StartCoroutine(UpdateLoop());
+                // 隐藏 HUD 根元素
+                if (_rootRT != null) _rootRT.gameObject.SetActive(false);
             }
-            // 显示 HUD 根元素 (UI 元素挂在 Canvas 下的 rootGo, 不是 gameObject 本身)
-            if (_rootRT != null) _rootRT.gameObject.SetActive(true);
-            RefreshAll();
         }
-        else
+        catch (System.Exception e)
         {
-            // 停止 coroutine + 隐藏 HUD 根元素
-            if (_updateLoopCoro != null)
-            {
-                StopCoroutine(_updateLoopCoro);
-                _updateLoopCoro = null;
-            }
-            if (_rootRT != null) _rootRT.gameObject.SetActive(false);
+            Debug.LogError($"[BioAssemblyHUD] HandleGameStateChanged 异常: {e.Message}\n{e.StackTrace}");
         }
     }
 
@@ -137,7 +132,8 @@ public class BioAssemblyHUD : MonoBehaviour
         var wait = new WaitForSeconds(0.05f);
         while (true)
         {
-            UpdateChaosVisuals();
+            try { UpdateChaosVisuals(); }
+            catch (System.Exception e) { Debug.LogWarning($"[BioAssemblyHUD] UpdateLoop: {e.Message}"); }
             yield return wait;
         }
     }
