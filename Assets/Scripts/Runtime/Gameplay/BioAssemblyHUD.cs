@@ -51,15 +51,29 @@ public class BioAssemblyHUD : MonoBehaviour
         gameObject.name = "BioAssemblyHUD";
     }
 
+    bool _built;
+
     void Start()
     {
-        BuildHUD();
-        HookEvents();
-        StartCoroutine(UpdateLoop());
+        // 订阅 GameManager 状态切换 —— 只在 Playing/Combat 场景构建
+        var gm = GameManager.Instance;
+        if (gm != null)
+        {
+            gm.OnGameStateChanged += HandleGameStateChanged;
+            HandleGameStateChanged(gm.CurrentState);
+        }
+        else
+        {
+            // 兜底：GameManager 还没初始化, 默认隐藏
+            gameObject.SetActive(false);
+        }
     }
 
     void OnDestroy()
     {
+        var gm = GameManager.Instance;
+        if (gm != null) gm.OnGameStateChanged -= HandleGameStateChanged;
+
         var bas = BioAssemblySystem.Instance;
         if (bas != null)
         {
@@ -67,6 +81,30 @@ public class BioAssemblyHUD : MonoBehaviour
             bas.OnComboTriggered -= HandleComboTriggered;
             bas.OnOrganChaos -= HandleOrganChaos;
             bas.OnChaosFusion -= HandleChaosFusion;
+        }
+    }
+
+    void HandleGameStateChanged(GameManager.GameState state)
+    {
+        bool show = state == GameManager.GameState.Playing
+                 || state == GameManager.GameState.Combat
+                 || state == GameManager.GameState.Paused;
+
+        if (show)
+        {
+            if (!_built)
+            {
+                BuildHUD();
+                HookEvents();
+                StartCoroutine(UpdateLoop());
+                _built = true;
+            }
+            gameObject.SetActive(true);
+            RefreshAll();
+        }
+        else
+        {
+            gameObject.SetActive(false);
         }
     }
 
