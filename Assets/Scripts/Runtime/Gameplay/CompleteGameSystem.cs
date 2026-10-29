@@ -2650,6 +2650,8 @@ public partial class CompleteGameSystem : SingletonBase<CompleteGameSystem>
             AddCombatLog($"<color=#cc66ff>🧬 {CurrentEnemy.name} 被眩晕/恐惧, 跳过本回合!</color>");
             EventBus.Emit(EventTypes.TurnEnd);
             CorruptionSkillManager.Instance?.OnTurnEnd();
+            BioAssemblySystem.Instance?.OnTurnEnd();
+            GameManager.Instance.NotifyPlayerStatsChanged();
             return;
         }
 
