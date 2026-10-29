@@ -2097,11 +2097,11 @@ public partial class CompleteGameSystem : SingletonBase<CompleteGameSystem>
             }
         }
 
-        // 教程阶段：看门犬不能被杀死，必须附身
+        // 教程阶段：看门犬不能被杀死，必须附身 — 打到 0 血回 40% HP, 给玩家附身窗口
         if (ForceTutorial && GameManager.Instance.CurrentFloor == 1 && TutorialStage == 0 && GameManager.Instance.Player.totalKillsThisRun > 0 && CurrentEnemy.id == "dog" && CurrentEnemy.hp <= 0)
         {
-            CurrentEnemy.hp = 1;
-            AddCombatLog("<color=#ff8c00>⚠ 看门犬必须被附身，不能杀死！使用附身按钮</color>");
+            CurrentEnemy.hp = Mathf.Max(CurrentEnemy.maxHp / 4, 20); // 回 25% HP (至少20), 不是1!
+            AddCombatLog("<color=#ff8c00>⚠ 看门犬不会倒下！使用附身按钮 (威压/交易/共鸣/加入) 吧</color>");
             LastMessage = "看门犬必须被附身！使用附身按钮";
             return;
         }

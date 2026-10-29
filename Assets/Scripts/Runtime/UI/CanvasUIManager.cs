@@ -23,7 +23,8 @@ public partial class CanvasUIManager : MonoBehaviour
     public static Font F()
     {
         if (_font != null) return _font;
-        _font = ThemeUIFonts.Get(16);
+        // 用 48px 创建动态字体 — 比渲染尺寸大, 缩小时锐利, 放大才模糊
+        _font = ThemeUIFonts.Get(48);
         return _font;
     }
 
