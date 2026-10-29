@@ -16,8 +16,10 @@ public class BioAssemblyHUD : MonoBehaviour
 
     // ===== 配置 =====
     [Header("位置")]
-    public float anchoredX = 0f;          // 中心锚点 X (anchor 改为底部中间)
-    public float anchoredY = 120f;        // 底部锚点 Y (避开底部战斗按钮区)
+    // 540×960 Canvas: 战斗按钮区 anchorMin.y=0.08→anchorMax.y=0.30 (Y=77~288)
+    // HUD slotHeight=100 + combo bar ≈ 180px 总高 → 需 anchoredY ≥ 300 才能完全避开
+    public float anchoredX = 0f;
+    public float anchoredY = 320f;        // 从底部往上 320px (避开 0~288 的战斗按钮区)
     public float slotWidth = 100f;       // 单槽宽度
     public float slotHeight = 100f;      // 单槽高度
     public float slotGap = 12f;          // 槽间距
