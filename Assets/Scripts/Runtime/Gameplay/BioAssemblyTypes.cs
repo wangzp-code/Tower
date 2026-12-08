@@ -101,7 +101,7 @@ namespace BioAssembly
         public PartSlot slot;
         /// <summary>UI 显示名, 如 "犬首"</summary>
         public string displayName;
-        /// <summary>emoji 或汉字图标, 如 "🐕"</summary>
+        /// <summary>emoji 或汉字图标, 如 ""</summary>
         public string iconChar;
         /// <summary>生物标签 —— Combo 匹配依据</summary>
         public ComboTag comboTag;
@@ -155,7 +155,7 @@ namespace BioAssembly
         public string id;
         /// <summary>显示名, 如 "兽性套装"</summary>
         public string displayName;
-        /// <summary>emoji 图标, 如 "🐾"</summary>
+        /// <summary>emoji 图标, 如 "爪"</summary>
         public string emoji;
         /// <summary>Combo 描述（UI Tooltip 用）</summary>
         public string description;
@@ -175,8 +175,12 @@ namespace BioAssembly
         public float critBonus;
         /// <summary>闪避率加成（float，0.25 = 25%）</summary>
         public float dodgeBonus;
+        /// <summary>吸血比例加成（float，0.15 = 造成伤害的 15% 转化为回血）</summary>
+        public float lifestealBonus;
         /// <summary>触发时是否还触发额外 combo 连锁（异种融合、奇点凝视）</summary>
         public bool triggersExtraCombo;
+        /// <summary>强度分档 (0=无/条件套, 1=小件 2件, 2=中件 3件, 3=大件 4件/终极) — 怪物数值补偿的权重</summary>
+        public int powerTier;
     }
 
     /// <summary>

@@ -76,7 +76,8 @@ Shader "Custom/UIBreakdown"
                 float flicker = sin(_Time.y * _FlickerSpeed) * 0.5 + 0.5;
                 flicker = pow(flicker, 2);
                 
-                float scanline = mod(i.uv.y * _ScanlineCount, 1);
+                // ★ mod() 是 GLSL 函数, Unity HLSL 为 fmod() — Metal 编译报 undeclared identifier
+                float scanline = fmod(i.uv.y * _ScanlineCount, 1);
                 scanline = step(0.95, scanline) * _BreakdownAmount * 0.3;
                 
                 float2 offsetR = i.uv + float2(_ChromaticAberration * _BreakdownAmount, 0);

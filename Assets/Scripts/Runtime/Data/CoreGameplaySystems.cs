@@ -17,11 +17,11 @@ public static class ClassAbilityData
 
     public static readonly Dictionary<string, UltimateInfo> Ultimates = new Dictionary<string, UltimateInfo>
     {
-        ["titan"] = new UltimateInfo { name = "泰坦之怒", icon = "※", desc = "HP×1.5 ATK+15 DEF+15，持续10回合", cooldown = 3, duration = 10 },
-        ["ghost"] = new UltimateInfo { name = "虚空行者", icon = "◎", desc = "无敌5回合(不能攻击)，结束后暴击×5", cooldown = 3, duration = 5 },
-        ["swarm"] = new UltimateInfo { name = "虫群之心", icon = "◎", desc = "释放污染/10只分身，继承80%属性", cooldown = 3, duration = 10 },
-        ["blood"] = new UltimateInfo { name = "血月狂宴", icon = "♥", desc = "全攻击100%吸血，每回合-5HP，持续8回合", cooldown = 3, duration = 8 },
-        ["mech"]  = new UltimateInfo { name = "过载核心", icon = "⚙️", desc = "污染×3转护盾+污染×2 AOE伤害，清零污染", cooldown = 4, duration = 1 }
+        ["titan"] = new UltimateInfo { name = "泰坦之怒", icon = "怒", desc = "HP×1.5 攻击+15 防御+15，持续10回合", cooldown = 3, duration = 10 },
+        ["ghost"] = new UltimateInfo { name = "虚空行者", icon = "巨", desc = "无敌5回合(不能攻击)，结束后暴击×5", cooldown = 3, duration = 5 },
+        ["swarm"] = new UltimateInfo { name = "虫群之心", icon = "巨", desc = "释放污染/10只分身，继承80%属性", cooldown = 3, duration = 10 },
+        ["blood"] = new UltimateInfo { name = "血月狂宴", icon = "生", desc = "全攻击100%吸血，每回合-5HP，持续8回合", cooldown = 3, duration = 8 },
+        ["mech"]  = new UltimateInfo { name = "过载核心", icon = "械", desc = "污染×3转护盾+污染×2 AOE伤害，清零污染", cooldown = 4, duration = 1 }
     };
 
     // 职业被动效果（每回合/每次攻击/受伤时检查）
@@ -125,11 +125,11 @@ public static class StrategyHints
         var hints = new Hint[]
         {
             new Hint { id = "low_hp", text = "► HP过低，考虑使用休息或净化道具", condition = (pl, f) => pl.hp < pl.maxHp * 0.25f },
-            new Hint { id = "high_poll", text = "⚠ 污染过高！使用净化道具或避免附身", condition = (pl, f) => pl.pollution >= 70f },
-            new Hint { id = "poll_crit", text = "☢ 污染临界！立即净化否则崩溃", condition = (pl, f) => pl.pollution >= 90f },
+            new Hint { id = "high_poll", text = "污染过高！使用净化道具或避免附身", condition = (pl, f) => pl.pollution >= 70f },
+            new Hint { id = "poll_crit", text = "污染临界！立即净化否则崩溃", condition = (pl, f) => pl.pollution >= 90f },
             new Hint { id = "no_possess", text = "► 已经3层没附身了，尝试附身获取更强形态", condition = (pl, f) => f >= 4 && pl.possessionCountThisRun == 0 },
             new Hint { id = "can_evolve", text = "► EP足够进化！菜单→进化解锁更强能力", condition = (pl, f) => pl.evolutionPoints >= 200 },
-            new Hint { id = "elite_warn", text = "⚠ 精英怪出没！做好准备再前进", condition = (pl, f) => f >= 5 },
+            new Hint { id = "elite_warn", text = "精英怪出没！做好准备再前进", condition = (pl, f) => f >= 5 },
         };
 
         foreach (var h in hints)
@@ -160,10 +160,10 @@ public static class BuildAxesData
     public static readonly Axis[] Axes = new Axis[]
     {
         new Axis { id = "tank", name = "坦克", icon = "◆", color = "#4488cc", defBonus = 2f, hpBonus = 15f },
-        new Axis { id = "hunter", name = "猎手", icon = "⚔", color = "#ff4444", atkBonus = 3f },
+        new Axis { id = "hunter", name = "猎手", icon = "攻", color = "#ff4444", atkBonus = 3f },
         new Axis { id = "parasite", name = "寄生", icon = "★", color = "#b455ff", possessBonus = 0.05f },
-        new Axis { id = "toxic", name = "腐蚀", icon = "☠", color = "#88cc00", atkBonus = 1.5f },
-        new Axis { id = "swift", name = "迅影", icon = "⚡", color = "#ffaa00", defBonus = 1f },
+        new Axis { id = "toxic", name = "腐蚀", icon = "毒", color = "#88cc00", atkBonus = 1.5f },
+        new Axis { id = "swift", name = "迅影", icon = "闪", color = "#ffaa00", defBonus = 1f },
         new Axis { id = "sentinel", name = "守卫", icon = "◆", color = "#888888", atkBonus = 1f, defBonus = 1f }
     };
 

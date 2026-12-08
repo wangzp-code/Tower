@@ -35,23 +35,45 @@ public class DamageNumberPool : SingletonBase<DamageNumberPool>
 
         var ft = GetFromPool();
         ft.text.text = text;
-        ft.text.fontSize = large ? 28 : 18;
+        ft.text.fontSize = large ? 32 : 18;
         ft.startColor = color;
         ft.text.color = color;
         ft.timer = 0f;
-        ft.duration = 1.2f;
+        ft.duration = large ? 1.6f : 1.2f;
         ft.rt.anchoredPosition = new Vector2(
             Random.Range(-80f, 80f),
             Random.Range(100f, 200f)
         );
-        ft.velocity = new Vector2(Random.Range(-20f, 20f), 80f);
+        // 暴击飘字更慢更高 — 让玩家看清暴击
+        ft.velocity = large
+            ? new Vector2(Random.Range(-15f, 15f), 55f)
+            : new Vector2(Random.Range(-20f, 20f), 80f);
         ft.go.SetActive(true);
+
+        // 发光 Shadow — 按颜色语义匹配
+        var glowShadow = ft.go.GetComponent<UnityEngine.UI.Shadow>();
+        if (glowShadow != null)
+        {
+            // 金色暴击用金色发光, 红色伤害用红发光, 治疗用绿发光
+            if (color.r > 0.85f && color.g > 0.6f && color.b < 0.5f)
+                glowShadow.effectColor = ParasiteTowerColorScheme.TextCritGoldGlow;
+            else if (color.r > 0.7f && color.g < 0.4f)
+                glowShadow.effectColor = ParasiteTowerColorScheme.TextCriticalGlow;
+            else if (color.g > 0.6f && color.r < 0.3f)
+                glowShadow.effectColor = ParasiteTowerColorScheme.TextBrightGlow;
+            else
+                glowShadow.effectColor = new Color(1, 1, 1, large ? 0.28f : 0.18f);
+            glowShadow.effectDistance = large ? new Vector2(2f, 2f) : new Vector2(1.5f, 1.5f);
+        }
     }
 
     public void SpawnDamage(int amount, bool crit)
     {
-        Color c = crit ? new Color(1f, 0.3f, 0.1f) : Color.white;
-        string txt = crit ? $"-{amount}!" : $"-{amount}";
+        // 暴击 = 金色 + 大字号 + 慢飘 (与普通白色快速飘字语义区分)
+        Color c = crit
+            ? ParasiteTowerColorScheme.WarningYellow  // 金色暴击
+            : Color.white;
+        string txt = crit ? $"★ -{amount}!" : $"-{amount}";
         Spawn(txt, c, crit);
     }
 
@@ -63,7 +85,7 @@ public class DamageNumberPool : SingletonBase<DamageNumberPool>
     public void SpawnPollution(float amount)
     {
         if (amount > 0)
-            Spawn($"+{amount:F0}☢", new Color(0.7f, 0.2f, 0.8f), false);
+            Spawn($"+{amount:F0}辐", new Color(0.78f, 0.70f, 0.38f), false);
     }
 
     FloatingText GetFromPool()
@@ -73,7 +95,7 @@ public class DamageNumberPool : SingletonBase<DamageNumberPool>
             if (!ft.go.activeSelf) return ft;
         }
 
-        var go = new GameObject("FloatTxt", typeof(RectTransform), typeof(Text), typeof(Outline));
+        var go = new GameObject("FloatTxt", typeof(RectTransform), typeof(Text), typeof(Outline), typeof(UnityEngine.UI.Shadow));
         go.transform.SetParent(_canvas.transform, false);
         var t = go.GetComponent<Text>();
         // 统一走 ThemeUIFonts,保证中文字体覆盖一致
@@ -81,8 +103,10 @@ public class DamageNumberPool : SingletonBase<DamageNumberPool>
         t.alignment = TextAnchor.MiddleCenter;
         t.raycastTarget = false;
         t.horizontalOverflow = HorizontalWrapMode.Overflow;
-        go.GetComponent<Outline>().effectColor = new Color(0, 0, 0, 0.8f);
+        go.GetComponent<Outline>().effectColor = new Color(0, 0, 0, 0.7f);
         go.GetComponent<Outline>().effectDistance = new Vector2(1, 1);
+        go.GetComponent<UnityEngine.UI.Shadow>().effectColor = new Color(1, 1, 1, 0.18f);
+        go.GetComponent<UnityEngine.UI.Shadow>().effectDistance = new Vector2(1.5f, 1.5f);
         var rt = go.GetComponent<RectTransform>();
         rt.sizeDelta = new Vector2(150, 40);
 

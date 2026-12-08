@@ -35,16 +35,16 @@ namespace HotUpdate
                 try
                 {
                     config = JsonUtility.FromJson<HotUpdateConfig>(configAsset.text);
-                    Debug.Log("[HotUpdateInitializer] Config loaded from Resources");
+                    LogHelper.Debug("[HotUpdateInitializer] Config loaded from Resources");
                 }
                 catch (System.Exception e)
                 {
-                    Debug.LogWarning($"[HotUpdateInitializer] Failed to parse config: {e.Message}, using defaults");
+                    LogHelper.Warn($"[HotUpdateInitializer] Failed to parse config: {e.Message}, using defaults");
                 }
             }
             else
             {
-                Debug.Log("[HotUpdateInitializer] Using default config");
+                LogHelper.Debug("[HotUpdateInitializer] Using default config");
             }
             
             return config;
@@ -68,11 +68,11 @@ namespace HotUpdate
             
             if (config != null && !config.enabled)
             {
-                Debug.Log("[HotUpdateInitializer] HotUpdate is disabled, skipping check");
+                LogHelper.Debug("[HotUpdateInitializer] HotUpdate is disabled, skipping check");
                 yield break;
             }
             
-            Debug.Log("[HotUpdateInitializer] Checking for updates...");
+            LogHelper.Debug("[HotUpdateInitializer] Checking for updates...");
             yield return hotUpdateManager.CheckForUpdate();
         }
         

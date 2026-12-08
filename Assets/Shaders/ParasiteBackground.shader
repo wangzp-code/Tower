@@ -172,13 +172,14 @@ Shader "Game/UI/ParasiteBackground"
                 float particle = 1 - minDist;
                 particle = smoothstep(0.45, 0.90, particle);
 
-                // 整体保留深邃但不吞色 — ×0.95
-                // 粒子呼吸感点缀 ×0.15
-                float3 finalColor = color * 0.95 + _TertiaryColor.rgb * particle * 0.18;
+                // 整体提亮 ×1.25 让 shader 动态纹理清晰可见 (原 ×0.95 太暗, 污染叠上去像纯黑)
+                // 粒子呼吸感点缀 ×0.22 让粒子更明显
+                float3 finalColor = color * 1.25 + _TertiaryColor.rgb * particle * 0.22;
                 float alpha = tex2D(_MainTex, i.uv).a;
                 return float4(finalColor, alpha);
             }
             ENDCG
         }
     }
+    Fallback "UI/Default"
 }

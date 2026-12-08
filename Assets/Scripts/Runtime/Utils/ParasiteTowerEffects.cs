@@ -87,15 +87,15 @@ public static class ParasiteTowerEffects
     // 屏幕特效配置
     public static class ScreenEffects
     {
-        // 污染视觉效果
+        // 污染视觉效果 — 统一"青→金→橙红→红"渐变，和 UI 主色同家族不打架
         public static class PollutionOverlay
         {
-            // 30-70%: 紫粉渐变，70%+ 由 ScreenEffectsManager 动态生成血红效果
-            public static readonly Color Level30 = new Color(0.5f, 0.2f, 0.7f, 0.18f);
-            public static readonly Color Level50 = new Color(0.7f, 0.15f, 0.5f, 0.28f);
-            public static readonly Color Level70 = new Color(0.85f, 0.12f, 0.25f, 0.4f);
-            public static readonly Color Level85 = new Color(0.9f, 0.08f, 0.15f, 0.55f);
-            public static readonly Color Level100 = new Color(1f, 0.95f, 0.95f, 0.9f);
+            // 30%: 淡青 alpha0.22 → 50%: 青金 alpha0.32 → 70%: 橙红 alpha0.45 → 85%: 深红 alpha0.60
+            public static readonly Color Level30 = new Color(0.10f, 0.78f, 0.62f, 0.22f);   // 主强调青 淡
+            public static readonly Color Level50 = new Color(0.45f, 0.70f, 0.46f, 0.33f);   // 青→金 过渡
+            public static readonly Color Level70 = new Color(0.85f, 0.38f, 0.22f, 0.46f);   // 橙红
+            public static readonly Color Level85 = new Color(0.88f, 0.18f, 0.22f, 0.60f);   // 警示红
+            public static readonly Color Level100 = new Color(0.95f, 0.12f, 0.15f, 0.72f);  // 深红覆盖
         }
 
         // 高污染RGB分离参数

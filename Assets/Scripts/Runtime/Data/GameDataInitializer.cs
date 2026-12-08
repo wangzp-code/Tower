@@ -22,11 +22,11 @@ public static class GameDataInitializer
             EnsureShopItemsExist();
             EnsureAchievementsExist();
 
-            Debug.Log("[GameDataInitializer] All data assets verified");
+            LogHelper.Debug("[GameDataInitializer] All data assets verified");
         }
         catch (Exception e)
         {
-            Debug.LogError($"[GameDataInitializer] Data initialization failed: {e.Message}");
+            LogHelper.Error($"[GameDataInitializer] Data initialization failed: {e.Message}");
         }
     }
 
@@ -35,7 +35,7 @@ public static class GameDataInitializer
         var config = Resources.Load<GameConfig>("Data/GameConfig");
         if (config == null)
         {
-            Debug.LogWarning("[GameDataInitializer] GameConfig not found, creating default");
+            LogHelper.Warn("[GameDataInitializer] GameConfig not found, creating default");
             config = ScriptableObject.CreateInstance<GameConfig>();
             SetDefaultGameConfig(config);
         }
@@ -74,7 +74,7 @@ public static class GameDataInitializer
         var firstMonster = Resources.Load<MonsterData>("Data/Monsters/Slime");
         if (firstMonster == null)
         {
-            Debug.LogWarning("[GameDataInitializer] No monster data found - runtime monster data must be provided");
+            LogHelper.Warn("[GameDataInitializer] No monster data found - runtime monster data must be provided");
         }
     }
 
@@ -83,7 +83,7 @@ public static class GameDataInitializer
         var firstClass = Resources.Load<ClassData>("Data/Classes/Warrior");
         if (firstClass == null)
         {
-            Debug.LogWarning("[GameDataInitializer] No class data found - runtime class data must be provided");
+            LogHelper.Warn("[GameDataInitializer] No class data found - runtime class data must be provided");
         }
     }
 
@@ -92,7 +92,7 @@ public static class GameDataInitializer
         var firstForm = Resources.Load<FormData>("Data/Forms/Normal Form");
         if (firstForm == null)
         {
-            Debug.LogWarning("[GameDataInitializer] No form data found - runtime form data must be provided");
+            LogHelper.Warn("[GameDataInitializer] No form data found - runtime form data must be provided");
         }
     }
 
@@ -101,7 +101,7 @@ public static class GameDataInitializer
         var firstFragment = Resources.Load<FragmentData>("Data/Fragments/Strength Shard");
         if (firstFragment == null)
         {
-            Debug.LogWarning("[GameDataInitializer] No fragment data found - runtime fragment data must be provided");
+            LogHelper.Warn("[GameDataInitializer] No fragment data found - runtime fragment data must be provided");
         }
     }
 
@@ -110,7 +110,7 @@ public static class GameDataInitializer
         var firstItem = Resources.Load<ShopItemData>("Data/ShopItems/Health Potion");
         if (firstItem == null)
         {
-            Debug.LogWarning("[GameDataInitializer] No shop item data found - runtime shop data must be provided");
+            LogHelper.Warn("[GameDataInitializer] No shop item data found - runtime shop data must be provided");
         }
     }
 
@@ -119,7 +119,7 @@ public static class GameDataInitializer
         var firstAchievement = Resources.Load<AchievementData>("Data/Achievements/First Blood");
         if (firstAchievement == null)
         {
-            Debug.LogWarning("[GameDataInitializer] No achievement data found - runtime achievement data must be provided");
+            LogHelper.Warn("[GameDataInitializer] No achievement data found - runtime achievement data must be provided");
         }
     }
 

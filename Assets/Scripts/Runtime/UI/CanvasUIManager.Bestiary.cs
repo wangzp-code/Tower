@@ -11,7 +11,8 @@ public partial class CanvasUIManager
     public void ShowBestiaryPanel()
     {
         if (_bestOvl != null) Destroy(_bestOvl);
-        var content = BuildOverlayScaffold(ref _bestOvl, "BestOvl", "异种图鉴", Gold, OvlBg, "bg_bestiary", "icon_bestiary");
+        var content = BuildOverlayScaffold(ref _bestOvl, "BestOvl", "异种图鉴", Gold, OvlBgDense, "bg_bestiary", "icon_bestiary");
+        BuildArchiveTabs(content, "best", _bestOvl);
 
         var seen = GameManager.Instance?.Player?.seenMonsterTypes;
         HashSet<string> seenSet;
@@ -30,7 +31,7 @@ public partial class CanvasUIManager
             if (seenSet.Contains(m.id)) discovered++;
         }
 
-        var progressTxt = TxtGo(content.transform, $"已收集 <color=#00ffd0><b>{discovered}</b></color> / {total}", 13, Dim);
+        var progressTxt = TxtGo(content.transform, $"已收集 <color=#00ffd0><b>{discovered}</b></color> / {total}", 13, Bright);
         progressTxt.alignment = TextAnchor.MiddleCenter;
         progressTxt.gameObject.AddComponent<LayoutElement>().preferredHeight = 24;
 
@@ -44,7 +45,8 @@ public partial class CanvasUIManager
 
             if (found)
             {
-                var (card, cvl) = ClickCard(content.transform, CardBg, 70);
+                // 已发现 — 实色卡, 不透明
+                var (card, cvl) = ClickCard(content.transform, SolidCardBg, 70);
 
                 var nameRow = new GameObject("NameRow", typeof(RectTransform), typeof(HorizontalLayoutGroup));
                 nameRow.transform.SetParent(cvl.transform, false);
@@ -58,7 +60,7 @@ public partial class CanvasUIManager
                 var zoneTxt = TxtGo(nameRow.transform, $"Z{m.zone}", 11, Dim);
                 zoneTxt.gameObject.AddComponent<LayoutElement>().preferredWidth = 28;
 
-                Txt(cvl, $"HP {m.hp}  ATK {m.atk}  DEF {m.def}", 12, Dim, 18);
+                Txt(cvl, $"HP {m.hp}  ATK {m.atk}  DEF {m.def}", 12, MidGrayBright, 18);
 
                 string traits = m.traits != null ? string.Join(", ", m.traits) : "";
                 if (!string.IsNullOrEmpty(traits))
@@ -69,9 +71,10 @@ public partial class CanvasUIManager
             }
             else
             {
-                var (card, cvl) = InfoCard(content.transform, LockedCardBg, 70);
-                Txt(cvl, "???", 14, new Color(0.3f, 0.3f, 0.4f), 22);
-                Label(cvl, LocalizationData.T("未发现"), new Color(0.2f, 0.2f, 0.3f));
+                // 未发现 — 更深的暗色卡 + 更亮的 "???"
+                var (card, cvl) = InfoCard(content.transform, LockedCardSolidBg, 70);
+                Txt(cvl, "???", 14, new Color(0.38f, 0.40f, 0.52f), 22);
+                Label(cvl, LocalizationData.T("未发现"), new Color(0.28f, 0.30f, 0.40f));
             }
         }
 
@@ -135,7 +138,7 @@ public partial class CanvasUIManager
 
         var nameTxt = TxtGo(infoVL.transform, m.name, 18, new Color(m.color.r * 1.2f, m.color.g * 1.2f, m.color.b * 1.2f));
         nameTxt.fontStyle = FontStyle.Bold;
-        nameTxt.horizontalOverflow = HorizontalWrapMode.Overflow;
+        nameTxt.horizontalOverflow = HorizontalWrapMode.Wrap;
         var nameLE = nameTxt.gameObject.AddComponent<LayoutElement>();
         nameLE.preferredHeight = 24;
         nameLE.preferredWidth = 120;
@@ -143,7 +146,7 @@ public partial class CanvasUIManager
         nameLE.minWidth = 60;
         nameLE.flexibleWidth = 1;
         var subTxt = TxtGo(infoVL.transform, $"区域 {m.zone}  |  {(m.boss ? "BOSS" : "普通异种")}", 11, Dim);
-        subTxt.horizontalOverflow = HorizontalWrapMode.Overflow;
+        subTxt.horizontalOverflow = HorizontalWrapMode.Wrap;
         var subLE = subTxt.gameObject.AddComponent<LayoutElement>();
         subLE.preferredHeight = 16;
         subLE.preferredWidth = 120;
@@ -163,9 +166,9 @@ public partial class CanvasUIManager
         sHL.spacing = 8; sHL.childForceExpandWidth = true; sHL.childForceExpandHeight = true;
         sHL.padding = new RectOffset(4, 4, 0, 0);
 
-        CreateStatCard(statsRow.transform, "❤️", "HP", m.hp.ToString(), new Color(0.8f, 0.2f, 0.2f));
-        CreateStatCard(statsRow.transform, "⚔️", "ATK", m.atk.ToString(), new Color(0.2f, 0.6f, 0.8f));
-        CreateStatCard(statsRow.transform, "◆", "DEF", m.def.ToString(), new Color(0.4f, 0.7f, 0.4f));
+        CreateStatCard(statsRow.transform, "♥", "生", m.hp.ToString(), new Color(0.8f, 0.2f, 0.2f));
+        CreateStatCard(statsRow.transform, "攻", "攻", m.atk.ToString(), new Color(0.2f, 0.6f, 0.8f));
+        CreateStatCard(statsRow.transform, "◆", "防", m.def.ToString(), new Color(0.4f, 0.7f, 0.4f));
 
         // --- Lore / Archive description (with orange left bar) ---
         string lore = GetMonsterLore(m.id);
@@ -290,7 +293,7 @@ public partial class CanvasUIManager
             case "plague": return "体内携带着能改写基因的病毒。靠近它的生物都会开始变异。";
             case "origin": return "最初的寄生体原型。所有异种的基因都源自于它。";
             case "boss4": return "数据中心的核心防御系统。半机械半生物的终极造物。";
-            case "boss5": return "塔顶的最终存在。它就是寄生塔本身的意志。";
+            case "boss5": return "塔顶的最终存在。它就是血肉拼装塔本身的意志。";
             default: return "档案数据缺失。该异种的详细信息尚未被记录。";
         }
     }
@@ -360,8 +363,8 @@ public partial class CanvasUIManager
             case "slime": return "◯";
             case "dog": return "♠";
             case "gecko": return "~";
-            case "drone": return "※";
-            case "boss1": return "☠";
+            case "drone": return "怒";
+            case "boss1": return "毒";
             case "wolf": return "♦";
             case "spider": return "×";
             case "bat": return "▼";
@@ -373,13 +376,13 @@ public partial class CanvasUIManager
             case "mantis": return "†";
             case "beetle": return "‡";
             case "worm": return "÷";
-            case "moth": return "◇";
+            case "moth": return "防";
             case "scorpion": return "♜";
-            case "hydra": return "♛";
+            case "hydra": return "领";
             case "boss3": return "⊕";
             case "shade": return "●";
             case "lurker": return "□";
-            case "wraith": return "◎";
+            case "wraith": return "巨";
             case "voidbeast": return "■";
             case "nightmare": return "▲";
             case "watcher": return "◉";
@@ -388,11 +391,11 @@ public partial class CanvasUIManager
             case "titan": return "↓";
             case "chaos": return "○";
             case "deathknight": return "⚰";
-            case "horror": return "♥";
+            case "horror": return "生";
             case "colossus": return "◄";
             case "plague": return "☣";
             case "origin": return "★";
-            case "boss5": return "⭐";
+            case "boss5": return "";
             case "human": return "↑";
             default: return "❓";
         }

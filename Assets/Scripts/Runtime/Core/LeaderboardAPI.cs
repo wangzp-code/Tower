@@ -8,8 +8,38 @@ using System.Threading.Tasks;
 
 public class LeaderboardAPI : SingletonBase<LeaderboardAPI>
 {
+    // ═══════════════════════════════════════════════════════════════════════
+    // ★ TODO: 上线前必须替换这个占位域名!
+    //   把下面两处 "https://YOUR-API-DOMAIN-HERE.com" 改成你的真实生产 API 地址
+    //   Release 构建硬编码, 玩家不能再用 PlayerPrefs 改 baseUrl 指自己的假服务器
+    //   Editor/Development 版仍允许 PlayerPrefs("PT_API_BASE") 覆盖方便开发调试
+    // ═══════════════════════════════════════════════════════════════════════
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+    private const string PROD_BASE = "https://YOUR-API-DOMAIN-HERE.com";
+#else
+    private const string PROD_BASE = "https://YOUR-API-DOMAIN-HERE.com";
+#endif
 
-    private const string DEFAULT_BASE = "";
+    // ★ Salt — 客户端算 checksum 时加的盐, 防止玩家伪造 run
+    private const string RUN_CHECKSUM_SALT = "PARA_ASSEMBLY_V1_RUN";
+
+    protected override void Awake()
+    {
+        base.Awake();
+#if !UNITY_EDITOR && !DEVELOPMENT_BUILD
+        // ★ Release 构建启动时检查 — 占位域名会让所有网络请求 404, 必须一眼看到
+        if (PROD_BASE.Contains("YOUR-API-DOMAIN-HERE"))
+        {
+            Debug.LogError("╔══════════════════════════════════════════════════════════╗\n" +
+                           "║  ★★★ 紧急警告 ★★★                                        ║\n" +
+                           "║  LeaderboardAPI.PROD_BASE 还是占位域名!                    ║\n" +
+                           "║  上线前必须替换成真实生产 API 地址, 否则所有排行榜/昵称     ║\n" +
+                           "║  校验/Run 提交都会失败。                                   ║\n" +
+                           "║  文件位置: Assets/Scripts/Runtime/Core/LeaderboardAPI.cs   ║\n" +
+                           "╚══════════════════════════════════════════════════════════╝");
+        }
+#endif
+    }
 
     protected override void OnDestroy()
     {
@@ -23,9 +53,38 @@ public class LeaderboardAPI : SingletonBase<LeaderboardAPI>
 
     private string GetBase()
     {
-        if (!string.IsNullOrEmpty(PlayerPrefs.GetString("PT_API_BASE")))
-            return PlayerPrefs.GetString("PT_API_BASE").TrimEnd('/');
-        return DEFAULT_BASE;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        var overrideBase = PlayerPrefs.GetString("PT_API_BASE", "");
+        if (!string.IsNullOrEmpty(overrideBase)) return overrideBase.TrimEnd('/');
+#endif
+        return PROD_BASE;
+    }
+
+    /// <summary>
+    /// 对 RunData 核心字段算一个简单 checksum — 后端可以重算比对,
+    /// 防止玩家直接 curl 伪造 /api/v1/runs 请求污染榜单。
+    /// 纯客户端 Salt 不是加密, 但足够挡住大多数普通篡改。
+    /// </summary>
+    private static uint ComputeRunChecksum(RunData run)
+    {
+        if (run == null) return 0;
+        var sb = new StringBuilder(256);
+        sb.Append(run.uid ?? "").Append('|')
+          .Append(run.mode ?? "").Append('|')
+          .Append(run.playerClass ?? "").Append('|')
+          .Append(run.floor).Append('|')
+          .Append(run.score).Append('|')
+          .Append(run.seed ?? "").Append('|')
+          .Append(run.version ?? "").Append('|')
+          .Append(RUN_CHECKSUM_SALT);
+        // 用纯 managed 的 FNV-1a hash (32 位) — 无外部依赖
+        uint hash = 2166136261u;
+        foreach (char c in sb.ToString())
+        {
+            hash ^= (byte)c;
+            hash *= 16777619u;
+        }
+        return hash;
     }
 
     public async Task<LeaderboardResponse> FetchLeaderboard(string type, string period = null, string cls = null, int limit = 50)
@@ -167,6 +226,7 @@ public class LeaderboardAPI : SingletonBase<LeaderboardAPI>
 
         string url = $"{baseUrl}/api/v1/runs";
         string body = JsonUtility.ToJson(run);
+        string checksum = ComputeRunChecksum(run).ToString("x8");
 
         using (var request = new UnityWebRequest(url, "POST"))
         {
@@ -174,6 +234,9 @@ public class LeaderboardAPI : SingletonBase<LeaderboardAPI>
             request.uploadHandler = new UploadHandlerRaw(bodyRaw);
             request.downloadHandler = new DownloadHandlerBuffer();
             request.SetRequestHeader("Content-Type", "application/json");
+            // ★ 请求签名 header — 后端可重算比对, 防止 curl 直接伪造榜单
+            request.SetRequestHeader("X-Run-Checksum", checksum);
+            request.SetRequestHeader("X-Client-Version", run?.version ?? "0.0.0");
             request.timeout = 10;
 
             var operation = request.SendWebRequest();

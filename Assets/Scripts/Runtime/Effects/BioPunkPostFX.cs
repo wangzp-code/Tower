@@ -19,6 +19,14 @@ public class BioPunkPostFX : MonoBehaviour
 
     Texture2D _scanlineTex;
 
+    // 脏标记缓存 — Image.color 没变就跳过, 避免每帧触发 Canvas Rebuild
+    Color _cachedVigColor, _cachedGrainColor, _cachedScanColor, _cachedRedColor;
+    void SetImgColor(Image img, Color c, ref Color cached)
+    {
+        if (img == null) return;
+        if (c != cached) { img.color = c; cached = c; }
+    }
+
     public void Initialize(Canvas parentCanvas)
     {
         if (_vignette != null) return;
@@ -94,17 +102,18 @@ public class BioPunkPostFX : MonoBehaviour
         float grain = baseGrain + pollutionBoost;
         if (grain <= 0.001f)
         {
-            _grain.color = Color.clear;
+            SetImgColor(_grain, Color.clear, ref _cachedGrainColor);
         }
         else
         {
             float n = Mathf.PerlinNoise(_grainSeed, 0.37f);
             float grainFlicker = n * 0.7f + 0.3f;
-            _grain.color = new Color(
-                0.5f + _pollutionIntensity * 0.3f,
-                0.3f + _pollutionIntensity * 0.2f,
-                0.3f + _pollutionIntensity * 0.2f,
-                n * grain * grainFlicker);
+            // 颗粒层严格红色调, B 严格 0
+            SetImgColor(_grain, new Color(
+                0.6f + _pollutionIntensity * 0.3f,
+                0.1f + _pollutionIntensity * 0.2f,
+                0f,
+                n * grain * grainFlicker), ref _cachedGrainColor);
         }
 
         // 4) 扫描线层 — 污染 > 0.3 时淡入, 频率随污染加快
@@ -112,17 +121,18 @@ public class BioPunkPostFX : MonoBehaviour
         {
             if (_pollutionIntensity <= 0.01f)
             {
-                _scanlines.color = Color.clear;
+                SetImgColor(_scanlines, Color.clear, ref _cachedScanColor);
             }
             else
             {
                 float scanlineAlpha = Mathf.SmoothStep(0f, 0.6f, _pollutionIntensity) * 0.45f;
                 float scanlineColorShift = _pollutionIntensity;
-                _scanlines.color = new Color(
-                    0.65f + scanlineColorShift * 0.25f,
-                    0.45f - scanlineColorShift * 0.1f,
-                    0.45f - scanlineColorShift * 0.1f,
-                    scanlineAlpha);
+                // 纯红扫描线, 严禁蓝/紫成分, B 严格 0
+                SetImgColor(_scanlines, new Color(
+                    0.88f,
+                    0.12f - scanlineColorShift * 0.12f,
+                    0f,
+                    scanlineAlpha), ref _cachedScanColor);
             }
         }
 
@@ -132,42 +142,41 @@ public class BioPunkPostFX : MonoBehaviour
         {
             if (combinedPollution <= 0.01f)
             {
-                _redPulse.color = Color.clear;
+                SetImgColor(_redPulse, Color.clear, ref _cachedRedColor);
             }
             else
             {
-                float pulseFreq = 0.5f + combinedPollution * 2.5f;   // 污染越重脉动越快
+                float pulseFreq = 0.5f + combinedPollution * 2.5f;
                 float pulse = Mathf.Sin(Time.time * pulseFreq) * 0.5f + 0.5f;
-                float pulseAlpha = Mathf.SmoothStep(0f, 0.7f, _pollutionIntensity) * (0.18f + pulse * 0.22f);
-                float flashBoost = _pollutionFlashAmount * 0.5f;
-                _redPulse.color = new Color(
-                    0.8f + combinedPollution * 0.2f,
-                    0.15f,
-                    0.25f,
-                    pulseAlpha + flashBoost);
+                float pulseAlpha = Mathf.SmoothStep(0f, 0.7f, _pollutionIntensity) * (0.12f + pulse * 0.18f);
+                float flashBoost = Mathf.Min(_pollutionFlashAmount * 0.35f, 0.15f);
+                SetImgColor(_redPulse, new Color(
+                    0.88f + combinedPollution * 0.12f,
+                    0.05f,
+                    0f,
+                    Mathf.Min(pulseAlpha + flashBoost, 0.35f)), ref _cachedRedColor);
             }
         }
 
-        // 6) 暗角层 — 基础暗角 + 污染时红光偏移
+        // 6) 暗角层 — 次级暗角 (主暗角在 ScreenEffectsManager), 封顶 0.38
         if (_vignette != null)
         {
             if (combinedPollution <= 0.01f)
             {
-                // 基础暗角 (常亮, 不透明, 用 radial gradient)
-                _vignette.color = new Color(0.02f, 0.01f, 0.05f, 0.20f);
+                SetImgColor(_vignette, new Color(0f, 0f, 0f, 0.15f), ref _cachedVigColor);
             }
             else
             {
-                float vigAlpha = 0.20f + combinedPollution * 0.45f;
+                float vigAlpha = 0.15f + combinedPollution * 0.20f;  // 封顶 0.35
                 if (combinedPollution > 0.3f)
                 {
-                    float vigPulse = Mathf.Sin(Time.time * (1f + combinedPollution * 3f)) * 0.15f + 0.85f;
-                    float redShift = combinedPollution * 0.25f;
-                    _vignette.color = new Color(0.02f + redShift, 0.01f, 0.05f + redShift * 0.5f, vigAlpha * vigPulse);
+                    float vigPulse = Mathf.Sin(Time.time * (1f + combinedPollution * 3f)) * 0.10f + 0.90f;
+                    float redShift = combinedPollution * 0.22f;
+                    SetImgColor(_vignette, new Color(redShift, 0.01f, 0f, Mathf.Min(vigAlpha * vigPulse, 0.38f)), ref _cachedVigColor);
                 }
                 else
                 {
-                    _vignette.color = new Color(0.02f, 0.01f, 0.05f, vigAlpha);
+                    SetImgColor(_vignette, new Color(0f, 0f, 0f, Mathf.Min(vigAlpha, 0.22f)), ref _cachedVigColor);
                 }
             }
         }

@@ -16,22 +16,60 @@ public class StorySystem : SingletonBase<StorySystem>
     public List<IntroLine> introLines = new List<IntroLine>();
     public int introCurrentIndex = -1;
     public bool introPlaying = false;
+    GameMode _introBuiltForMode = (GameMode)(-1);  // 上次构建开场白时的模式 — 换模式必须重建
 
     public List<IntroLine> GetIntroScript()
     {
-        if (introLines.Count == 0) InitializeIntro();
+        var mode = GameManager.Instance != null ? GameManager.Instance.CurrentMode : GameMode.Short;
+        if (introLines.Count == 0 || _introBuiltForMode != mode)
+        {
+            InitializeIntro();
+            _introBuiltForMode = mode;
+        }
         return introLines;
     }
 
     void InitializeIntro()
     {
-        introLines = new List<IntroLine>
+        // ★ 开场故事按模式区分 — 三种玩法节奏不同, 开场叙事各自贴合
+        var mode = GameManager.Instance != null ? GameManager.Instance.CurrentMode : GameMode.Short;
+        switch (mode)
         {
-            new IntroLine { speaker = "神秘声音", text = "你醒了。记不起自己是谁，只清楚一件事——你在塔里。", colorHex = "#ffcc44" },
-            new IntroLine { speaker = "神秘声音", text = "这座塔没有出口。只有向上走，或者成为塔的一部分。", colorHex = "#ff8866" },
-            new IntroLine { speaker = "系统", text = "第 1 层 — 入口通道已解锁。警告：污染值已初始化。", colorHex = "#88ccff" },
-            new IntroLine { speaker = "神秘声音", text = "杀死敌人，占据他们的身体。这是你唯一的活路。", colorHex = "#aa66ff" }
-        };
+            case GameMode.Classic:
+                introLines = new List<IntroLine>
+                {
+                    new IntroLine { speaker = "神秘声音", text = "你醒了。记不起自己是谁，只清楚一件事——你在塔里。", colorHex = "#ffcc44" },
+                    new IntroLine { speaker = "神秘声音", text = "传说塔顶藏着\"本源\"——一切血肉的起点。也有人说过：那是所有寄生体的墓。", colorHex = "#ff8866" },
+                    new IntroLine { speaker = "系统", text = "第 1 层 — 入口通道已解锁。警告：污染值已初始化。", colorHex = "#88ccff" },
+                    new IntroLine { speaker = "神秘声音", text = "50 层，每一层都在筛选。活到顶的，才配知道自己是什么。", colorHex = "#aa66ff" }
+                };
+                break;
+            case GameMode.Expedition:
+                introLines = new List<IntroLine>
+                {
+                    new IntroLine { speaker = "神秘声音", text = "你又醒了。这不是第一次——塔把你抛进了更深的循环。", colorHex = "#ffcc44" },
+                    new IntroLine { speaker = "系统", text = "远征协议启动。每个 Stage 是塔的一段切面，越深越陌生。", colorHex = "#88ccff" },
+                    new IntroLine { speaker = "神秘声音", text = "远征没有终点，只有更深处。带上你的军团，寄生者。", colorHex = "#aa66ff" }
+                };
+                break;
+            case GameMode.Daily:
+            case GameMode.Weekly:
+                introLines = new List<IntroLine>
+                {
+                    new IntroLine { speaker = "系统", text = "今日变异词已加载。塔今早心情不好——规则变了。", colorHex = "#88ccff" },
+                    new IntroLine { speaker = "神秘声音", text = "同样的塔，不一样的獠牙。试试手气吧。", colorHex = "#ffcc44" }
+                };
+                break;
+            default: // Short 短局
+                introLines = new List<IntroLine>
+                {
+                    new IntroLine { speaker = "神秘声音", text = "你醒了。记不起自己是谁，只清楚一件事——你在塔里。", colorHex = "#ffcc44" },
+                    new IntroLine { speaker = "神秘声音", text = "这座塔没有出口。只有向上走，或者成为塔的一部分。", colorHex = "#ff8866" },
+                    new IntroLine { speaker = "系统", text = "第 1 层 — 入口通道已解锁。警告：污染值已初始化。", colorHex = "#88ccff" },
+                    new IntroLine { speaker = "神秘声音", text = "杀死敌人，占据他们的身体。这是你唯一的活路。", colorHex = "#aa66ff" }
+                };
+                break;
+        }
     }
 
     public struct StoryTrigger
@@ -91,7 +129,7 @@ public class StorySystem : SingletonBase<StorySystem>
         {
             floor = 10,
             type = "revelation",
-            title = "◇ 认知冲击",
+            title = "DEF 认知冲击",
             text = "当你踏入这一层，一阵剧痛撕裂你的脑海。\n\n无数记忆碎片涌入——实验室的白光、冰冷的仪器、以及一个反复出现的声音：\n\n\"实验体...觉醒...成为...\"\n\n记忆突然中断，但你感觉自己变得更加强大了。",
             rewardName = "...继续前进",
             storyReward = "echo_heal"
@@ -101,7 +139,7 @@ public class StorySystem : SingletonBase<StorySystem>
         {
             floor = 15,
             type = "fragment",
-            title = "◈ 记忆碎片",
+            title = "记忆碎片",
             text = "墙壁上浮现出模糊的影像。你看到了另一个自己——或者说是，另一个宿主。\n\n\"每一次死亡都是蜕变，每一次寄生都是进化。\"\n\n声音在你耳边低语，像是来自深渊的呼唤。",
             rewardName = "接受记忆",
             storyReward = "dead_relic"
@@ -121,7 +159,7 @@ public class StorySystem : SingletonBase<StorySystem>
         {
             floor = 25,
             type = "fragment",
-            title = "◎ 深渊回响",
+            title = "巨 深渊回响",
             text = "深渊在召唤。\n\n你听到了无数声音——那些曾经在这里死去的实验体的哀嚎。但其中一个声音格外清晰：\n\n\"加入我们...成为一体...\"\n\n你感到污染正在侵蚀你的意识，但同时也带来了力量。",
             rewardName = "倾听深渊",
             storyReward = "cognitive_split"
@@ -131,7 +169,7 @@ public class StorySystem : SingletonBase<StorySystem>
         {
             floor = 30,
             type = "revelation",
-            title = "⚡ 残响之力",
+            title = "残响之力",
             text = "一道耀眼的光芒笼罩了你。\n\n\"你的进化之路已经开启。选择一条道路，成为真正的存在。\"\n\n你感到力量在体内沸腾，等待着释放。",
             rewardName = "接受力量",
             storyReward = "echo_power"
@@ -161,7 +199,7 @@ public class StorySystem : SingletonBase<StorySystem>
         {
             floor = 45,
             type = "fragment",
-            title = "◎ 递归觉醒",
+            title = "巨 递归觉醒",
             text = "你站在了塔的边缘。\n\n下方是无尽的深渊，上方是刺眼的光芒。你终于理解了这座塔的真相——它不是一个地方，而是一个循环。\n\n\"突破循环，成为新的存在。\"\n\n这是最后的考验。",
             rewardName = "突破循环",
             storyReward = "recursive_awaken"
@@ -199,7 +237,7 @@ public class StorySystem : SingletonBase<StorySystem>
                 p.defense += 2;
                 p.maxHp += 15;
                 p.hp = Mathf.Min(p.maxHp, p.hp + 15);
-                CompleteGameSystem.Instance.AddCombatLog("◈ 回声走廊：ATK+2 DEF+2 MaxHP+15");
+                CompleteGameSystem.Instance.AddCombatLog("回声走廊：攻击+2 防御+2 生命上限+15");
             }
         });
 
@@ -223,7 +261,7 @@ public class StorySystem : SingletonBase<StorySystem>
                 p.defense += 3;
                 p.maxHp += 20;
                 p.hp = Mathf.Min(p.maxHp, p.hp + 20);
-                CompleteGameSystem.Instance.AddCombatLog("◈ 镜中低语：ATK+3 DEF+3 MaxHP+20");
+                CompleteGameSystem.Instance.AddCombatLog("镜中低语：攻击+3 防御+3 生命上限+20");
             }
         });
 
@@ -245,7 +283,7 @@ public class StorySystem : SingletonBase<StorySystem>
                 var p = GameManager.Instance.Player;
                 p.maxHp += 25;
                 p.hp = Mathf.Min(p.maxHp, p.hp + 10);
-                CompleteGameSystem.Instance.AddCombatLog("☢️ 寄生共鸣：MaxHP+25 HP+10");
+                CompleteGameSystem.Instance.AddCombatLog("[辐] 寄生共鸣：生命上限+25 HP+10");
             }
         });
 
@@ -266,7 +304,7 @@ public class StorySystem : SingletonBase<StorySystem>
             {
                 var p = GameManager.Instance.Player;
                 p.defense += 3;
-                CompleteGameSystem.Instance.AddCombatLog("☠ 亡者记忆：DEF+3");
+                CompleteGameSystem.Instance.AddCombatLog("毒 亡者记忆：防御+3");
             }
         });
 
@@ -287,7 +325,7 @@ public class StorySystem : SingletonBase<StorySystem>
             {
                 var p = GameManager.Instance.Player;
                 p.attack += 4;
-                CompleteGameSystem.Instance.AddCombatLog("◎ 孤独探索者：ATK+4");
+                CompleteGameSystem.Instance.AddCombatLog("巨 孤独探索者：攻击+4");
             }
         });
 
@@ -324,13 +362,13 @@ public class StorySystem : SingletonBase<StorySystem>
                 {
                     p.attack += 1;
                     p.defense += 1;
-                    CompleteGameSystem.Instance.AddCombatLog("★ 墙壁暗格：ATK+1 DEF+1");
+                    CompleteGameSystem.Instance.AddCombatLog("★ 墙壁暗格：攻击+1 防御+1");
                 }
                 else
                 {
                     int heal = Mathf.FloorToInt(p.maxHp * 0.3f);
                     p.hp = Mathf.Min(p.maxHp, p.hp + heal);
-                    p.pollution = Mathf.Max(0, p.pollution - 5);
+                    PollutionSystem.Instance?.ReducePollution(5f);
                     CompleteGameSystem.Instance.AddCombatLog("★ 墙壁暗格：回复30%HP 污染-5%");
                 }
             }
@@ -348,6 +386,7 @@ public class StorySystem : SingletonBase<StorySystem>
         if (p.storyFlags.ContainsKey("floor_" + floor)) return;
 
         p.storyFlags["floor_" + floor] = true;
+        MetaProgressSystem.Instance?.OnTraitUnlock("story_floor_" + floor);
 
         // JS original: each story event awards EP from StoryData
         var storyEvent = System.Array.Find(StoryData.Events, e => e.floor == floor);
@@ -393,13 +432,13 @@ public class StorySystem : SingletonBase<StorySystem>
         {
             case "parasite_instinct":
                 p.attack += 3;
-                CompleteGameSystem.Instance.AddCombatLog("★ 寄生本能觉醒：ATK+3");
+                CompleteGameSystem.Instance.AddCombatLog("★ 寄生本能觉醒：攻击+3");
                 break;
 
             case "echo_heal":
                 p.maxHp += 20;
                 p.hp = Mathf.Min(p.maxHp, p.hp + 10);
-                CompleteGameSystem.Instance.AddCombatLog("♥ 记忆回声：MaxHP+20 HP+10");
+                CompleteGameSystem.Instance.AddCombatLog("HP 记忆回声：生命上限+20 HP+10");
                 break;
 
             case "dead_relic":
@@ -422,30 +461,30 @@ public class StorySystem : SingletonBase<StorySystem>
 
             case "cognitive_split":
                 p.defense += 2;
-                CompleteGameSystem.Instance.AddCombatLog("☢️ 认知裂变：DEF+2");
+                CompleteGameSystem.Instance.AddCombatLog("[辐] 认知裂变：防御+2");
                 break;
 
             case "echo_power":
                 p.evolutionPoints += 300;
-                CompleteGameSystem.Instance.AddCombatLog("⚡ 残响之力：获得300EP");
+                CompleteGameSystem.Instance.AddCombatLog("残响之力：获得300EP");
                 break;
 
             case "foresight":
                 p.attack += 2;
                 p.defense += 2;
-                CompleteGameSystem.Instance.AddCombatLog("◉ 预知残像：ATK+2 DEF+2");
+                CompleteGameSystem.Instance.AddCombatLog("◉ 预知残像：攻击+2 防御+2");
                 break;
 
             case "memory_fusion":
                 p.attack += 8;
                 p.defense += 5;
-                CompleteGameSystem.Instance.AddCombatLog("★ 记忆融合：ATK+8 DEF+5");
+                CompleteGameSystem.Instance.AddCombatLog("★ 记忆融合：攻击+8 防御+5");
                 break;
 
             case "recursive_awaken":
                 p.maxHp += 50;
                 p.hp = p.maxHp;
-                CompleteGameSystem.Instance.AddCombatLog("◎ 递归觉醒：MaxHP+50，HP回满");
+                CompleteGameSystem.Instance.AddCombatLog("巨 递归觉醒：生命上限+50，HP回满");
                 break;
         }
 

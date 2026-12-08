@@ -9,6 +9,8 @@ public class MainMenuUI : MonoBehaviour
     Canvas _canvas;
     RectTransform _root;
     Font _font;
+    // ★ 批次5: 主菜单微光脉动
+    Image _bgGlow;
 
     // Challenge panel
     GameObject _challengePanel;
@@ -22,13 +24,14 @@ public class MainMenuUI : MonoBehaviour
         return _font;
     }
 
-    static readonly Color Cyan = new Color(0.15f, 0.95f, 0.85f);
-    static readonly Color Gold = new Color(1f, 0.75f, 0.3f);
-    static readonly Color Purp = new Color(0.65f, 0.25f, 0.95f);
-    static readonly Color Dim = new Color(0.4f, 0.4f, 0.55f);
-    static readonly Color Bright = new Color(0.98f, 0.98f, 0.99f);
-    static readonly Color PanelBg = new Color(0.05f, 0.03f, 0.1f);
-    static readonly Color CardBg = new Color(0.08f, 0.06f, 0.14f);
+    // ★ 批次7: 去紫化 — 全部指向 ParasiteTowerColorScheme, 与游戏内体系统一
+    static readonly Color Cyan = ParasiteTowerColorScheme.HealthGreen;       // 原 (0.15f, 0.95f, 0.85f) → accent 青
+    static readonly Color Gold = ParasiteTowerColorScheme.WarningYellow;      // 原 (1f, 0.75f, 0.3f) → 警告金
+    static readonly Color Purp = ParasiteTowerColorScheme.CriticalRed;       // 原 (0.65f, 0.25f, 0.95f) → CriticalRed 警示红
+    static readonly Color Dim = ParasiteTowerColorScheme.TextMuted;           // 原 (0.4f, 0.4f, 0.55f) → TextMuted
+    static readonly Color Bright = ParasiteTowerColorScheme.TextPrimary;       // 原 (0.98f, 0.98f, 0.99f) → TextPrimary
+    static readonly Color PanelBg = ParasiteTowerColorScheme.SlateMid;        // 原 (0.05f, 0.03f, 0.1f) → SlateMid
+    static readonly Color CardBg = ParasiteTowerColorScheme.NearBlack;        // 原 (0.08f, 0.06f, 0.14f) → NearBlack
 
     void Awake()
     {
@@ -52,10 +55,34 @@ public class MainMenuUI : MonoBehaviour
 
         BuildMainMenu();
         BuildChallengePanel();
+
+        // ★ 批次7: 主菜单入场淡入 — 整个 Canvas alpha 0→1, 0.5s ease-out
+        StartCoroutine(AnimateMenuEntrance());
+    }
+
+    System.Collections.IEnumerator AnimateMenuEntrance()
+    {
+        var cg = _root.GetComponent<CanvasGroup>();
+        if (cg == null) cg = _root.gameObject.AddComponent<CanvasGroup>();
+        cg.alpha = 0f;
+        cg.blocksRaycasts = false;
+        float dur = 0.50f;
+        float t = 0;
+        while (t < dur)
+        {
+            t += Time.unscaledDeltaTime;
+            float p = t / dur;
+            float e = 1f - Mathf.Pow(1f - p, 3f);
+            cg.alpha = e;
+            yield return null;
+        }
+        cg.alpha = 1f;
+        cg.blocksRaycasts = true;
     }
 
     void BuildMainMenu()
     {
+        // ★ 背景从纯黑(0.03,0.02,0.05)→深石板蓝, 有基调不发闷
         var bgGo = new GameObject("Background", typeof(RectTransform), typeof(Image));
         bgGo.transform.SetParent(_root, false);
         var bgRT = bgGo.GetComponent<RectTransform>();
@@ -64,7 +91,21 @@ public class MainMenuUI : MonoBehaviour
         bgRT.offsetMin = Vector2.zero;
         bgRT.offsetMax = Vector2.zero;
         var bgImg = bgGo.GetComponent<Image>();
-        bgImg.color = new Color(0.03f, 0.02f, 0.05f);
+        // 冷石板蓝底 + 一丝 accent 青, 不再像关了灯
+        bgImg.color = new Color(0.06f, 0.08f, 0.14f);
+
+        // ★ 中部径向柔光灯 — accent 青, alpha 0.12 明显但不抢眼
+        var glowGo = new GameObject("BgGlow", typeof(RectTransform), typeof(Image));
+        glowGo.transform.SetParent(_root, false);
+        var glowRT = glowGo.GetComponent<RectTransform>();
+        glowRT.anchorMin = Vector2.zero;
+        glowRT.anchorMax = Vector2.one;
+        glowRT.offsetMin = Vector2.zero;
+        glowRT.offsetMax = Vector2.zero;
+        _bgGlow = glowGo.GetComponent<Image>();
+        // 从 0.025 → 0.12, 让主菜单背景能看出呼吸感, 不是一片死黑
+        _bgGlow.color = new Color(0.10f, 0.78f, 0.62f, 0.12f);
+        _bgGlow.raycastTarget = false;
 
         var vl = new GameObject("MainVL", typeof(RectTransform), typeof(VerticalLayoutGroup));
         vl.transform.SetParent(_root, false);
@@ -82,7 +123,7 @@ public class MainMenuUI : MonoBehaviour
 
         Spacer(vl, 100);
 
-        var titleGo = new GameObject("Title", typeof(RectTransform), typeof(Text));
+        var titleGo = new GameObject("Title", typeof(RectTransform), typeof(Text), typeof(Outline), typeof(UnityEngine.UI.Shadow));
         titleGo.transform.SetParent(vl.transform, false);
         var titleRT = titleGo.GetComponent<RectTransform>();
         titleRT.sizeDelta = new Vector2(0, 60);
@@ -92,7 +133,14 @@ public class MainMenuUI : MonoBehaviour
         titleTxt.color = Bright;
         titleTxt.alignment = TextAnchor.MiddleCenter;
         titleTxt.fontStyle = FontStyle.Bold;
-        titleTxt.text = "你也是我";
+        titleTxt.text = "血肉拼装塔";
+        // ★ 批次7: 主标题发光 — Outline accent 青 + Shadow 同色发光
+        var titleOL = titleGo.GetComponent<Outline>();
+        titleOL.effectColor = ParasiteTowerColorScheme.GlowBorder;
+        titleOL.effectDistance = new Vector2(2f, 2f);
+        var titleSH = titleGo.GetComponent<UnityEngine.UI.Shadow>();
+        titleSH.effectColor = ParasiteTowerColorScheme.TextBrightGlow;
+        titleSH.effectDistance = new Vector2(3f, 3f);
 
         Spacer(vl, 15);
 
@@ -129,9 +177,10 @@ public class MainMenuUI : MonoBehaviour
         lastCard.transform.SetParent(vl.transform, false);
         var lastCardRT = lastCard.GetComponent<RectTransform>();
         lastCardRT.sizeDelta = new Vector2(0, 160);
+        // ★ 从硬编码 → UiCardBg, 卡片不再发闷
         lastCard.GetComponent<Image>().color = hasValidSave
-            ? new Color(0.06f, 0.05f, 0.1f)
-            : new Color(0.04f, 0.04f, 0.06f, 0.6f);
+            ? ParasiteTowerColorScheme.UiCardBg
+            : new Color(ParasiteTowerColorScheme.NearBlack.r, ParasiteTowerColorScheme.NearBlack.g, ParasiteTowerColorScheme.NearBlack.b, 0.55f);
         lastCard.GetComponent<Image>().material = null;
 
         var cardBorder = new GameObject("CardBorder", typeof(RectTransform), typeof(Image));
@@ -142,8 +191,8 @@ public class MainMenuUI : MonoBehaviour
         cardBorderRT.offsetMin = new Vector2(-2, -2);
         cardBorderRT.offsetMax = new Vector2(2, 2);
         cardBorder.GetComponent<Image>().color = hasValidSave
-            ? new Color(0.15f, 0.95f, 0.85f, 0.3f)
-            : new Color(0.3f, 0.3f, 0.35f, 0.2f);
+            ? new Color(ParasiteTowerColorScheme.HealthGreen.r, ParasiteTowerColorScheme.HealthGreen.g, ParasiteTowerColorScheme.HealthGreen.b, 0.45f)
+            : new Color(0.3f, 0.3f, 0.35f, 0.25f);
 
         var cardVL = new GameObject("CardVL", typeof(RectTransform), typeof(VerticalLayoutGroup));
         cardVL.transform.SetParent(lastCard.transform, false);
@@ -286,8 +335,8 @@ public class MainMenuUI : MonoBehaviour
         string[][] leftItems = {
             new string[] {"★", "成就回响", "#00ffd0"},
             new string[] {"◆", "异种图鉴", "#ffd700"},
-            new string[] {"◎", "记忆档案", "#ff006e"},
-            new string[] {"◇", "残响圣坛", "#ffd700"}
+            new string[] {"巨", "记忆档案", "#ff006e"},
+            new string[] {"防", "残响圣坛", "#ffd700"}
         };
 
         foreach (var item in leftItems)
@@ -308,10 +357,10 @@ public class MainMenuUI : MonoBehaviour
         rightVL.childAlignment = TextAnchor.MiddleCenter;
 
         string[][] rightItems = {
-            new string[] {"※", "暗塔排行", "#8844ff"},
-            new string[] {"◇", "终端设置", "#999999"},
+            new string[] {"怒", "暗塔排行", "#8844ff"},
+            new string[] {"防", "终端设置", "#999999"},
             new string[] {"†", "残响商店", "#ff9933"},
-            new string[] {"◎", "每日登录", "#00ffd0"}
+            new string[] {"巨", "每日登录", "#00ffd0"}
         };
 
         foreach (var item in rightItems)
@@ -386,17 +435,36 @@ public class MainMenuUI : MonoBehaviour
         var btnRT = btnGo.GetComponent<RectTransform>();
         btnRT.sizeDelta = new Vector2(320, 52);
 
+        // ★ 底色从纯黑(0.10,0.08,0.14)→ UiBtnBg 蓝灰半透, 有实感不再隐身
         var btnImg = btnGo.GetComponent<Image>();
-        btnImg.color = hasSave ? new Color(0.1f, 0.08f, 0.14f) : new Color(0.06f, 0.05f, 0.08f);
+        btnImg.color = hasSave
+            ? ParasiteTowerColorScheme.UiBtnBg
+            : ParasiteTowerColorScheme.NearBlack;
         btnImg.material = null;
 
+        // ★ 加 Border 外框层 — accent 青, alpha 0.55, 让按钮有独立感
+        var borderGo = new GameObject("Border", typeof(RectTransform), typeof(Image));
+        borderGo.transform.SetParent(btnGo.transform, false);
+        var borderRT = borderGo.GetComponent<RectTransform>();
+        borderRT.anchorMin = new Vector2(-1, -1);
+        borderRT.anchorMax = new Vector2(1, 1);
+        borderRT.offsetMin = new Vector2(-2, -2);
+        borderRT.offsetMax = new Vector2(2, 2);
+        var borderImg = borderGo.GetComponent<Image>();
+        borderImg.color = hasSave
+            ? new Color(ParasiteTowerColorScheme.HealthGreen.r, ParasiteTowerColorScheme.HealthGreen.g, ParasiteTowerColorScheme.HealthGreen.b, 0.55f)
+            : new Color(0.3f, 0.3f, 0.35f, 0.25f);
+
+        // ★ Outline 内层发光 — alpha 0.35→0.50, 更明显
         var outline = btnGo.GetComponent<Outline>();
-        outline.effectColor = hasSave ? new Color(0f, 1f, 0.8f, 0.35f) : new Color(0.3f, 0.3f, 0.35f, 0.2f);
+        outline.effectColor = hasSave
+            ? new Color(ParasiteTowerColorScheme.HealthGreen.r, ParasiteTowerColorScheme.HealthGreen.g, ParasiteTowerColorScheme.HealthGreen.b, 0.50f)
+            : new Color(0.3f, 0.3f, 0.35f, 0.25f);
         outline.effectDistance = new Vector2(1, 1);
 
         var shadow = btnGo.AddComponent<Shadow>();
-        shadow.effectColor = new Color(0, 0, 0, 0.25f);
-        shadow.effectDistance = new Vector2(0, -2);
+        shadow.effectColor = new Color(0, 0, 0, 0.35f);
+        shadow.effectDistance = new Vector2(0, -3);
 
         var txtGo = new GameObject("Txt", typeof(RectTransform), typeof(Text));
         txtGo.transform.SetParent(btnGo.transform, false);
@@ -412,7 +480,14 @@ public class MainMenuUI : MonoBehaviour
         var btn = btnGo.GetComponent<Button>();
         btn.interactable = hasSave;
         btn.targetGraphic = btnImg;
-        btn.colors = new ColorBlock { normalColor = btnImg.color, highlightedColor = new Color(0.15f,0.12f,0.18f,1f), pressedColor = new Color(0.07f,0.05f,0.09f,1f), disabledColor = new Color(0.05f,0.04f,0.06f,0.65f), colorMultiplier = 1f, fadeDuration = 0.1f };
+        // ★ ColorBlock 也换成 UiBtnBg / UiBtnBgHover, 悬停不再是微微变亮而是明显过渡
+        btn.colors = new ColorBlock {
+            normalColor = btnImg.color,
+            highlightedColor = ParasiteTowerColorScheme.UiBtnBgHover,
+            pressedColor = ParasiteTowerColorScheme.UiBtnBg,
+            disabledColor = new Color(ParasiteTowerColorScheme.NearBlack.r, ParasiteTowerColorScheme.NearBlack.g, ParasiteTowerColorScheme.NearBlack.b, 0.55f),
+            colorMultiplier = 1f, fadeDuration = 0.12f
+        };
         if (hasSave) btnGo.AddComponent<ButtonPressFeedback>();
 
         return btn;
@@ -425,17 +500,29 @@ public class MainMenuUI : MonoBehaviour
         var btnRT = btnGo.GetComponent<RectTransform>();
         btnRT.sizeDelta = new Vector2(320, 48);
 
+        // ★ 底色从纯黑→UiBtnBg, 和 Continue 按钮风格统一
         var btnImg = btnGo.GetComponent<Image>();
-        btnImg.color = new Color(0.06f, 0.05f, 0.08f);
+        btnImg.color = ParasiteTowerColorScheme.UiBtnBg;
         btnImg.material = null;
 
+        // ★ 外框 Border — accent 青 alpha 0.55
+        var borderGo = new GameObject("Border", typeof(RectTransform), typeof(Image));
+        borderGo.transform.SetParent(btnGo.transform, false);
+        var borderRT = borderGo.GetComponent<RectTransform>();
+        borderRT.anchorMin = new Vector2(-1, -1);
+        borderRT.anchorMax = new Vector2(1, 1);
+        borderRT.offsetMin = new Vector2(-2, -2);
+        borderRT.offsetMax = new Vector2(2, 2);
+        var borderImg = borderGo.GetComponent<Image>();
+        borderImg.color = new Color(ParasiteTowerColorScheme.HealthGreen.r, ParasiteTowerColorScheme.HealthGreen.g, ParasiteTowerColorScheme.HealthGreen.b, 0.55f);
+
         var outline = btnGo.GetComponent<Outline>();
-        outline.effectColor = new Color(0f, 1f, 0.8f, 0.35f);
+        outline.effectColor = new Color(ParasiteTowerColorScheme.HealthGreen.r, ParasiteTowerColorScheme.HealthGreen.g, ParasiteTowerColorScheme.HealthGreen.b, 0.50f);
         outline.effectDistance = new Vector2(1, 1);
 
         var shadow = btnGo.AddComponent<Shadow>();
-        shadow.effectColor = new Color(0, 0, 0, 0.24f);
-        shadow.effectDistance = new Vector2(0, -2);
+        shadow.effectColor = new Color(0, 0, 0, 0.35f);
+        shadow.effectDistance = new Vector2(0, -3);
 
         var txtGo = new GameObject("Txt", typeof(RectTransform), typeof(Text));
         txtGo.transform.SetParent(btnGo.transform, false);
@@ -450,7 +537,13 @@ public class MainMenuUI : MonoBehaviour
 
         var btn = btnGo.GetComponent<Button>();
         btn.targetGraphic = btnImg;
-        btn.colors = new ColorBlock { normalColor = btnImg.color, highlightedColor = new Color(0.12f,0.09f,0.14f,1f), pressedColor = new Color(0.08f,0.06f,0.1f,1f), disabledColor = new Color(0.04f,0.04f,0.06f,0.65f), colorMultiplier = 1f, fadeDuration = 0.1f };
+        btn.colors = new ColorBlock {
+            normalColor = btnImg.color,
+            highlightedColor = ParasiteTowerColorScheme.UiBtnBgHover,
+            pressedColor = ParasiteTowerColorScheme.UiBtnBg,
+            disabledColor = new Color(ParasiteTowerColorScheme.NearBlack.r, ParasiteTowerColorScheme.NearBlack.g, ParasiteTowerColorScheme.NearBlack.b, 0.55f),
+            colorMultiplier = 1f, fadeDuration = 0.12f
+        };
         btnGo.AddComponent<ButtonPressFeedback>();
 
         return btn;
@@ -465,13 +558,18 @@ public class MainMenuUI : MonoBehaviour
         var btnRT = btnGo.GetComponent<RectTransform>();
         btnRT.sizeDelta = new Vector2(100, 68);
 
+        // ★ 底色换成 UiCardBg / UiCardBgHover, 卡片化风格
         var btnImg = btnGo.GetComponent<Image>();
-        btnImg.color = highlight ? new Color(0.12f, 0.08f, 0.18f) : new Color(0.06f, 0.05f, 0.09f);
+        btnImg.color = highlight
+            ? ParasiteTowerColorScheme.UiCardBgHover
+            : ParasiteTowerColorScheme.UiCardBg;
         var mat = Resources.Load<Material>("Materials/UI/Default");
         if (mat != null) btnImg.material = mat;
 
         var outline = btnGo.GetComponent<Outline>();
-        outline.effectColor = highlight ? new Color(1f, 0.8f, 0.3f, 0.5f) : new Color(0.3f, 0.4f, 0.6f, 0.3f);
+        outline.effectColor = highlight
+            ? new Color(ParasiteTowerColorScheme.WarningYellow.r, ParasiteTowerColorScheme.WarningYellow.g, ParasiteTowerColorScheme.WarningYellow.b, 0.55f)
+            : new Color(ParasiteTowerColorScheme.HealthGreen.r, ParasiteTowerColorScheme.HealthGreen.g, ParasiteTowerColorScheme.HealthGreen.b, 0.35f);
         outline.effectDistance = new Vector2(1, 1);
 
         if (highlight)
@@ -565,25 +663,28 @@ public class MainMenuUI : MonoBehaviour
         
         if (isEnter)
         {
-            btnImg.color = new Color(0.15f, 0.12f, 0.22f);
-            outline.effectColor = new Color(0.3f, 1f, 0.9f, 0.7f);
+            // ★ 悬停态 → UiBtnBgHover 明显变亮, accent 青描边加强
+            btnImg.color = ParasiteTowerColorScheme.UiCardBgHover;
+            outline.effectColor = new Color(ParasiteTowerColorScheme.HealthGreen.r, ParasiteTowerColorScheme.HealthGreen.g, ParasiteTowerColorScheme.HealthGreen.b, 0.70f);
             outline.effectDistance = new Vector2(2, 2);
             if (iconTxt != null)
             {
                 iconTxt.fontSize = 24;
-                iconTxt.color = new Color(0.3f, 1f, 0.9f);
+                iconTxt.color = ParasiteTowerColorScheme.HealthGreen;
             }
             if (nameTxt != null)
             {
                 nameTxt.fontSize = 11;
-                nameTxt.color = new Color(0.9f, 0.95f, 1f);
+                nameTxt.color = ParasiteTowerColorScheme.TextPrimary;
             }
             btnGo.transform.localScale = Vector3.Lerp(btnGo.transform.localScale, new Vector3(1.05f, 1.05f, 1f), 0.2f);
         }
         else
         {
-            btnImg.color = isHighlight ? new Color(0.12f, 0.08f, 0.18f) : new Color(0.06f, 0.05f, 0.09f);
-            outline.effectColor = isHighlight ? new Color(1f, 0.8f, 0.3f, 0.5f) : new Color(0.3f, 0.4f, 0.6f, 0.3f);
+            btnImg.color = isHighlight ? ParasiteTowerColorScheme.UiCardBgHover : ParasiteTowerColorScheme.UiCardBg;
+            outline.effectColor = isHighlight
+                ? new Color(ParasiteTowerColorScheme.WarningYellow.r, ParasiteTowerColorScheme.WarningYellow.g, ParasiteTowerColorScheme.WarningYellow.b, 0.55f)
+                : new Color(ParasiteTowerColorScheme.HealthGreen.r, ParasiteTowerColorScheme.HealthGreen.g, ParasiteTowerColorScheme.HealthGreen.b, 0.35f);
             outline.effectDistance = new Vector2(1, 1);
             if (iconTxt != null)
             {
@@ -757,6 +858,20 @@ public class MainMenuUI : MonoBehaviour
         Application.OpenURL("https://example.com/shop");
     }
 
+    // ★ 批次5+升级: 主菜单背景 accent 青脉动 — alpha 0.08~0.16, 2.0 rad/s 缓慢呼吸
+    void Update()
+    {
+        if (_bgGlow != null)
+        {
+            float t = Time.time * 2.0f;
+            // 0.12 ± 0.04, 和上面背景初始 alpha 0.12 对应, 有明显呼吸感但不抢戏
+            float a = 0.12f + 0.04f * Mathf.Sin(t);
+            var c = _bgGlow.color;
+            c.a = a;
+            _bgGlow.color = c;
+        }
+    }
+
     void BuildChallengePanel()
     {
         _challengePanel = new GameObject("ChallengePanel", typeof(RectTransform), typeof(Image));
@@ -768,7 +883,7 @@ public class MainMenuUI : MonoBehaviour
         panelRT.offsetMax = Vector2.zero;
         
         var panelImg = _challengePanel.GetComponent<Image>();
-        panelImg.color = new Color(0.03f, 0.02f, 0.05f, 0.95f);
+        panelImg.color = new Color(0.13f, 0.15f, 0.24f, 0.90f);
 
         var mainVL = new GameObject("MainVL", typeof(RectTransform), typeof(VerticalLayoutGroup));
         mainVL.transform.SetParent(_challengePanel.transform, false);
@@ -901,7 +1016,7 @@ public class MainMenuUI : MonoBehaviour
         var customTitleTxt = customTitleGo.GetComponent<Text>();
         customTitleTxt.font = F();
         customTitleTxt.fontSize = 14;
-        customTitleTxt.color = new Color(0.8f, 0.6f, 1f);
+        customTitleTxt.color = ParasiteTowerColorScheme.HealthGreen;
         customTitleTxt.alignment = TextAnchor.MiddleCenter;
         customTitleTxt.fontStyle = FontStyle.Bold;
         customTitleTxt.text = "自定义种子";

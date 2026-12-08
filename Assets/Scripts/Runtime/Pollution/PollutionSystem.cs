@@ -48,7 +48,28 @@ public class PollutionSystem : SingletonBase<PollutionSystem>
         EventBus.Emit(EventTypes.PlayerStatsChanged);
         CheckTierTransition(oldTier, player.pollution);
 
-        if (isBurstMode && player.pollution < 70f)
+        // ★ 退出爆发用 config.pollutionThreshold - 10 的滞后值, 避免阈值附近抖动
+        float exitThreshold = (ConfigManager.Instance?.GetGameConfig()?.pollutionThreshold ?? 70f) - 10f;
+        if (isBurstMode && player.pollution < exitThreshold)
+        {
+            ExitBurstMode();
+        }
+    }
+
+    /// <summary>直接设污染到目标值 (祭坛抉择/终极技清零等) — 统一入口, 触发所有副作用</summary>
+    public void SetPollutionTo(float target)
+    {
+        var player = GameManager.Instance.Player;
+        string oldTier = PollutionPassiveSystem.GetPollutionTier(player.pollution).label;
+        player.pollution = Mathf.Clamp(target, 0f, GetMaxPollution());
+        EventBus.Emit(EventTypes.PollutionChanged, player.pollution);
+        EventBus.Emit(EventTypes.PlayerStatsChanged);
+        CheckTierTransition(oldTier, player.pollution);
+        CheckBurstMode();
+
+        // ★ 退出爆发用 config.pollutionThreshold - 10 的滞后值
+        float exitThreshold = (ConfigManager.Instance?.GetGameConfig()?.pollutionThreshold ?? 70f) - 10f;
+        if (isBurstMode && player.pollution < exitThreshold)
         {
             ExitBurstMode();
         }
@@ -118,7 +139,7 @@ public class PollutionSystem : SingletonBase<PollutionSystem>
                                       new Color(0.9f, 0.3f, 0.3f);
                     
                     CompleteGameSystem.Instance?.AddCombatLog($"<color=#{ColorUtility.ToHtmlStringRGB(hintColor)}>◆ 污染提示: {messages[i]}</color>");
-                    CanvasUIManager.Instance?.ShowFlashBanner($"◆ {messages[i]}", hintColor, 3f);
+                    // ★ 提示减法: 首局教学横幅已删 — 与常驻污染 tier 横幅(同档位触发)信息重复, 战斗日志保留
                 }
             }
         }
@@ -137,7 +158,9 @@ public class PollutionSystem : SingletonBase<PollutionSystem>
     private void CheckBurstMode()
     {
         var player = GameManager.Instance.Player;
-        var config = ConfigManager.Instance.GetGameConfig();
+        // ★ ConfigManager 空引用 guard — 没初始化时直接跳过
+        var config = ConfigManager.Instance?.GetGameConfig();
+        if (config == null) return;
 
         if (!isBurstMode && player.pollution >= config.pollutionThreshold)
         {
@@ -148,29 +171,46 @@ public class PollutionSystem : SingletonBase<PollutionSystem>
     private void EnterBurstMode()
     {
         isBurstMode = true;
+        // ★ vNext 埋点: 爆发模式触发 — 看有多少玩家会进入高风险状态
+        EventBus.Emit(EventTypes.PollutionBurst);
     }
 
     private void ExitBurstMode()
     {
+        if (isBurstMode)
+        {
+            // ★ vNext 埋点: 爆发模式退出 — 追踪玩家是否靠污染减伤/祭坛清零逃出
+            EventBus.Emit(EventTypes.PollutionExitBurst);
+        }
         isBurstMode = false;
     }
 
     private void OnPollutionMaxed()
     {
         var player = GameManager.Instance.Player;
+
+        // ★ vNext 埋点: 污染满格 — 核心漏斗节点 (有多少玩家是被污染搞死的)
+        EventBus.Emit(EventTypes.PollutionMax, player.pollution);
+
+        string oldTier = PollutionPassiveSystem.GetPollutionTier(player.pollution).label;
+
         if (player.collapseResistCharges > 0)
         {
             player.collapseResistCharges--;
             player.pollution = 70f;
-            EventBus.Emit(EventTypes.PollutionChanged, player.pollution);
-            EventBus.Emit(EventTypes.PlayerStatsChanged);
-            return;
+        }
+        else
+        {
+            player.hp = Mathf.Max(1, Mathf.RoundToInt(player.maxHp * 0.3f));
+            player.pollution = 70f;
         }
 
-        player.hp = Mathf.Max(1, Mathf.RoundToInt(player.maxHp * 0.3f));
-        player.pollution = 70f;
         EventBus.Emit(EventTypes.PollutionChanged, player.pollution);
         EventBus.Emit(EventTypes.PlayerStatsChanged);
+
+        // ★ 污染从满格被打到 70% —— 应触发阶段标签刷新 + 退出爆发状态
+        CheckTierTransition(oldTier, player.pollution);
+        ExitBurstMode();
     }
 
     public bool IsBurstModeActive()

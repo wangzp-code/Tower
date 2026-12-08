@@ -197,7 +197,7 @@ public partial class CanvasUIManager
         var vl = skeleton.AddComponent<VerticalLayoutGroup>();
         vl.childAlignment = TextAnchor.MiddleCenter;
 
-        var icon = TxtGo(skeleton.transform, "⌛", 22, SlateText);
+        var icon = TxtGo(skeleton.transform, "", 22, SlateText);
         icon.alignment = TextAnchor.MiddleCenter;
         icon.fontStyle = FontStyle.Normal;
 
@@ -214,18 +214,22 @@ public partial class CanvasUIManager
                 return;
             }
 
+            // ★ await 前缓存 LeaderboardAPI 单例 —— 避免 await 回来后 Instance 已换
+            var api = LeaderboardAPI.Instance;
+            if (api == null) return;
+
             var reqTab = _lbState.tab;
             var reqSub = _lbState.tab == "score" ? _lbState.period : (_lbState.tab == "class" ? _lbState.cls : "");
 
             object result = null;
             if (_lbState.tab == "score")
-                result = await LeaderboardAPI.Instance.FetchLeaderboard("score", _lbState.period);
+                result = await api.FetchLeaderboard("score", _lbState.period);
             else if (_lbState.tab == "speed")
-                result = await LeaderboardAPI.Instance.FetchLeaderboard("speed");
+                result = await api.FetchLeaderboard("speed");
             else if (_lbState.tab == "daily")
-                result = await LeaderboardAPI.Instance.FetchLeaderboard("daily");
+                result = await api.FetchLeaderboard("daily");
             else if (_lbState.tab == "class")
-                result = await LeaderboardAPI.Instance.FetchLeaderboard("class", cls: _lbState.cls);
+                result = await api.FetchLeaderboard("class", cls: _lbState.cls);
             else if (_lbState.tab == "me")
             {
                 string uid = PlayerPrefs.GetString("PT_UID", "");
@@ -234,9 +238,11 @@ public partial class CanvasUIManager
                     ShowNoIdentityMessage();
                     return;
                 }
-                result = await LeaderboardAPI.Instance.FetchMyLeaderboard(uid);
+                result = await api.FetchMyLeaderboard(uid);
             }
 
+            // ★ await 后状态守卫 —— 玩家在 await 期间切换了 tab 或销毁了面板
+            if (_rankBody == null) return;   // 面板已关
             if (_lbState.tab != reqTab) return;
             if (_lbState.tab == "score" && _lbState.period != reqSub) return;
             if (_lbState.tab == "class" && _lbState.cls != reqSub) return;
@@ -252,7 +258,8 @@ public partial class CanvasUIManager
         }
         catch (Exception e)
         {
-
+            // ★ async void 里异常不被上层捕获 —— 必须显式 catch 防止 crash
+            LogHelper.Warn($"排行榜加载失败: {e.Message}");
             ShowLocalFallback("无法连接服务器，显示本地记录");
         }
     }

@@ -125,24 +125,24 @@ public static class BioAssemblyHelper
         switch (pe)
         {
             case PassiveEffect.None: return "—";
-            case PassiveEffect.RegenPerTurn: return $"💚 每回合回 {fmt} HP";
-            case PassiveEffect.BleedOnHit: return $"🩸 {fmt} 概率流血";
-            case PassiveEffect.FirstStrike: return $"⚡ {fmt} 先攻概率";
-            case PassiveEffect.CritRate: return $"💥 {fmt} 暴击率";
-            case PassiveEffect.DodgeRate: return $"👟 {fmt} 闪避率";
-            case PassiveEffect.DefReduceEnemy: return $"🛠 降低敌人 DEF {(int)val}";
-            case PassiveEffect.AoeAttack: return "🌊 AOE 攻击";
-            case PassiveEffect.IgnoreDef: return $"🔧 {fmt} 无视 DEF";
-            case PassiveEffect.MultiAttack: return "⚔ 额外一次攻击";
-            case PassiveEffect.PoisonDot: return $"☠ {fmt} DOT";
-            case PassiveEffect.SilkWebStun: return $"🕸 {fmt} 概率眩晕";
-            case PassiveEffect.PhaseDodge: return $"🌫 {fmt} 相位躲避";
-            case PassiveEffect.LifeSteal: return $"🩸 吸血 {fmt}";
-            case PassiveEffect.FearChance: return $"😱 {fmt} 恐惧";
-            case PassiveEffect.CounterChance: return $"🛡 {fmt} 反击概率";
-            case PassiveEffect.OverloadCdReduction: return $"🔄 CD -{fmt}";
-            case PassiveEffect.PollutionDrain: return $"💠 {fmt} 减少污染";
-            case PassiveEffect.PollutionDamage: return "🔮 污染爆发";
+            case PassiveEffect.RegenPerTurn: return $"每回合回 {fmt} HP";
+            case PassiveEffect.BleedOnHit: return $"概率流血 {fmt}";
+            case PassiveEffect.FirstStrike: return $"先攻概率 {fmt}";
+            case PassiveEffect.CritRate: return $"暴击率 {fmt}";
+            case PassiveEffect.DodgeRate: return $"闪避率 {fmt}";
+            case PassiveEffect.DefReduceEnemy: return $"降低敌人 DEF {(int)val}";
+            case PassiveEffect.AoeAttack: return "AOE 攻击";
+            case PassiveEffect.IgnoreDef: return $"无视 DEF {fmt}";
+            case PassiveEffect.MultiAttack: return "额外攻击一次";
+            case PassiveEffect.PoisonDot: return $"中毒 每回合 {fmt} 伤害";
+            case PassiveEffect.SilkWebStun: return $"概率眩晕 {fmt}";
+            case PassiveEffect.PhaseDodge: return $"相位躲避 {fmt}";
+            case PassiveEffect.LifeSteal: return $"吸血 {fmt}";
+            case PassiveEffect.FearChance: return $"概率恐惧 {fmt}";
+            case PassiveEffect.CounterChance: return $"反击概率 {fmt}";
+            case PassiveEffect.OverloadCdReduction: return $"CD -{fmt}";
+            case PassiveEffect.PollutionDrain: return $"减少污染 {fmt}";
+            case PassiveEffect.PollutionDamage: return "污染爆发";
             default: return pe.ToString();
         }
     }

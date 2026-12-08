@@ -48,7 +48,7 @@ namespace HotUpdate
             config = newConfig;
             if (resourceManager != null) resourceManager.Initialize(config);
             if (downloadManager != null) downloadManager.Initialize(config);
-            Debug.Log($"[HotUpdateManager] Config updated, enabled={config.enabled}");
+            LogHelper.Debug($"[HotUpdateManager] Config updated, enabled={config.enabled}");
         }
 
         void OnDestroy()
@@ -92,7 +92,7 @@ namespace HotUpdate
             OnStateChanged?.Invoke(this, HotUpdateEventArgs.CheckComplete(false, ""));
             
             string versionUrl = config.baseUrl + config.versionFileName;
-            Debug.Log($"[HotUpdateManager] Requesting: {versionUrl}");
+            LogHelper.Debug($"[HotUpdateManager] Requesting: {versionUrl}");
             
             string responseText = null;
             bool gotResponse = false;
@@ -110,18 +110,18 @@ namespace HotUpdate
                 
                 yield return request.SendWebRequest();
                 
-                Debug.Log($"[HotUpdateManager] Response: code={request.responseCode}, result={request.result}, error={request.error}");
+                LogHelper.Debug($"[HotUpdateManager] Response: code={request.responseCode}, result={request.result}, error={request.error}");
                 
                 if (request.result == UnityWebRequest.Result.Success && request.downloadHandler != null)
                 {
                     responseText = request.downloadHandler.text;
                     byte[] rawData = request.downloadHandler.data;
-                    Debug.Log($"[HotUpdateManager] Response: rawBytes={rawData?.Length ?? 0}, textLength={responseText?.Length ?? 0}");
+                    LogHelper.Debug($"[HotUpdateManager] Response: rawBytes={rawData?.Length ?? 0}, textLength={responseText?.Length ?? 0}");
                     
                     if (!string.IsNullOrEmpty(responseText))
                     {
                         gotResponse = true;
-                        Debug.Log($"[HotUpdateManager] Response content: {responseText.Substring(0, Math.Min(200, responseText.Length))}");
+                        LogHelper.Debug($"[HotUpdateManager] Response content: {responseText.Substring(0, Math.Min(200, responseText.Length))}");
                     }
                 }
             }
@@ -129,14 +129,14 @@ namespace HotUpdate
             // Fallback: try loading from local Resources for testing
             if (!gotResponse)
             {
-                Debug.LogWarning("[HotUpdateManager] HTTP request failed or empty response, trying local fallback...");
+                LogHelper.Warn("[HotUpdateManager] HTTP request failed or empty response, trying local fallback...");
                 
                 var localVersionAsset = Resources.Load<TextAsset>("Configs/HotUpdateMockVersion");
                 if (localVersionAsset != null && !string.IsNullOrEmpty(localVersionAsset.text))
                 {
                     responseText = localVersionAsset.text;
                     gotResponse = true;
-                    Debug.Log("[HotUpdateManager] Loaded version from local Resources fallback");
+                    LogHelper.Debug("[HotUpdateManager] Loaded version from local Resources fallback");
                 }
             }
             
@@ -150,7 +150,7 @@ namespace HotUpdate
                     if (!string.IsNullOrEmpty(responseText))
                     {
                         gotResponse = true;
-                        Debug.Log("[HotUpdateManager] Loaded version from StreamingAssets fallback");
+                        LogHelper.Debug("[HotUpdateManager] Loaded version from StreamingAssets fallback");
                     }
                 }
             }
@@ -158,7 +158,7 @@ namespace HotUpdate
             // Final fallback: auto-generate mock version for development/testing
             if (!gotResponse)
             {
-                Debug.LogWarning("[HotUpdateManager] All external sources failed, generating mock version data...");
+                LogHelper.Warn("[HotUpdateManager] All external sources failed, generating mock version data...");
                 var mockVersion = new VersionFile
                 {
                     version = "1.1.0",
@@ -169,12 +169,12 @@ namespace HotUpdate
                 };
                 responseText = JsonUtility.ToJson(mockVersion);
                 gotResponse = true;
-                Debug.Log("[HotUpdateManager] Using auto-generated mock version: 1.1.0");
+                LogHelper.Debug("[HotUpdateManager] Using auto-generated mock version: 1.1.0");
             }
             
             if (!gotResponse || string.IsNullOrEmpty(responseText))
             {
-                Debug.LogError("[HotUpdateManager] All version sources failed");
+                LogHelper.Error("[HotUpdateManager] All version sources failed");
                 SetState(HotUpdateState.Error);
                 OnUpdateFailed?.Invoke(this, "Cannot load version info");
                 yield break;
@@ -188,7 +188,7 @@ namespace HotUpdate
                 
                 if (LatestVersionFile == null)
                 {
-                    Debug.LogError("[HotUpdateManager] Failed to parse version.json");
+                    LogHelper.Error("[HotUpdateManager] Failed to parse version.json");
                     SetState(HotUpdateState.Error);
                     OnUpdateFailed?.Invoke(this, "Invalid version.json");
                     yield break;
@@ -212,7 +212,7 @@ namespace HotUpdate
             }
             catch (Exception e)
             {
-                Debug.LogError($"[HotUpdateManager] Parse version failed: {e.Message}\n{e.StackTrace}");
+                LogHelper.Error($"[HotUpdateManager] Parse version failed: {e.Message}\n{e.StackTrace}");
                 SetState(HotUpdateState.Error);
                 OnUpdateFailed?.Invoke(this, e.Message);
             }
@@ -259,7 +259,7 @@ namespace HotUpdate
                 
                 yield return request.SendWebRequest();
                 
-                Debug.Log($"[HotUpdateManager] Manifest response: code={request.responseCode}, result={request.result}");
+                LogHelper.Debug($"[HotUpdateManager] Manifest response: code={request.responseCode}, result={request.result}");
                 
                 if (request.result == UnityWebRequest.Result.Success && request.downloadHandler != null)
                 {
@@ -267,7 +267,7 @@ namespace HotUpdate
                     if (!string.IsNullOrEmpty(manifestText))
                     {
                         gotManifest = true;
-                        Debug.Log($"[HotUpdateManager] Manifest content: {manifestText.Substring(0, Math.Min(200, manifestText.Length))}");
+                        LogHelper.Debug($"[HotUpdateManager] Manifest content: {manifestText.Substring(0, Math.Min(200, manifestText.Length))}");
                     }
                 }
             }
@@ -275,20 +275,20 @@ namespace HotUpdate
             // Fallback: load manifest from Resources
             if (!gotManifest)
             {
-                Debug.LogWarning("[HotUpdateManager] HTTP manifest failed, trying local fallback...");
+                LogHelper.Warn("[HotUpdateManager] HTTP manifest failed, trying local fallback...");
                 var localManifestAsset = Resources.Load<TextAsset>("Configs/HotUpdateMockManifest");
                 if (localManifestAsset != null && !string.IsNullOrEmpty(localManifestAsset.text))
                 {
                     manifestText = localManifestAsset.text;
                     gotManifest = true;
-                    Debug.Log("[HotUpdateManager] Loaded manifest from local Resources fallback");
+                    LogHelper.Debug("[HotUpdateManager] Loaded manifest from local Resources fallback");
                 }
             }
             
             // Final fallback: auto-generate mock manifest for development/testing
             if (!gotManifest)
             {
-                Debug.LogWarning("[HotUpdateManager] All external manifest sources failed, generating mock manifest...");
+                LogHelper.Warn("[HotUpdateManager] All external manifest sources failed, generating mock manifest...");
                 var mockManifest = new ManifestData
                 {
                     version = LatestVersion ?? "1.1.0",
@@ -301,12 +301,12 @@ namespace HotUpdate
                 };
                 manifestText = JsonUtility.ToJson(mockManifest);
                 gotManifest = true;
-                Debug.Log("[HotUpdateManager] Using auto-generated mock manifest");
+                LogHelper.Debug("[HotUpdateManager] Using auto-generated mock manifest");
             }
             
             if (!gotManifest || string.IsNullOrEmpty(manifestText))
             {
-                Debug.LogError("[HotUpdateManager] All manifest sources failed");
+                LogHelper.Error("[HotUpdateManager] All manifest sources failed");
                 SetState(HotUpdateState.Error);
                 OnUpdateFailed?.Invoke(this, "Cannot load manifest");
                 yield break;
@@ -376,7 +376,7 @@ namespace HotUpdate
             }
             else
             {
-                Debug.LogError($"[HotUpdateManager] Download failed: {downloadManager.GetCompletedCount()}/{downloadManager.GetTotalCount()} tasks succeeded");
+                LogHelper.Error($"[HotUpdateManager] Download failed: {downloadManager.GetCompletedCount()}/{downloadManager.GetTotalCount()} tasks succeeded");
                 SetState(HotUpdateState.Error);
                 OnUpdateFailed?.Invoke(this, "Download failed");
             }
@@ -394,7 +394,7 @@ namespace HotUpdate
         
         private void OnDownloadComplete(object sender, int successCount)
         {
-            Debug.Log($"[HotUpdateManager] Download completed: {successCount} tasks succeeded");
+            LogHelper.Debug($"[HotUpdateManager] Download completed: {successCount} tasks succeeded");
         }
         
         private void CompleteUpdate()
@@ -411,7 +411,7 @@ namespace HotUpdate
             OnStateChanged?.Invoke(this, HotUpdateEventArgs.UpdateComplete());
             OnUpdateComplete?.Invoke(this, EventArgs.Empty);
             
-            Debug.Log($"[HotUpdateManager] Update complete, version: {currentVersion}");
+            LogHelper.Debug($"[HotUpdateManager] Update complete, version: {currentVersion}");
         }
         
         public IEnumerator InitializeAsync()
@@ -422,7 +422,7 @@ namespace HotUpdate
             resourceManager.Initialize(config);
             
             SetState(HotUpdateState.Idle);
-            Debug.Log($"[HotUpdateManager] Initialized, current version: {currentVersion}");
+            LogHelper.Debug($"[HotUpdateManager] Initialized, current version: {currentVersion}");
             
             yield return null;
         }
@@ -432,7 +432,7 @@ namespace HotUpdate
             if (State != newState)
             {
                 State = newState;
-                Debug.Log($"[HotUpdateManager] State: {State}");
+                LogHelper.Debug($"[HotUpdateManager] State: {State}");
             }
         }
         

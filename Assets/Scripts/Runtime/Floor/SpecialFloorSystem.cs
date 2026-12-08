@@ -53,9 +53,15 @@ public class SpecialFloorSystem : SingletonBase<SpecialFloorSystem>
             weight = 0.15f,
             onEnter = () =>
             {
-                CompleteGameSystem.Instance.AddCombatLog("† 你发现了一家神秘的商店");
-                ShopManager.Instance.GenerateShopItems(GameManager.Instance.CurrentFloor);
-                CanvasUIManager.Instance.ShowItemShopPanel();
+                // ★ null 保护 — 场景初始化错序时, 多个单例可能还不存在
+                var gm = GameManager.Instance;
+                var cgs = CompleteGameSystem.Instance;
+                var shop = ShopManager.Instance;
+                var cui = CanvasUIManager.Instance;
+                if (gm == null || cgs == null || shop == null || cui == null) return;
+                cgs.AddCombatLog("† 你发现了一家神秘的商店");
+                shop.GenerateShopItems(gm.CurrentFloor);
+                cui.ShowItemShopPanel();
             }
         });
 
@@ -69,10 +75,13 @@ public class SpecialFloorSystem : SingletonBase<SpecialFloorSystem>
             weight = 0.1f,
             onEnter = () =>
             {
-                var p = GameManager.Instance.Player;
+                var gm = GameManager.Instance;
+                var cgs = CompleteGameSystem.Instance;
+                if (gm?.Player == null || cgs == null) return;
+                var p = gm.Player;
                 int healAmount = Mathf.FloorToInt(p.maxHp * 0.3f);
                 p.hp = Mathf.Min(p.maxHp, p.hp + healAmount);
-                CompleteGameSystem.Instance.AddCombatLog($"◇ 休息恢复了 {healAmount} HP");
+                cgs.AddCombatLog($"DEF 休息恢复了 {healAmount} HP");
             }
         });
 
@@ -86,8 +95,10 @@ public class SpecialFloorSystem : SingletonBase<SpecialFloorSystem>
             weight = 0.08f,
             onEnter = () =>
             {
-                CompleteGameSystem.Instance.AddCombatLog("⛫ 回声祭坛散发着神秘的光芒");
-                CompleteGameSystem.Instance.TriggerAltarIfAvailable();
+                var cgs = CompleteGameSystem.Instance;
+                if (cgs == null) return;
+                cgs.AddCombatLog("🕯️ 回声祭坛散发着神秘的光芒");
+                cgs.TriggerAltarIfAvailable();
             }
         });
 
@@ -101,11 +112,13 @@ public class SpecialFloorSystem : SingletonBase<SpecialFloorSystem>
             weight = 0.07f,
             onEnter = () =>
             {
-                var p = GameManager.Instance.Player;
-                int floor = GameManager.Instance.CurrentFloor;
-                int ep = 50 + floor * 10 + Random.Range(0, 51);
+                var gm = GameManager.Instance;
+                var cgs = CompleteGameSystem.Instance;
+                if (gm?.Player == null || cgs == null) return;
+                var p = gm.Player;
+                int ep = 50 + gm.CurrentFloor * 10 + Random.Range(0, 51);
                 p.evolutionPoints += ep;
-                CompleteGameSystem.Instance.AddCombatLog($"◇ 发现宝藏！+{ep}EP");
+                cgs.AddCombatLog($"DEF 发现宝藏！+{ep}EP");
             }
         });
 
@@ -119,10 +132,13 @@ public class SpecialFloorSystem : SingletonBase<SpecialFloorSystem>
             weight = 0.1f,
             onEnter = () =>
             {
-                var p = GameManager.Instance.Player;
+                var gm = GameManager.Instance;
+                var cgs = CompleteGameSystem.Instance;
+                if (gm?.Player == null || cgs == null) return;
+                var p = gm.Player;
                 int damage = Mathf.FloorToInt(p.maxHp * 0.15f);
                 p.hp = Mathf.Max(1, p.hp - damage);
-                CompleteGameSystem.Instance.AddCombatLog($"⚠️ 触发陷阱！受到 {damage} 点伤害");
+                cgs.AddCombatLog($"⚠️ 触发陷阱！受到 {damage} 点伤害");
             }
         });
 
@@ -136,37 +152,40 @@ public class SpecialFloorSystem : SingletonBase<SpecialFloorSystem>
             weight = 0.05f,
             onEnter = () =>
             {
-                var p = GameManager.Instance.Player;
+                var gm = GameManager.Instance;
+                var cgs = CompleteGameSystem.Instance;
+                if (gm?.Player == null || cgs == null) return;
+                var p = gm.Player;
                 int rand = Random.Range(0, 6);
                 switch (rand)
                 {
                     case 0:
                         int heal = Mathf.FloorToInt(p.maxHp * 0.25f);
                         p.hp = Mathf.Min(p.maxHp, p.hp + heal);
-                        CompleteGameSystem.Instance.AddCombatLog($"✨ 神秘祝福！恢复 {heal} HP");
+                        cgs.AddCombatLog($"★ 神秘祝福！回复 {heal} HP");
                         break;
                     case 1:
                         p.attack += 2;
                         p.defense += 2;
-                        CompleteGameSystem.Instance.AddCombatLog($"⚡ 神秘力量！ATK+2 DEF+2");
+                        cgs.AddCombatLog($"神秘力量！攻击+2 防御+2");
                         break;
                     case 2:
                         p.evolutionPoints += 100;
-                        CompleteGameSystem.Instance.AddCombatLog($"✦ 神秘馈赠！+100EP");
+                        cgs.AddCombatLog($"ATK 神秘馈赠！+100EP");
                         break;
                     case 3:
-                        p.pollution = Mathf.Min(100f, p.pollution + 15f);
-                        CompleteGameSystem.Instance.AddCombatLog($"☢️ 神秘腐蚀！污染+15%");
+                        PollutionSystem.Instance?.GainPollution(15f);
+                        cgs.AddCombatLog($"[辐] 神秘腐蚀！污染+15%");
                         break;
                     case 4:
                         int dmg = Mathf.FloorToInt(p.maxHp * 0.2f);
                         p.hp = Mathf.Max(1, p.hp - dmg);
-                        CompleteGameSystem.Instance.AddCombatLog($"◎ 神秘攻击！受到 {dmg} 点伤害");
+                        cgs.AddCombatLog($"巨 神秘攻击！受到 {dmg} 点伤害");
                         break;
                     case 5:
                         int bonusEp = Random.Range(80, 160);
                         p.evolutionPoints += bonusEp;
-                        CompleteGameSystem.Instance.AddCombatLog($"✦ 神秘宝箱！获得{bonusEp}EP");
+                        cgs.AddCombatLog($"ATK 神秘宝箱！获得{bonusEp}EP");
                         break;
                 }
             }
@@ -187,8 +206,10 @@ public class SpecialFloorSystem : SingletonBase<SpecialFloorSystem>
             weight = 0.04f,
             onEnter = () =>
             {
-                CompleteGameSystem.Instance.AddCombatLog("⚔️ 波次挑战！连续战斗即将开始！");
-                CompleteGameSystem.Instance.StartWaveDefense();
+                var cgs = CompleteGameSystem.Instance;
+                if (cgs == null) return;
+                cgs.AddCombatLog("ATK 波次挑战！连续战斗即将开始！");
+                cgs.StartWaveDefense();
             }
         });
         CacheTotalWeight();
@@ -233,12 +254,21 @@ public class SpecialFloorSystem : SingletonBase<SpecialFloorSystem>
             return;
         }
 
-        // Random special floor
+        // Random special floor（过滤被 FeatureFlag 关闭的类型）
+        var cgs = CompleteGameSystem.Instance;
         float random = Random.value * totalWeightCache;
         float current = 0;
 
         foreach (var sf in specialFloors)
         {
+            // FeatureFlag 守卫：Altar → Altars, BossRush → WaveDefense
+            if (sf.type == SpecialFloorType.Altar
+                && cgs != null && !cgs.HasFeature(CompleteGameSystem.FeatureFlag.Altars))
+                continue;
+            if (sf.type == SpecialFloorType.BossRush
+                && cgs != null && !cgs.HasFeature(CompleteGameSystem.FeatureFlag.WaveDefense))
+                continue;
+
             current += sf.weight;
             if (random <= current && floor >= sf.minFloor && floor <= sf.maxFloor)
             {
@@ -266,7 +296,7 @@ public class SpecialFloorSystem : SingletonBase<SpecialFloorSystem>
 
         if (type == SpecialFloorType.Boss)
         {
-            CompleteGameSystem.Instance.AddCombatLog($"◎ BOSS层！准备战斗！");
+            CompleteGameSystem.Instance.AddCombatLog($"巨 BOSS层！准备战斗！");
         }
         else if (type == SpecialFloorType.Event)
         {
@@ -284,15 +314,16 @@ public class SpecialFloorSystem : SingletonBase<SpecialFloorSystem>
         var type = GetSpecialFloorType(floor);
         switch (type)
         {
-            case SpecialFloorType.Shop: return "† 商店";
-            case SpecialFloorType.Rest: return "◇ 休息室";
-            case SpecialFloorType.Boss: return "◎ BOSS层";
-            case SpecialFloorType.Altar: return "⛫ 回声祭坛";
-            case SpecialFloorType.Treasure: return "◇ 宝藏室";
+            // ★ 图标统一为 emoji 体系 (ThemeUIFonts 支持) — 替换 [!]/†/⛶/巨/DEF/ATK 等字体缺字形或语义不搭的符号
+            case SpecialFloorType.Shop: return "💰 商店";
+            case SpecialFloorType.Rest: return "💤 休息室";
+            case SpecialFloorType.Boss: return "💀 BOSS层";
+            case SpecialFloorType.Altar: return "🕯️ 回声祭坛";
+            case SpecialFloorType.Treasure: return "💎 宝藏室";
             case SpecialFloorType.Trap: return "⚠️ 陷阱";
             case SpecialFloorType.Mystery: return "❓ 神秘房间";
             case SpecialFloorType.BossRush: return "⚔️ 波次挑战";
-            case SpecialFloorType.Event: return "◆ 剧情事件";
+            case SpecialFloorType.Event: return "📖 剧情事件";
             default: return "";
         }
     }

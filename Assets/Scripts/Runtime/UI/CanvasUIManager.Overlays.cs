@@ -10,10 +10,44 @@ public partial class CanvasUIManager
 {
     void ShowMenuPanel()
     {
+        UpdateMenuByTutorialStage();
         UpdateSolidifyBtn();
         UpdateEvoRedDot();
         OpenOverlayAnimated(_menuOvl);
     }
+
+    /// <summary>
+    /// ★ 菜单项常显 + 楼层级灰态刷新 — 未解锁项灰色显示 (玩家可提前了解系统存在),
+    ///   每次打开菜单按 当前轮×层 实时刷新 (F3 开构筑档案 / F4 开进化+污染技能 / 跨轮按轮解锁)
+    /// </summary>
+    void UpdateMenuByTutorialStage()
+    {
+        for (int i = 0; i < _menuInGameBtns.Count; i++)
+        {
+            if (_menuInGameBtns[i] == null) continue;
+            _menuInGameBtns[i].SetActive(true);
+        }
+
+        // ★ 楼层级灰态刷新 — 构建时只固化一次, 跨层解锁必须在这里实时刷
+        for (int i = 0; i < _menuBtnLocks.Count; i++)
+        {
+            var (txt, col, stage, floor) = _menuBtnLocks[i];
+            if (txt == null) continue;
+            txt.color = CompleteGameSystem.StageFloorGate(stage, floor)
+                ? col : new Color(0.45f, 0.5f, 0.58f, 0.85f);
+        }
+
+        // 固化记忆按钮 — 一并常显 + 灰态刷新 (第 2 轮解锁)
+        if (_menuSolidifyBtn != null)
+        {
+            _menuSolidifyBtn.SetActive(true);
+            if (_solidifyBtnImg != null)
+                _solidifyBtnImg.color = CompleteGameSystem.StageGateUnlocked(CompleteGameSystem.StageGates.Solidify)
+                    ? DarkItemBg : new Color(0.28f, 0.26f, 0.34f, 0.85f);
+        }
+    }
+
+    bool _evoShakeArmed = true;   // ★ 抖动武装: true=有待提醒的可进化状态 (首次达标/再次达标都抖一次)
 
     void UpdateEvoRedDot()
     {
@@ -31,6 +65,22 @@ public partial class CanvasUIManager
             {
                 CreateEvoRedDot(evoBtn);
             }
+        }
+
+        // ★ EP 达标瞬间, ★ 进化按钮抖一次 — armed 语义修复:
+        //   旧边沿检测 (_lastCanEvolve) 会被 ShowMenuPanel 等早期调用吃掉跳变
+        //   (打开菜单瞬间 EP 已达标 → 边沿在那时置位 → 之后轮询全是 true→true 永不抖).
+        //   armed 语义: 攒够必抖一次, 进化消耗后自动重新武装, 下次攒够再抖.
+        if (canEvolve && _evoShakeArmed)
+        {
+            var evoRT = _eEvoBtn?.GetComponent<RectTransform>();
+            if (evoRT != null && gameObject.activeInHierarchy)
+                StartCoroutine(UIAnimationSystem.DamageShake(evoRT, 12f, 0.4f));
+            _evoShakeArmed = false;
+        }
+        else if (!canEvolve)
+        {
+            _evoShakeArmed = true;
         }
     }
 
@@ -140,7 +190,7 @@ public partial class CanvasUIManager
         if (_solidifyBtnTxt == null) return;
         var p = GameManager.Instance?.Player;
         bool canAfford = p != null && p.evolutionPoints >= 200;
-        _solidifyBtnTxt.text = canAfford ? "◎ 固化记忆 (200EP)" : "◎ 固化(需200EP)";
+        _solidifyBtnTxt.text = canAfford ? "巨 固化记忆 (200EP)" : "巨 固化(需200EP)";
         _solidifyBtnTxt.color = canAfford ? Cyan : new Color(0.35f, 0.35f, 0.35f);
         if (_solidifyBtnImg != null)
         {
@@ -156,8 +206,8 @@ public partial class CanvasUIManager
             bool success = SaveSystem.Instance?.Save(0) ?? false;
             if (success)
             {
-                CompleteGameSystem.Instance?.AddCombatLog("◆ 游戏已保存");
-                ShowFlashBanner("◆ 游戏已保存", new Color(0.3f, 0.85f, 0.55f), 1.5f);
+                CompleteGameSystem.Instance?.AddCombatLog("游戏已保存");
+                ShowFlashBanner("游戏已保存", new Color(0.3f, 0.85f, 0.55f), 1.5f);
             }
             else
             {
@@ -183,6 +233,7 @@ public partial class CanvasUIManager
 
     // Phase 3 panel refs
     GameObject _evoOvl, _shopOvl, _bestOvl, _achOvl, _setOvl, _rankOvl, _dailyOvl, _fragOvl;
+    GameObject _confirmOvl;  // 二次确认弹窗（退出登录等危险操作）
     Transform _evoList, _shopList, _bestList, _achList;
     bool _evoPanelBuilt, _shopPanelBuilt, _bestPanelBuilt, _achPanelBuilt;
 
@@ -225,19 +276,24 @@ public partial class CanvasUIManager
         }
 
         // ═══ 中层: 深色遮挡+暗化层 (始终存在, 保证完全遮盖主页面) ═══
-        // 有艺术纹理时 alpha=0.72 → 72% 暗化 + 28% 艺术透出
-        // 无艺术纹理时 alpha=0.95 → 接近不透明纯深色
-        float blockAlpha = hasArt ? 0.72f : 0.95f;
+        // 有艺术纹理时 alpha=0.60 → 60% 暗化 + 40% 艺术透出
+        // 无艺术纹理时 alpha=0.62 → 底下能隐约看见, 不再一团黑
+        float blockAlpha = hasArt ? 0.60f : 0.62f;
         var blockGo = new GameObject("BlockBg", typeof(RectTransform), typeof(Image), typeof(Outline), typeof(Shadow));
         blockGo.transform.SetParent(root, false);
         Stretch(blockGo);
         var blockImg = blockGo.GetComponent<Image>();
         blockImg.color = new Color(bgColor.r, bgColor.g, bgColor.b, blockAlpha);
 
-        var blockOl = blockGo.GetComponent<Outline>();
-        blockOl.effectColor = ParasiteTowerArtOptimization.UIPolish.PanelStyle.BorderColor;
-        blockOl.effectDistance = new Vector2(1, 1);
+        // 内层描边: 深蓝锐利轮廓 (1px, alpha 0.50) — 定义形状, 保证清晰可读
+        var edgeOl = blockGo.GetComponent<Outline>();  // 第一个 Outline 自动挂在上面
+        edgeOl.effectColor = ParasiteTowerColorScheme.SlateMid;  // 深蓝基调
+        edgeOl.effectDistance = new Vector2(1, 1);
 
+        // ★ 性能: 移除外层 glow Outline — 双层描边在低端机顶点翻倍, 0.22 alpha 视觉收益近零
+        // (原 glowOl 已删除, 单层锐利描边足够)
+
+        // 立体阴影 (右下 2px, alpha 0.25)
         var blockSh = blockGo.GetComponent<Shadow>();
         blockSh.effectColor = new Color(0, 0, 0, 0.25f);
         blockSh.effectDistance = new Vector2(2, -2);
@@ -283,25 +339,18 @@ public partial class CanvasUIManager
                 UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(header.GetComponent<RectTransform>());
                 wrapRT.sizeDelta = new Vector2(40, 40); // 兜底
                 BuildAspectIcon(icoWrap.transform, iconTex, 0, 1); // cover, 0 padding
-
-                // 图标外层发光描边
-                var iconGlow = icoWrap.AddComponent<Outline>();
-                iconGlow.effectColor = new Color(titleColor.r, titleColor.g, titleColor.b, 0.4f);
-                iconGlow.effectDistance = new Vector2(1, 1);
+                // ★ 性能: 图标外层发光描边已移除 — 静态装饰描边在低端机是纯顶点开销
             }
         }
 
-        // 标题：保持 TxtGo 默认的黑色锐利 Outline (清晰度关键!)，只额外加一层极淡柔发光
+        // 标题：保持 TxtGo 默认的黑色锐利 Outline (清晰度关键!)
+        // ★ 性能: 极淡柔发光层(alpha 0.08)已移除 — 视觉收益近零
         var titleTxt = TxtGo(header.transform, title, 22, titleColor);
         titleTxt.fontStyle = FontStyle.Bold;
         titleTxt.alignment = TextAnchor.MiddleLeft;
         titleTxt.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
-        // 只加一层极淡 accent 柔发光 — 装饰效果，不影响轮廓锐度
-        var glow = titleTxt.gameObject.AddComponent<Outline>();
-        glow.effectColor = new Color(titleColor.r, titleColor.g, titleColor.b, 0.08f);
-        glow.effectDistance = new Vector2(4, 4);
 
-        var closeGo = new GameObject("X", typeof(RectTransform), typeof(Image), typeof(Button), typeof(Outline), typeof(Outline));
+        var closeGo = new GameObject("X", typeof(RectTransform), typeof(Image), typeof(Button), typeof(Outline));
         closeGo.transform.SetParent(header.transform, false);
         var closeLe = closeGo.AddComponent<LayoutElement>();
         closeLe.preferredWidth = 44;
@@ -318,11 +367,7 @@ public partial class CanvasUIManager
         closeOl.effectColor = ParasiteTowerArtOptimization.UIPolish.ButtonStyle.CloseButton.NormalBorder;
         closeOl.effectDistance = new Vector2(2, 2);
 
-        var glowOl = closeGo.GetComponents<Outline>()[1];
-        glowOl.effectColor = ParasiteTowerArtOptimization.UIPolish.ButtonStyle.CloseButton.GlowColor;
-        glowOl.effectDistance = new Vector2(4, 4);
-
-        var closeTxt = TxtGo(closeGo.transform, "✕", 22, ParasiteTowerArtOptimization.UIPolish.ButtonStyle.CloseButton.NormalText);
+        var closeTxt = TxtGo(closeGo.transform, "X", 22, ParasiteTowerArtOptimization.UIPolish.ButtonStyle.CloseButton.NormalText);
         closeTxt.alignment = TextAnchor.MiddleCenter;
         closeTxt.fontStyle = FontStyle.Bold;
         Stretch(closeTxt.gameObject);
@@ -367,7 +412,9 @@ public partial class CanvasUIManager
         var vpGo = new GameObject("VP", typeof(RectTransform), typeof(Image), typeof(Mask));
         vpGo.transform.SetParent(scrollGo.transform, false);
         Stretch(vpGo);
-        vpGo.GetComponent<Image>().color = new Color(1,1,1,0.003f);
+        var vpImg = vpGo.GetComponent<Image>();
+        vpImg.color = new Color(1,1,1,0.003f);
+        vpImg.raycastTarget = false;  // 关键: 允许 raycast 穿透到 Content 里的 Button，同时 ScrollRect 拖拽通过 parent 链生效
         vpGo.GetComponent<Mask>().showMaskGraphic = false;
         scroll.viewport = vpGo.GetComponent<RectTransform>();
 
@@ -392,6 +439,9 @@ public partial class CanvasUIManager
     IEnumerator CloseOverlayAnimated(GameObject panel)
     {
         yield return UIAnimationSystem.ScaleOutSmooth(panel.GetComponent<RectTransform>(), 0.9f, 0.15f);
+        // ★ 动画期间面板可能被 Destroy (图鉴每次 Show 前重建 / 页签与菜单快速连点) —
+        //   ScaleOutSmooth 内部有 null 防护会提前退出, 外层必须同步防护, 否则对已销毁对象 SetActive 抛 MissingReferenceException
+        if (panel == null) yield break;
         panel.SetActive(false);
         var cg = panel.GetComponent<CanvasGroup>();
         if (cg) cg.alpha = 1f;
@@ -401,8 +451,18 @@ public partial class CanvasUIManager
     void OpenOverlayAnimated(GameObject panel)
     {
         panel.SetActive(true);
+        panel.transform.SetAsLastSibling();   // ★ 置顶: 菜单等旧面板的关闭动画/遮罩不再盖住新面板 (点击失效根治)
         var rt = panel.GetComponent<RectTransform>();
         rt.localScale = Vector3.one;
+
+        // 重置所有 ScrollRect 到顶部 — 避免旧 Scroll 位置残留导致只显示底部
+        var scrolls = panel.GetComponentsInChildren<ScrollRect>();
+        foreach (var s in scrolls)
+        {
+            s.verticalNormalizedPosition = 1f;
+            s.horizontalNormalizedPosition = 1f;
+        }
+
         StartCoroutine(UIAnimationSystem.ScaleInSmooth(rt, 0.85f, 0.25f));
     }
 }

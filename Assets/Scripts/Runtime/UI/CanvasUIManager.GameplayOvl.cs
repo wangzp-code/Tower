@@ -11,7 +11,7 @@ public partial class CanvasUIManager
     // ========== ALTAR ==========
     void BuildAltar()
     {
-        _altarOvl = Panel("Altar", new Color(0.06f, 0.04f, 0.10f, 0.95f));
+        _altarOvl = ModalPanel("Altar", ParasiteTowerColorScheme.NearBlack);
         var vl = AddVL(_altarOvl, 20, 10);
         Spacer(vl, 200);
         Txt(vl, "— 祭坛抉择 —", 22, Gold, 35);
@@ -45,10 +45,11 @@ public partial class CanvasUIManager
 
     void BuildCollapse()
     {
-        _collapseOvl = Panel("Collapse", new Color(0.15f,0,0,0.95f));
+        _collapseOvl = ModalPanel("Collapse", new Color(0.15f,0,0,0.95f));
         var vl = AddVL(_collapseOvl, 25, 10);
         Spacer(vl, 220);
-        Txt(vl, "⚠ 污染崩溃 ⚠", 26, BrightRed, 40);
+        var pollTitle = Txt(vl, "污染崩溃", 26, BrightRed, 40);
+        AddTitleAccentLine(pollTitle.transform, BrightRed);
         Txt(vl, "选择你的命运", 13, Dim, 22);
         Spacer(vl, 15);
         for (int i = 0; i < PollutionPassiveData.CollapseOptions.Length; i++)
@@ -68,14 +69,19 @@ public partial class CanvasUIManager
 
     void BuildPossessPanel()
     {
-        _possessOvl = Panel("PossessOvl", new Color(0.06f,0.04f,0.10f,0.95f));
+        // ★ 遮罩用纯黑 0.88 — 之前保留 UiCardBg(0.26,0.28,0.41) 色相, 0.88 透明度铺满全屏变成一层灰白雾
+        _possessOvl = ModalPanel("PossessOvl", new Color(0f, 0f, 0f, 0.88f));
         var rt = _possessOvl.GetComponent<RectTransform>();
 
         // Main card — 居中紧凑, 不再撑满屏幕
         var card = new GameObject("Card", typeof(RectTransform), typeof(Image), typeof(Outline));
         card.transform.SetParent(rt, false);
-        card.GetComponent<Image>().color = new Color(0.06f,0.04f,0.14f,0.95f);
-        card.GetComponent<Outline>().effectColor = new Color(0.71f,0.33f,1f,0.25f);
+        // ★ 精品化: 圆角卡片
+        var cardImg = card.GetComponent<Image>();
+        cardImg.sprite = RoundedSprite;
+        cardImg.type = Image.Type.Sliced;
+        cardImg.color = new Color(0.13f,0.15f,0.24f,0.90f);
+        card.GetComponent<Outline>().effectColor = new Color(0.10f,0.78f,0.62f,0.18f);
         card.GetComponent<Outline>().effectDistance = new Vector2(0.5f,0.5f);
         var cardRT = card.GetComponent<RectTransform>();
         // 居中锚点 + pivot — ContentSizeFitter 可自由控制高度, 不被拉伸
@@ -105,7 +111,8 @@ public partial class CanvasUIManager
         titleVL.childForceExpandWidth = true;
         titleVL.childAlignment = TextAnchor.MiddleCenter;
 
-        Txt(titleVL, "【意识交涉】", 28, Purp, 36);
+        var possTitle = Txt(titleVL, "意识交涉", 28, Purp, 36);
+        AddTitleAccentLine(possTitle.transform, Purp);
         _possEnemyName = Txt(titleVL, "", 18, Gold, 28).GetComponent<Text>();
         _possRate = Txt(titleVL, "", 18, Purp, 28).GetComponent<Text>();
 
@@ -113,9 +120,9 @@ public partial class CanvasUIManager
         string[] defaultLabels = {"威压","交易","共鸣","加入"};
         string[] defaultDescs = {
             "成功率-20%\n成功后满血继承",
-            "成功率+20%\n污染+15",
-            "成功率+10%\n进化点+2",
-            "100%成功\n污染+20 (需60%+污染)"
+            "成功率+20%\n污染+20 高效有代价",
+            "成功率+10%\n羁绊+1 污染-5",
+            "100%成功\n污染+25 (需60%+污染)"
         };
         Color[] optColors = { ParasiteTowerColorScheme.UiSoftRed, Gold, ParasiteTowerColorScheme.InfoBlue, Mag };
 
@@ -123,7 +130,7 @@ public partial class CanvasUIManager
         {
             var optGo = new GameObject($"Opt{i}", typeof(RectTransform), typeof(Image), typeof(Button));
             optGo.transform.SetParent(cardVL.transform, false);
-            optGo.GetComponent<Image>().color = new Color(0.08f,0.05f,0.14f,0.95f);
+            optGo.GetComponent<Image>().color = new Color(0.17f,0.20f,0.30f,0.92f);
             optGo.AddComponent<LayoutElement>().preferredHeight = 72;
 
             var optVL = AddVL(optGo, 8, 2);
@@ -136,21 +143,21 @@ public partial class CanvasUIManager
             lblText.fontStyle = FontStyle.Bold;
             _possOptLabels[i] = lblText;
 
-            var desc = Txt(optVL, defaultDescs[i], 12, Dim, 34);
+            var desc = Txt(optVL, defaultDescs[i], 14, Dim, 36);
             var descText = desc.GetComponent<Text>();
             descText.alignment = TextAnchor.MiddleCenter;
             descText.color = new Color(0.85f, 0.8f, 0.9f);
             descText.lineSpacing = 1.0f;
             descText.horizontalOverflow = HorizontalWrapMode.Wrap;
-            descText.verticalOverflow = VerticalWrapMode.Overflow;
+            descText.verticalOverflow = VerticalWrapMode.Truncate;
             _possOptDescs[i] = descText;
 
             var btn = optGo.GetComponent<Button>();
             btn.targetGraphic = optGo.GetComponent<Image>();
             var colors = btn.colors;
-            colors.normalColor = new Color(0.10f,0.08f,0.18f,0.9f);
-            colors.highlightedColor = new Color(0.14f,0.10f,0.24f);
-            colors.pressedColor = new Color(0.06f,0.04f,0.12f);
+            colors.normalColor = new Color(0.17f,0.20f,0.30f,0.92f);
+            colors.highlightedColor = new Color(0.22f,0.26f,0.38f);
+            colors.pressedColor = new Color(0.12f,0.14f,0.22f);
             btn.colors = colors;
 
             int idx = i;
@@ -190,7 +197,7 @@ public partial class CanvasUIManager
         // 形态破裂检查 - 无法寄生
         if (GameManager.Instance?.Player != null && GameManager.Instance.Player.formBroken)
         {
-            gs.AddCombatLog("♥ 形态破裂，无法寄生");
+            gs.AddCombatLog("HP 形态破裂，无法寄生");
             return;
         }
 
@@ -267,10 +274,10 @@ public partial class CanvasUIManager
         float resonateRate = Mathf.Min(95, Mathf.RoundToInt((baseRate + 0.1f + (bias == "resonate" ? biasBonus : 0f)) * 100));
 
         string[] descs = {
-            $"成功率 {threatRate}%\n成功后满血继承\n失败: 目标ATK+2\n污染+{polThreat}",
-            $"成功率 {tradeRate}%\n污染+{polTrade}\n高效但有代价{(bias == "trade" ? "\n✨对此类有效" : "")}",
-            $"成功率 {resonateRate}%\n进化点+2\n失败也得EP\n污染+{polResonate}{(bias == "resonate" ? "\n✨对此类有效" : "")}",
-            $"成功率 100%\n污染+{polJoin}\n需70%+污染才出现"
+            $"成功率 {threatRate}%  满血继承\n失败: HP-30% 敌人狂暴×1.5  污染+{polThreat}",
+            $"成功率 {tradeRate}%  污染+{polTrade}\n高效有代价{(bias == "trade" ? "  ★此类有效" : "")}",
+            $"成功率 {resonateRate}%  羁绊+1 污染-{polResonate}%\n失败: 防御-30% 敌人回血  共鸣稳健{(bias == "resonate" ? "  ★此类有效" : "")}",
+            $"成功率 100%  污染+{polJoin}\n需60%+污染才出现"
         };
 
         for (int i = 0; i < 4; i++)
@@ -288,7 +295,7 @@ public partial class CanvasUIManager
             SA(_possOptBtns[1], false);  // 交易隐藏
             SA(_possOptBtns[2], false);  // 共鸣隐藏
             SA(_possOptBtns[3], false);  // 加入隐藏
-            ST(_possOptDescs[0], "成功率 100%\n满血继承看门犬属性\n教程专属");
+            ST(_possOptDescs[0], "成功率 100%  满血继承\n看门犬属性  教程专属");
         }
         else
         {
@@ -315,7 +322,7 @@ public partial class CanvasUIManager
 
     void BuildRoutePanel()
     {
-        _routeOvl = Panel("RouteOvl", new Color(0.06f,0.04f,0.10f,0.95f));
+        _routeOvl = ModalPanel("RouteOvl", ParasiteTowerColorScheme.NearBlack);
         var vl = AddVL(_routeOvl, 20, 10);
         Spacer(vl, 180);
         Txt(vl, "选择前方路线", 24, Gold, 40);
@@ -359,10 +366,11 @@ public partial class CanvasUIManager
 
     void BuildDeathFormPanel()
     {
-        _deathFormOvl = Panel("DeathFormOvl", new Color(0.15f,0,0,0.95f));
+        _deathFormOvl = ModalPanel("DeathFormOvl", new Color(0.15f,0,0,0.95f));
         var vl = AddVL(_deathFormOvl, 20, 10);
         Spacer(vl, 200);
-        Txt(vl, "⚠ 宿主死亡 ⚠", 26, BrightRed, 40);
+        var deathTitle = Txt(vl, "宿主死亡", 26, BrightRed, 40);
+        AddTitleAccentLine(deathTitle.transform, BrightRed);
         Txt(vl, "选择一个备用形态继续", 14, Dim, 24);
         Spacer(vl, 10);
 
@@ -385,10 +393,10 @@ public partial class CanvasUIManager
 
     void BuildDeathRollbackPanel()
     {
-        _deathRollbackOvl = Panel("DeathRollbackOvl", new Color(0.08f,0.02f,0.12f,0.95f));
+        _deathRollbackOvl = ModalPanel("DeathRollbackOvl", new Color(0.08f,0.02f,0.12f,0.95f));
         var vl = AddVL(_deathRollbackOvl, 20, 12);
         Spacer(vl, 180);
-        Txt(vl, "☠ 意识崩坏", 28, BrightRed, 40);
+        Txt(vl, "毒 意识崩坏", 28, BrightRed, 40);
         Txt(vl, "检测到记忆锚点信号...", 14, Dim, 24);
         Spacer(vl, 20);
 
@@ -398,7 +406,7 @@ public partial class CanvasUIManager
 
         Spacer(vl, SpaceMed);
 
-        var rollBtn = PrimaryBtn(vl.transform, "⛓ 回滚至锚点", 16, 56);
+        var rollBtn = PrimaryBtn(vl.transform, " 回滚至锚点", 16, 56);
         _rollbackBtn = rollBtn.GetComponent<Button>();
         _rollbackBtn.onClick.AddListener(() => {
             _rollbackBuilt = false;
@@ -407,7 +415,8 @@ public partial class CanvasUIManager
 
         Spacer(vl, SpaceMed);
 
-        var giveUpBtn = DangerBtn(vl.transform, "放弃挣扎...", 14, 48);
+        // ★ 放弃挣扎 — 原 DangerBtn 暗红棕和 teal 页面不搭, 改中性暗色次按钮
+        var giveUpBtn = BtnGo(vl.transform, "放弃挣扎...", 14, Cyan, 48);
         giveUpBtn.GetComponent<Button>().onClick.AddListener(() => {
             _rollbackBuilt = false;
             CompleteGameSystem.Instance?.ChooseDeathRollback(false);
@@ -454,12 +463,29 @@ public partial class CanvasUIManager
 
     void BuildFormReplacePanel()
     {
-        _formReplaceOvl = Panel("FormReplaceOvl", new Color(0.05f,0.02f,0.10f,0.95f));
-        var vl = AddVL(_formReplaceOvl, 20, 10);
-        Spacer(vl, 180);
-        Txt(vl, "↩ 卡槽已满", 24, Gold, 36);
-        Txt(vl, "选择一个形态替换", 14, Dim, 24);
-        Spacer(vl, 10);
+        _formReplaceOvl = ModalPanel("FormReplaceOvl", new Color(0f, 0f, 0f, 0.88f));
+
+        // ★ 居中卡片容器 (0.72×0.72) — 与遗产弹窗同款视觉, 内容不再是散在全屏的一堆字
+        var container = MakePopupContainer(_formReplaceOvl, 0.72f, 0.72f);
+        var vl = AddVL(container, 24, 14);
+        Spacer(vl, 20);  // ★ 之前 180 — 标题被推到屏幕很下面, 大幅减小
+        var title = Txt(vl, "形态槽已满", 32, Gold, 40);
+        AddTitleAccentLine(title.transform, Gold);
+        // ★ 覆盖 Txt 默认 Outline — 用更明显的金色硬描边让标题醒目
+        var outline = title.GetComponent<Outline>();
+        if (outline != null)
+        {
+            outline.effectDistance = new Vector2(2, -2);
+            outline.effectColor = new Color(0f, 0f, 0f, 0.85f);  // 黑色硬描边, 金标题 + 黑描边 = 高对比
+        }
+        var shadow = title.AddComponent<Shadow>();
+        shadow.effectDistance = new Vector2(1, -1);
+        shadow.effectColor = new Color(1f, 0.85f, 0.2f, 0.4f);  // 金色投影, 增强警示感
+        // ★ 副标题 15→18, Dim→MidGrayBright, 更亮更醒目
+        var subTip = Txt(vl, "选择要替换的形态", 18, MidGrayBright, 28).GetComponent<Text>();
+        subTip.alignment = TextAnchor.MiddleCenter;
+        subTip.fontStyle = FontStyle.Bold;
+        Spacer(vl, 16);
 
         var listGo = new GameObject("ReplaceList", typeof(RectTransform), typeof(VerticalLayoutGroup));
         listGo.transform.SetParent(vl.transform, false);
@@ -472,7 +498,9 @@ public partial class CanvasUIManager
         _formReplaceList = listGo.transform;
 
         Spacer(vl, SpaceMed);
-        var cancelBtn = DangerBtn(vl.transform, "放弃附身", 14, 48);
+        // ★ 放弃附身 — 原 DangerBtn 暗红棕和 teal 页面不搭, 改中性暗色次按钮
+        var cancelBtn = BtnGo(vl.transform, "放弃附身", 16, Cyan, 52);
+        _formReplaceCancelBtn = cancelBtn;
         cancelBtn.GetComponent<Button>().onClick.AddListener(() => {
             _formReplaceBuilt = false;
             CompleteGameSystem.Instance?.CancelFormReplace();
@@ -481,10 +509,19 @@ public partial class CanvasUIManager
         _formReplaceOvl.SetActive(false);
     }
 
+    GameObject _formReplaceCancelBtn;  // 取消按钮 — 文案随来源动态切换 (附身=放弃附身 / 获得形态=取消)
+
     void SyncFormReplace(CompleteGameSystem gs)
     {
         if (_formReplaceBuilt) return;
         _formReplaceBuilt = true;
+
+        // ★ 合并弹窗: 按来源动态调整取消按钮文案
+        if (_formReplaceCancelBtn != null)
+        {
+            var ct = _formReplaceCancelBtn.GetComponentInChildren<Text>();
+            if (ct != null) ct.text = gs.FormReplaceFromPossess ? "放弃附身" : "取消";
+        }
 
         for (int i = _formReplaceList.childCount - 1; i >= 0; i--)
             DestroyImmediate(_formReplaceList.GetChild(i).gameObject);
@@ -499,7 +536,8 @@ public partial class CanvasUIManager
                 displayName = $"{info.name} (HP:{info.hp} ATK:{info.atk} DEF:{info.def})";
 
             int slotIdx = idx;
-            var btn = BtnGo(_formReplaceList, $"替换: {displayName}", 14, Cyan, 56);
+            // ★ 替换按钮加大: 14/56 → 16/64, 在 0.72 宽卡片里更醒目可点
+            var btn = BtnGo(_formReplaceList, $"替换: {displayName}", 16, Cyan, 64);
             btn.GetComponent<Button>().onClick.AddListener(() => {
                 _formReplaceBuilt = false;
                 CompleteGameSystem.Instance?.OnFormReplaceSelected(slotIdx);

@@ -19,6 +19,7 @@ public class PossessionCinematic : SingletonBase<PossessionCinematic>
     Image _scanlineEffect;
     GameObject _particleContainer;
     bool _playing;
+    public bool IsPlaying => _playing;
     System.Action _pendingCallback;
 
     protected override void Awake()
@@ -60,8 +61,8 @@ public class PossessionCinematic : SingletonBase<PossessionCinematic>
         if (_glowEffect != null) _glowEffect.color = new Color(0.3f, 0.8f, 1f, 0);
         if (_ringEffect != null) { _ringEffect.color = new Color(0.3f, 0.8f, 1f, 0); _ringEffect.gameObject.SetActive(false); }
         if (_scanlineEffect != null) { _scanlineEffect.color = new Color(1, 1, 1, 0); _scanlineEffect.gameObject.SetActive(false); }
-        if (_statsBg != null) { _statsBg.color = new Color(0.06f, 0.02f, 0.1f, 0); _statsBg.gameObject.SetActive(false); }
-        if (_statsBorder != null) { _statsBorder.color = new Color(0.2f, 0.9f, 1f, 0); _statsBorder.gameObject.SetActive(false); }
+        if (_statsBg != null) { _statsBg.color = new Color(0.10f, 0.10f, 0.18f, 0); _statsBg.gameObject.SetActive(false); }
+        if (_statsBorder != null) { _statsBorder.color = new Color(0.10f, 0.78f, 0.62f, 0); _statsBorder.gameObject.SetActive(false); }
         
         var oldRT = _oldFormIcon?.GetComponent<RectTransform>();
         if (oldRT != null) { oldRT.localScale = Vector3.one; oldRT.anchoredPosition = Vector2.zero; }
@@ -84,7 +85,7 @@ public class PossessionCinematic : SingletonBase<PossessionCinematic>
 
         // === Phase 1: Darken + Slow Motion (0.4s) ===
         ScreenEffectsManager.Instance?.SlowMotion(0.1f, 0.5f);
-        yield return FadeOverlay(Color.clear, new Color(0.1f, 0.03f, 0.2f, 0.88f), 0.4f);
+        yield return FadeOverlay(Color.clear, new Color(0.07f, 0.08f, 0.14f, 0.72f), 0.4f);
 
         // === Phase 2: Old form intensifies and breaks apart (0.4s) ===
         LoadFormIcon(_oldFormIcon, oldFormId);
@@ -115,13 +116,13 @@ public class PossessionCinematic : SingletonBase<PossessionCinematic>
             float shake = (1f - p) * 15f;
             oldRT.anchoredPosition = new Vector2(Random.Range(-shake, shake), Random.Range(-shake, shake));
             
-            _bgOverlay.color = new Color(0.1f + p * 0.1f, 0.03f, 0.2f + p * 0.15f, 0.88f);
+            _bgOverlay.color = new Color(0.07f + p * 0.04f, 0.08f + p * 0.02f, 0.14f + p * 0.04f, 0.72f);
             
             // Add glitch-like color shift near end
             if (p > 0.6f)
             {
-                float glitch = Mathf.Sin(p * 50f) * 0.1f;
-                _bgOverlay.color = new Color(0.2f + glitch, 0.05f, 0.35f - glitch, 0.88f);
+                float glitch = Mathf.Sin(p * 50f) * 0.06f;
+                _bgOverlay.color = new Color(0.10f + glitch, 0.09f, 0.18f - glitch, 0.72f);
             }
             
             yield return null;
@@ -169,7 +170,7 @@ public class PossessionCinematic : SingletonBase<PossessionCinematic>
             float alpha = Mathf.Lerp(0, 1, Mathf.Clamp01(p * 2.5f));
             _newFormIcon.color = new Color(1, 1, 1, alpha);
             
-            _bgOverlay.color = new Color(0.15f + p * 0.08f, 0.05f + p * 0.03f, 0.25f + p * 0.1f, 0.88f - p * 0.08f);
+            _bgOverlay.color = new Color(0.09f + p * 0.02f, 0.10f + p * 0.02f, 0.16f + p * 0.03f, 0.72f - p * 0.06f);
             
             float glowAlpha = Mathf.Lerp(0, 0.6f, p);
             _glowEffect.color = new Color(0.3f, 0.8f, 1f, glowAlpha);
@@ -274,8 +275,8 @@ public class PossessionCinematic : SingletonBase<PossessionCinematic>
             float statAlpha = p;
             _statsText.color = new Color(1f, 1f, 1f, statAlpha);
 
-            _statsBg.color = new Color(0.06f, 0.02f, 0.1f, 0.85f * p);
-            _statsBorder.color = new Color(0.2f, 0.9f, 1f, 0.7f * p);
+            _statsBg.color = new Color(0.10f, 0.10f, 0.18f, 0.12f * p);
+            _statsBorder.color = new Color(0.10f, 0.78f, 0.62f, 0.18f * p);
 
             var statRT = _statsText.GetComponent<RectTransform>();
             statRT.localScale = Vector3.one * Mathf.Lerp(0.5f, 1.1f, easeOutBack);
@@ -324,13 +325,13 @@ public class PossessionCinematic : SingletonBase<PossessionCinematic>
             float p = t / 0.35f;
             float easeIn = p * p;
             
-            _bgOverlay.color = new Color(0.15f, 0.05f, 0.25f, 0.88f * (1f - easeIn));
+            _bgOverlay.color = new Color(0.09f, 0.10f, 0.16f, 0.72f * (1f - easeIn));
             _nameText.color = new Color(0.2f, 0.9f, 1f, 1f - easeIn);
             _oldStatsText.color = new Color(0.4f, 0.4f, 0.5f, 1f - easeIn);
             _statsText.color = new Color(1f, 1f, 1f, 1f - easeIn);
             _traitText.color = new Color(1f, 0.8f, 0.2f, 1f - easeIn);
-            _statsBg.color = new Color(0.06f, 0.02f, 0.1f, 0.85f * (1f - easeIn));
-            _statsBorder.color = new Color(0.2f, 0.9f, 1f, 0.7f * (1f - easeIn));
+            _statsBg.color = new Color(0.10f, 0.10f, 0.18f, 0.12f * (1f - easeIn));
+            _statsBorder.color = new Color(0.10f, 0.78f, 0.62f, 0.18f * (1f - easeIn));
             _glowEffect.color = new Color(0.2f, 0.9f, 1f, 0.5f * (1f - easeIn));
             _ringEffect.color = new Color(0.2f, 0.9f, 1f, 0.3f * (1f - easeIn));
             _newFormIcon.color = new Color(1, 1, 1, 1f - easeIn);
@@ -433,18 +434,21 @@ public class PossessionCinematic : SingletonBase<PossessionCinematic>
 
         _statsBg = MakeImg(go, "StatsBg", Color.clear);
         var statsBgRT = _statsBg.GetComponent<RectTransform>();
-        statsBgRT.sizeDelta = new Vector2(340, 150);
-        statsBgRT.anchoredPosition = new Vector2(0, 100);
-        _statsBg.color = new Color(0.08f, 0.03f, 0.12f, 0.8f);
+        statsBgRT.sizeDelta = new Vector2(400, 100);
+        statsBgRT.anchoredPosition = new Vector2(0, 90);
+        // 极淡径向光晕 — 替代原来的深紫黑实心面板, 融入 slate 主色调
+        CreateRadialGradientSprite(_statsBg, 256);
+        _statsBg.color = new Color(0.10f, 0.10f, 0.18f, 0.0f);
         _statsBg.gameObject.SetActive(false);
 
         _statsBorder = MakeImg(go, "StatsBorder", Color.clear);
         var borderRT = _statsBorder.GetComponent<RectTransform>();
-        borderRT.sizeDelta = new Vector2(348, 158);
-        borderRT.anchoredPosition = new Vector2(0, 100);
-        _statsBorder.color = new Color(0.3f, 0.8f, 1f, 0.6f);
+        borderRT.sizeDelta = new Vector2(412, 112);
+        borderRT.anchoredPosition = new Vector2(0, 90);
+        // 极弱的 accent 青描边 — 不再抢戏
+        _statsBorder.color = new Color(0.10f, 0.78f, 0.62f, 0.0f);
         _statsBorder.gameObject.SetActive(false);
-        AddRoundedBorder(_statsBorder, 16f, 3f);
+        AddRoundedBorder(_statsBorder, 14f, 2f);
 
         _nameText = MakeTxt(go, "Name", "", 36, new Color(0.2f, 0.9f, 1f));
         _nameText.GetComponent<RectTransform>().anchoredPosition = new Vector2(0, 190);
@@ -488,6 +492,11 @@ public class PossessionCinematic : SingletonBase<PossessionCinematic>
         t.color = color;
         t.alignment = TextAnchor.MiddleCenter;
         t.raycastTarget = false;
+        t.horizontalOverflow = HorizontalWrapMode.Wrap;
+        t.verticalOverflow = VerticalWrapMode.Truncate;
+        t.resizeTextForBestFit = true;
+        t.resizeTextMinSize = Mathf.Max(8, size - 8);
+        t.resizeTextMaxSize = size;
         return t;
     }
 

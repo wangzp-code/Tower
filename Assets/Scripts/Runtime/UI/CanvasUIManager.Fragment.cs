@@ -34,7 +34,12 @@ public partial class CanvasUIManager
                         }
                     }
                 }
-                catch { }
+                catch (Exception ex)
+                {
+                    // storyFlags 读取失败不是致命错误（可选字段），
+                    // 但如果频繁出现说明存档格式有问题，需要排查。
+                    LogHelper.Warn($"[Fragment] Failed to parse storyFlags from save data: {ex.Message}");
+                }
             }
         }
 
@@ -249,7 +254,7 @@ public partial class CanvasUIManager
         contentRT.anchorMax = new Vector2(0.92f, 0.88f);
 
         var contentImg = content.GetComponent<Image>();
-        contentImg.color = new Color(0.06f, 0.04f, 0.1f);
+        contentImg.color = ParasiteTowerColorScheme.NearBlack;
         var contentVL = content.GetComponent<VerticalLayoutGroup>();
         contentVL.spacing = 12;
         contentVL.padding = new RectOffset(16, 16, 16, 16);

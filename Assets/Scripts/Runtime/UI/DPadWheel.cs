@@ -159,7 +159,7 @@ public class DPadWheel : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, 
         _joystickHandle.anchoredPosition = Vector2.zero;
         
         _joystickHandleImg = handleGo.GetComponent<Image>();
-        _joystickHandleImg.color = new Color(0.5f, 0.3f, 0.85f, 0.95f);
+        _joystickHandleImg.color = new Color(0.10f, 0.78f, 0.62f, 0.95f);
         _joystickHandleImg.raycastTarget = false;
         _joystickHandleImg.sprite = CreateCircleSprite((int)handleSize);
 

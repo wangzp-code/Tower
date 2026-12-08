@@ -45,7 +45,9 @@ public class FormManager : SingletonBase<FormManager>
         }
         else
         {
-            EventBus.Emit(EventTypes.FormSlotFull, newFormId);
+            // ★ 合并弹窗: 槽满统一走 CompleteGameSystem 的 ShowingFormReplace 大弹窗
+            // (原 FormSlotFull 事件 → 独立小弹窗已废弃)
+            CompleteGameSystem.Instance?.RequestFormReplace(newFormId);
 
             return false;
         }
@@ -82,7 +84,16 @@ public class FormManager : SingletonBase<FormManager>
 
         EventBus.Emit(EventTypes.FormReplaced, oldFormId);
         EventBus.Emit(EventTypes.FormSwitched, newFormId);
-        
+
+        // ★ 清理旧形态残留数据 —— 否则下一局会带幽灵形态恢复
+        if (player.formHpMap != null) player.formHpMap.Remove(oldFormId);
+        if (player.formMaxHpMap != null) player.formMaxHpMap.Remove(oldFormId);
+        // 注意: deadForms 是 List<bool> (按槽位存死亡标记, 不是形态 ID 列表), 由 Initialize 重建, 这里不清理
+
+        // ★ 通知共鸣系统器官换了 —— 签名一致 (oldId, newId)
+        FormResonanceSystem.Instance?.OnFormSwitch(oldFormId, newFormId);
+        // ★ 重新应用器官 stats 到 player —— 这是 BioAssemblySystem 唯一的"重算"入口
+        BioAssemblySystem.Instance?.ApplyStatsToPlayer();
 
         return true;
     }

@@ -34,7 +34,7 @@ public class OriginStorySystem : MonoBehaviour
         {
             formId = "rat",
             title = "变异鼠的领地",
-            body = "🗺 <b>地下地图残片</b>\n" +
+            body = "[图] <b>地下地图残片</b>\n" +
                    "变异鼠群留下的爪印通向更深层.\n" +
                    "它们似乎知道我们不知道的东西...\n" +
                    "也许, 它们也在寻找那些被寄生前的人。",
@@ -46,7 +46,7 @@ public class OriginStorySystem : MonoBehaviour
         {
             formId = "roach",
             title = "辐射蟑螂的最后愿望",
-            body = "📜 <b>幸存者留言</b>\n" +
+            body = "档 <b>幸存者留言</b>\n" +
                    "\"如果你读到这个, 说明我已经变成了一只蟑螂。\"\n" +
                    "\"寄生虫选择了我。或者, 我选择了寄生虫。\"\n" +
                    "\"替我看看... 那些实验室的门后面, 到底是什么。\"",
@@ -58,7 +58,7 @@ public class OriginStorySystem : MonoBehaviour
         {
             formId = "dog",
             title = "看门犬的日记",
-            body = "📓 <b>感染日志 #47-D</b>\n" +
+            body = " <b>感染日志 #47-D</b>\n" +
                    "它原本是基地守卫犬, 编号 D-47.\n" +
                    "寄生虫钻进它的爪子后, 它成了它的保护者.\n" +
                    "它的眼睛里还残留着对前主人的忠诚...\n" +
@@ -71,7 +71,7 @@ public class OriginStorySystem : MonoBehaviour
         {
             formId = "slime",
             title = "粘液的身份",
-            body = "🧪 <b>培养舱档案</b>\n" +
+            body = " <b>培养舱档案</b>\n" +
                    "\"实验体 S-09: 不稳定, 但适应性极强.\"\n" +
                    "\"最初是... 不, 我们不确定它原本是什么人。\"\n" +
                    "\"寄生虫抹掉了名字, 只留下形状。\"",
@@ -83,7 +83,7 @@ public class OriginStorySystem : MonoBehaviour
         {
             formId = "gecko",
             title = "壁虎变体的遗书",
-            body = "🪶 <b>脱落的皮肤里夹着纸条</b>\n" +
+            body = " <b>脱落的皮肤里夹着纸条</b>\n" +
                    "\"我用了三个月才发现自己不再需要心脏。\"\n" +
                    "\"旧我已经走了, 寄生虫替我付了葬礼费。\"\n" +
                    "\"替我活下去吧, 但别像我那样 — 忘记了自己的名字。\"",
@@ -95,7 +95,7 @@ public class OriginStorySystem : MonoBehaviour
         {
             formId = "drone",
             title = "故障无人机的日志",
-            body = "🤖 <b>无人机内部存储器</b>\n" +
+            body = " <b>无人机内部存储器</b>\n" +
                    "\"警告: 检测到非标准生物信号。\"\n" +
                    "\"警告: 已覆盖所有安全协议。\"\n" +
                    "\"...你好, 我是陈博士。如果你看到这个 —\"\n" +
@@ -109,7 +109,7 @@ public class OriginStorySystem : MonoBehaviour
         {
             formId = "bat",
             title = "回声",
-            body = "🔊 <b>声波记录片段</b>\n" +
+            body = " <b>声波记录片段</b>\n" +
                    "...听到回声...\n" +
                    "\"不, 那不是回声。那是信号。\"\n" +
                    "它在呼叫着什么人...\n" +
@@ -122,7 +122,7 @@ public class OriginStorySystem : MonoBehaviour
         {
             formId = "wolf",
             title = "培育狼的嚎叫",
-            body = "🐺 <b>血爪刻痕</b>\n" +
+            body = "狼 <b>血爪刻痕</b>\n" +
                    "墙上用血写着四个字, 然后是无数爪痕:\n" +
                    "\"我属于我自己。\"\n" +
                    "狼群不接受圈养。它们只接受... 另一个选择。",
@@ -134,7 +134,7 @@ public class OriginStorySystem : MonoBehaviour
         {
             formId = "spider",
             title = "蛛网下的发现",
-            body = "🕸 <b>蛛网包裹物</b>\n" +
+            body = " <b>蛛网包裹物</b>\n" +
                    "蛛网深处裹着一个金属盒, 已经锈迹斑斑.\n" +
                    "但里面的纸条字迹仍然清晰:\n" +
                    "\"第 0 层, 不是结束。是开始。\"\n" +
@@ -147,7 +147,7 @@ public class OriginStorySystem : MonoBehaviour
         {
             formId = "wasp",
             title = "毒刺里的名字",
-            body = "💡 <b>蜂毒注射日志</b>\n" +
+            body = " <b>蜂毒注射日志</b>\n" +
                    "\"编号 W-03: 实验成功。\"\n" +
                    "\"她再也不会疼了。\"\n" +
                    "\"但她也再也不会说话了。\"\n" +
@@ -160,7 +160,7 @@ public class OriginStorySystem : MonoBehaviour
         {
             formId = "guard",
             title = "失控警卫的遗言",
-            body = "🪪 <b>掉落的 ID 卡</b>\n" +
+            body = " <b>掉落的 ID 卡</b>\n" +
                    "照片上的人, 穿着你现在还能叫\"制服\"的东西.\n" +
                    "他的名字用马克笔划掉了, 但还能辨认:\n" +
                    "\"第 7 层, 第 12 通道... 他们在下面做什么?\"\n" +
@@ -173,7 +173,7 @@ public class OriginStorySystem : MonoBehaviour
         {
             formId = "vine",
             title = "绞缠藤蔓的年轮",
-            body = "🌿 <b>树干切面</b>\n" +
+            body = "[植] <b>树干切面</b>\n" +
                    "它的年轮里刻着三个日期:\n" +
                    "第一个是它被种下的日子.\n" +
                    "第二个是它吸收第一个人的日子.\n" +
@@ -187,7 +187,7 @@ public class OriginStorySystem : MonoBehaviour
         {
             formId = "worm",
             title = "蠕动者的梦",
-            body = "🪱 <b>神经节点记录</b>\n" +
+            body = "蠕 <b>神经节点记录</b>\n" +
                    "在它的梦里, 你看到了一个名字:\n" +
                    "\"...终焉...\"\n" +
                    "它从深处爬上来, 只告诉了你这一个词.\n" +
@@ -200,7 +200,7 @@ public class OriginStorySystem : MonoBehaviour
         {
             formId = "beetle",
             title = "装甲甲虫的甲壳",
-            body = "🛡 <b>甲壳刻文</b>\n" +
+            body = "DEF <b>甲壳刻文</b>\n" +
                    "它的背甲上刻着一行虫纹:\n" +
                    "\"我们不是铠甲。我们是棺木。\"\n" +
                    "它保护着身体里的那个旧我,\n" +
@@ -213,7 +213,7 @@ public class OriginStorySystem : MonoBehaviour
         {
             formId = "",  // 通用 — 任何没有专属故事的形态
             title = "寄生虫的独白",
-            body = "🧬 <b>寄生体视角</b>\n" +
+            body = "[生] <b>寄生体视角</b>\n" +
                    "\"我让你更强了。\"\n" +
                    "\"我让你活过了那些你本该死的时刻。\"\n" +
                    "\"你叫我恶魔。你叫我诅咒。\"\n" +
@@ -307,14 +307,14 @@ public class OriginStorySystem : MonoBehaviour
             case 'r': // 读取 — 获得 trait 效果
                 var bonus = UnityEngine.Random.Range(5, 12);
                 player.attackBonus += bonus;
-                gs?.AddCombatLog($"📖 读取记忆 → ATK +{bonus}");CanvasUIManager.Instance?.ShowFlashBanner("📖 记忆已读取", new Color(0.8f, 0.6f, 0.3f), 1.5f);
+                gs?.AddCombatLog($" 读取记忆 → ATK +{bonus}");CanvasUIManager.Instance?.ShowFlashBanner(" 记忆已读取", new Color(0.8f, 0.6f, 0.3f), 1.5f);
                 break;
             case 'd': // 吞噬 — 属性提升
                 int atkB = UnityEngine.Random.Range(5, 12);
                 int defB = UnityEngine.Random.Range(3, 8);
                 player.attackBonus += atkB;
                 player.defenseBonus += defB;
-                gs?.AddCombatLog($"🔮 吞噬记忆 → ATK +{atkB}, DEF +{defB}");CanvasUIManager.Instance?.ShowFlashBanner("🔮 已吞噬", new Color(0.7f, 0.4f, 0.9f), 1.5f);
+                gs?.AddCombatLog($" 吞噬记忆 → ATK +{atkB}, DEF +{defB}");CanvasUIManager.Instance?.ShowFlashBanner(" 已吞噬", new Color(0.7f, 0.4f, 0.9f), 1.5f);
                 break;
             case 'x': // 释放 — 移除形态, 获得 Legacy
                 if (!string.IsNullOrEmpty(_currentFormId) && player.ownedForms != null && player.ownedForms.Count > 1)
@@ -325,7 +325,7 @@ public class OriginStorySystem : MonoBehaviour
                 }
                 player.evolutionPoints += 100;
                 PollutionSystem.Instance?.ReducePollution(15f);
-                gs?.AddCombatLog($"🕊 释放记忆 → 形态移除, EP+100, 污染-15%");CanvasUIManager.Instance?.ShowFlashBanner("🕊 记忆已释放", new Color(0.4f, 0.8f, 0.9f), 1.5f);
+                gs?.AddCombatLog($" 释放记忆 → 形态移除, EP+100, 污染-15%");CanvasUIManager.Instance?.ShowFlashBanner(" 记忆已释放", new Color(0.4f, 0.8f, 0.9f), 1.5f);
                 break;
         }
         GameManager.Instance?.NotifyPlayerStatsChanged();
@@ -354,10 +354,10 @@ public class OriginStorySystem : MonoBehaviour
         ovGo.GetComponent<Image>().color = new Color(0.02f, 0.015f, 0.04f, 0.95f);
         StartCoroutine(FadeIn(ovGo.GetComponent<CanvasGroup>(), 0.4f));
 
-        var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        var font = ThemeUIFonts.Get();
 
         // 标题
-        var title = MakeText(ovGo.transform, "📖 " + _current.title, 22, new Color(0.85f, 0.7f, 0.4f), font);
+        var title = MakeText(ovGo.transform, " " + _current.title, 22, new Color(0.85f, 0.7f, 0.4f), font);
         title.supportRichText = true;
         var tRT = title.GetComponent<RectTransform>();
         tRT.anchorMin = new Vector2(0, 1); tRT.anchorMax = new Vector2(1, 1);
@@ -396,7 +396,12 @@ public class OriginStorySystem : MonoBehaviour
         var t = tGo.GetComponent<Text>();
         t.font = f; t.fontSize = size; t.color = c;
         t.alignment = TextAnchor.MiddleCenter; t.fontStyle = FontStyle.Bold;
-        t.supportRichText = true; t.horizontalOverflow = HorizontalWrapMode.Overflow;
+        t.supportRichText = true;
+        t.horizontalOverflow = HorizontalWrapMode.Wrap;
+        t.verticalOverflow = VerticalWrapMode.Truncate;
+        t.resizeTextForBestFit = true;
+        t.resizeTextMinSize = Mathf.Max(8, size - 8);
+        t.resizeTextMaxSize = size;
         t.enabled = true; t.text = label;
         var sh = tGo.AddComponent<UnityEngine.UI.Shadow>();
         sh.effectColor = new Color(0f, 0f, 0f, 0.55f);
@@ -437,6 +442,10 @@ public class OriginStorySystem : MonoBehaviour
         t.text = s; t.font = f; t.fontSize = size; t.color = c;
         t.alignment = TextAnchor.MiddleCenter; t.raycastTarget = false;
         t.horizontalOverflow = HorizontalWrapMode.Wrap;
+        t.verticalOverflow = VerticalWrapMode.Truncate;
+        t.resizeTextForBestFit = true;
+        t.resizeTextMinSize = Mathf.Max(8, size - 8);
+        t.resizeTextMaxSize = size;
         var o = go.AddComponent<UnityEngine.UI.Shadow>();
         o.effectColor = new Color(0f, 0f, 0f, 0.55f);
         o.effectDistance = new Vector2(1f, -1f);

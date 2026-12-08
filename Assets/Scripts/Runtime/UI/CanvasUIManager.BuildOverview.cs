@@ -17,7 +17,8 @@ public partial class CanvasUIManager
 
     void BuildBuildOverviewOverlay()
     {
-        var content = BuildOverlayScaffold(ref _buildOvl, "BuildOvl", "⊞ 构筑总览", Cyan, OvlBgDense);
+        var content = BuildOverlayScaffold(ref _buildOvl, "BuildOvl", "⊞ 构筑档案", Cyan, OvlBgDense);
+        BuildArchiveTabs(content, "build", _buildOvl);
         var listGo = new GameObject("BuildContent", typeof(RectTransform), typeof(VerticalLayoutGroup));
         listGo.transform.SetParent(content, false);
         var lg = listGo.GetComponent<VerticalLayoutGroup>();
@@ -26,6 +27,58 @@ public partial class CanvasUIManager
         lg.childForceExpandWidth = true;
         lg.childForceExpandHeight = false;
         _buildContent = listGo.transform;
+    }
+
+    // ★ 档案三合一页签 (构筑 / 羁绊 / 图鉴) — 插在 content 顶部, 点击关闭当前档案面板并打开目标面板
+    void BuildArchiveTabs(Transform content, string current, GameObject curOvl)
+    {
+        var tabRow = new GameObject("ArchiveTabs", typeof(RectTransform), typeof(HorizontalLayoutGroup), typeof(LayoutElement));
+        tabRow.transform.SetParent(content, false);
+        tabRow.GetComponent<LayoutElement>().preferredHeight = 34;
+        var hlg = tabRow.GetComponent<HorizontalLayoutGroup>();
+        hlg.spacing = 6;
+        hlg.padding = new RectOffset(2, 2, 0, 0);
+        hlg.childForceExpandWidth = true;
+        hlg.childForceExpandHeight = true;
+
+        var tabs = new (string name, string label, System.Action show)[]
+        {
+            ("build", "构 筑", () => ShowBuildOverviewPanel()),
+            ("bond",  "羁 绊", () => ShowFormBondPanel()),
+            ("best",  "图 鉴", () => ShowBestiaryPanel()),
+        };
+
+        foreach (var tab in tabs)
+        {
+            bool active = tab.name == current;
+            string tabName = tab.name;
+            var btnGo = new GameObject($"Tab_{tab.name}", typeof(RectTransform), typeof(Image), typeof(Button));
+            btnGo.transform.SetParent(tabRow.transform, false);
+            var img = btnGo.GetComponent<Image>();
+            img.color = active ? new Color(0f, 1f, 0.82f, 0.16f) : DarkItemBg;
+
+            var btn = btnGo.GetComponent<Button>();
+            btn.targetGraphic = img;
+            btn.transition = Selectable.Transition.None;
+            btn.onClick.AddListener(() =>
+            {
+                if (tabName == current) return;
+                // 与菜单同款修复: 先开目标面板 (OpenOverlayAnimated 已 SetAsLastSibling 置顶) 再关当前面板
+                tab.show();
+                StartCoroutine(CloseOverlayAnimated(curOvl));
+            });
+
+            var txtGo = new GameObject("Txt", typeof(RectTransform), typeof(Text));
+            txtGo.transform.SetParent(btnGo.transform, false);
+            Stretch(txtGo);
+            var t = txtGo.GetComponent<Text>();
+            t.font = F(); t.fontSize = 13;
+            t.fontStyle = FontStyle.Bold;
+            t.alignment = TextAnchor.MiddleCenter;
+            t.color = active ? Cyan : Dim;
+            t.text = tab.label;
+            t.raycastTarget = false;
+        }
     }
 
     void SyncBuildOverview()
@@ -47,7 +100,7 @@ public partial class CanvasUIManager
 
     void BuildSection_PollutionTier(GameManager.PlayerData player)
     {
-        BuildSectionSep("☢ 污染状态");
+        BuildSectionSep("污染状态");
 
         var tier = PollutionPassiveSystem.GetPollutionTier(player.pollution);
         var card = CardGo(_buildContent, new Color(0.08f, 0.06f, 0.14f, 0.9f), 70);
@@ -79,7 +132,7 @@ public partial class CanvasUIManager
 
         var effects = frs.GetAllActiveEffects();
 
-        BuildSectionSep("◈ 共鸣效果");
+        BuildSectionSep("共鸣效果");
 
         if (effects.Count == 0)
         {
@@ -89,7 +142,7 @@ public partial class CanvasUIManager
 
         foreach (var e in effects)
         {
-            var card = CardGo(_buildContent, new Color(0.05f, 0.08f, 0.14f, 0.9f), 40);
+            var card = CardGo(_buildContent, ParasiteTowerColorScheme.NearBlack, 40);
             var vl = AddVL(card, 4, 4);
             var row = BuildHL(vl.transform, 6);
             Txt(row, "◈", 13, new Color(0f, 0.8f, 1f), 18);
@@ -106,7 +159,7 @@ public partial class CanvasUIManager
         var equipped = mgr.GetEquippedLegacies();
         int maxSlots = mgr.GetMaxLegacies();
 
-        BuildSectionSep($"★ 附身遗产 ({equipped.Count}/{maxSlots})");
+        BuildSectionSep($"附身遗产 ({equipped.Count}/{maxSlots})");
 
         if (equipped.Count == 0)
         {
@@ -119,7 +172,7 @@ public partial class CanvasUIManager
             Color rc = leg.rarity == 2 ? Purp : leg.rarity == 1 ? Gold : Bright;
             Color bg = leg.isMutated
                 ? new Color(0.15f, 0.06f, 0.06f, 0.9f)
-                : new Color(0.06f, 0.06f, 0.12f, 0.9f);
+                : ParasiteTowerColorScheme.NearBlack;
 
             var card = CardGo(_buildContent, bg, 44);
             var cvl = AddVL(card, 4, 2);
@@ -129,7 +182,7 @@ public partial class CanvasUIManager
             if (leg.isMutated)
                 Txt(row, "腐蚀", 9, SoftRed, 20);
 
-            var valGo = Txt(row, $"+{leg.effectValue:F1}", 11, Dim, 20);
+            var valGo = Txt(row, FormatLegacyStat(leg.effectType, leg.effectValue), 11, Dim, 20);
             var le = valGo.AddComponent<LayoutElement>();
             le.flexibleWidth = 1;
             valGo.GetComponent<Text>().alignment = TextAnchor.MiddleRight;
@@ -144,7 +197,7 @@ public partial class CanvasUIManager
         var profs = frs.GetAllProficiencies();
         if (profs.Count == 0 && player.ownedForms.Count <= 1) return;
 
-        BuildSectionSep("◎ 形态熟练度");
+        BuildSectionSep("巨 形态熟练度");
 
         bool any = false;
         foreach (var form in player.ownedForms)
@@ -157,7 +210,7 @@ public partial class CanvasUIManager
             bool isCurrent = form == player.currentFormId;
             Color nameColor = isCurrent ? Cyan : Bright;
 
-            var card = CardGo(_buildContent, new Color(0.06f, 0.08f, 0.10f, 0.9f), 32);
+            var card = CardGo(_buildContent, ParasiteTowerColorScheme.NearBlack, 32);
             var pvl = AddVL(card, 4, 2);
             var row = BuildHL(pvl.transform, 6);
             if (isCurrent) Txt(row, "▶", 10, Cyan, 18);
@@ -182,9 +235,9 @@ public partial class CanvasUIManager
         string cls = player.selectedClass;
         string clsName = cls == "titan" ? "泰坦" : cls == "swarm" ? "虫群" : cls == "ghost" ? "幽灵" : cls == "blood" ? "血族" : cls;
 
-        BuildSectionSep($"⚡ 进化 Lv{evoLv} [{clsName}]");
+        BuildSectionSep($"进化 Lv{evoLv} [{clsName}]");
 
-        var card = CardGo(_buildContent, new Color(0.06f, 0.06f, 0.12f, 0.9f), 50);
+        var card = CardGo(_buildContent, ParasiteTowerColorScheme.NearBlack, 50);
         var vl = AddVL(card, 4, 6);
 
         if (evoLv >= 2)
@@ -230,5 +283,25 @@ public partial class CanvasUIManager
         if (GameDataImporter.MonsterDefinitions == null) return formId;
         var m = GameDataImporter.MonsterDefinitions.FirstOrDefault(x => x.id == formId);
         return string.IsNullOrEmpty(m.name) ? formId : m.name;
+    }
+
+    /// <summary>根据 effectType 返回带 emoji 的属性值字符串</summary>
+    static string FormatLegacyStat(string effectType, float value)
+    {
+        string sign = value >= 0 ? "+" : "";
+        string vstr = Mathf.Abs(value) == Mathf.Floor(Mathf.Abs(value))
+            ? $"{sign}{Mathf.RoundToInt(value)}"
+            : $"{sign}{value:F1}";
+        return effectType switch
+        {
+            "AttackBonus" => $"ATK{vstr}",
+            "DefenseBonus" => $"DEF{vstr}",
+            "MaxHpBonus" => $"HP{vstr}",
+            "lifesteal" => $"HP吸血{vstr}",
+            "regen" => $"HP回合{vstr}",
+            "critChance" => $"★暴击{vstr}",
+            "speed" => $"闪速度{vstr}",
+            _ => $"{vstr}"
+        };
     }
 }

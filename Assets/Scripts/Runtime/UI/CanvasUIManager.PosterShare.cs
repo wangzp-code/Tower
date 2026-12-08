@@ -16,7 +16,7 @@ public partial class CanvasUIManager : MonoBehaviour
     {
         if (posterTexture == null)
         {
-            Debug.LogError("[CanvasUIManager] ShowPosterPreview: posterTexture is null");
+            LogHelper.Error("[CanvasUIManager] ShowPosterPreview: posterTexture is null");
             return;
         }
 
@@ -56,7 +56,7 @@ public partial class CanvasUIManager : MonoBehaviour
         _posterImage = content.AddComponent<RawImage>();
         if (_posterImage == null)
         {
-            Debug.LogError("[CanvasUIManager] Failed to add RawImage component");
+            LogHelper.Error("[CanvasUIManager] Failed to add RawImage component");
             return;
         }
         _posterImage.texture = posterTexture;
@@ -91,7 +91,7 @@ public partial class CanvasUIManager : MonoBehaviour
 
         var closeBtn = CreateButton(buttonContainer.transform, "关闭", Color.gray, () => HidePosterPreview());
         var saveBtn = CreateButton(buttonContainer.transform, "保存到相册", new Color(0.11f, 0.85f, 0.69f), () => SavePoster());
-        var shareBtn = CreateButton(buttonContainer.transform, "分享海报", new Color(0.66f, 0.33f, 0.97f), () => SharePoster());
+        var shareBtn = CreateButton(buttonContainer.transform, "分享海报", ParasiteTowerColorScheme.InfoBlue, () => SharePoster());
 
         _posterOverlay.SetActive(true);
     }
@@ -140,11 +140,12 @@ public partial class CanvasUIManager : MonoBehaviour
                 try
                 {
                     System.IO.File.WriteAllBytes(path, bytes);
-                    Debug.Log("Poster saved: " + path + " (" + bytes.Length + " bytes)");
+                    LogHelper.Debug("Poster saved: " + path + " (" + bytes.Length + " bytes)");
 
                     RunOnMainThread(() =>
                     {
 #if UNITY_ANDROID && !UNITY_EDITOR
+                        bool albumNotified = false;
                         try
                         {
                             var unityPlayerClass = System.Type.GetType("UnityEngine.AndroidJavaClass, UnityEngine.AndroidJNIModule");
@@ -164,9 +165,17 @@ public partial class CanvasUIManager : MonoBehaviour
                                 System.IDisposable playerDisposable = unityPlayer as System.IDisposable;
                                 playerDisposable?.Dispose();
                             }
+                            ShowNotification("海报已保存到相册");
+                            albumNotified = true;
                         }
-                        catch { }
-                        ShowNotification("海报已保存到相册");
+                        catch (Exception ex)
+                        {
+                            // MediaScanner 反射调用失败（AndroidJNIModule 不可用等）。
+                            // File.WriteAllBytes 在 RunOnMainThread 外面已经成功，文件确实存在，
+                            // 只是相册扫描刷新没成功 — 告知用户真实状态。
+                            LogHelper.Warn($"[PosterShare] MediaScanner failed (file saved but album refresh delayed): {ex.Message}");
+                        }
+                        if (!albumNotified) ShowNotification("海报已保存（相册刷新可能有延迟）");
 #elif UNITY_IOS
                         UnityEngine.iOS.Device.SetNoBackupFlag(path);
                         ShowNotification("海报已保存到相册");
@@ -178,7 +187,7 @@ public partial class CanvasUIManager : MonoBehaviour
                 }
                 catch (Exception ex)
                 {
-                    Debug.LogException(ex);
+                    LogHelper.Exception(ex);
                     _isSaving = false;
                     RunOnMainThread(() => ShowNotification("保存海报失败: " + ex.Message));
                 }
@@ -186,7 +195,7 @@ public partial class CanvasUIManager : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogException(ex);
+            LogHelper.Exception(ex);
             _isSaving = false;
             ShowNotification("保存海报失败: " + ex.Message);
         }
@@ -206,7 +215,7 @@ public partial class CanvasUIManager : MonoBehaviour
         }
         
         _isSharing = true;
-        string shareText = "我在《你也是我》中达成了新成就！#ParasiteTower #你也是我";
+        string shareText = "我在《血肉拼装塔》中达成了新成就！#FleshAssemblyTower #血肉拼装塔";
         
         ShowNotification("正在生成分享图片...");
         
@@ -224,38 +233,20 @@ public partial class CanvasUIManager : MonoBehaviour
                     RunOnMainThread(() =>
                     {
 #if UNITY_ANDROID && !UNITY_EDITOR
-                        try
+                        // ★ 修复: 旧实现反射调用不存在的 ShareBridge 插件 → 真机点分享无反应
+                        //   现走系统 MediaStore + ACTION_SEND (NativeShareHelper)
+                        if (NativeShareHelper.ShareImageWithText(path, shareText))
                         {
-                            string base64 = System.Convert.ToBase64String(bytes);
-                            var unityPlayerClass = System.Type.GetType("UnityEngine.AndroidJavaClass, UnityEngine.AndroidJNIModule");
-                            if (unityPlayerClass != null)
-                            {
-                                var unityPlayer = System.Activator.CreateInstance(unityPlayerClass, "com.unity3d.player.UnityPlayer");
-                                var getStaticMethod = unityPlayerClass.GetMethod("GetStatic");
-                                var currentActivity = getStaticMethod.MakeGenericMethod(System.Type.GetType("UnityEngine.AndroidJavaObject, UnityEngine.AndroidJNIModule"))
-                                    .Invoke(unityPlayer, new object[] { "currentActivity" });
-                                
-                                var androidJavaObjectClass = System.Type.GetType("UnityEngine.AndroidJavaObject, UnityEngine.AndroidJNIModule");
-                                var shareBridge = System.Activator.CreateInstance(androidJavaObjectClass, "com.parasite.tower.ShareBridge", currentActivity);
-                                var callMethod = androidJavaObjectClass.GetMethod("Call");
-                                callMethod.Invoke(shareBridge, new object[] { "shareImage", "data:image/png;base64," + base64, shareText });
-                                
-                                System.IDisposable bridgeDisposable = shareBridge as System.IDisposable;
-                                bridgeDisposable?.Dispose();
-                                System.IDisposable playerDisposable = unityPlayer as System.IDisposable;
-                                playerDisposable?.Dispose();
-                                
-                                ShowNotification("分享已启动");
-                            }
-                            else
-                            {
-                                FallbackShare(path, shareText);
-                            }
+                            ShowNotification("分享已启动");
                         }
-                        catch (Exception ex)
+                        else if (NativeShareHelper.ShareText(shareText))
                         {
-                            Debug.LogException(ex);
-                            FallbackShare(path, shareText);
+                            ShowNotification("图片分享失败, 已改为文本分享");
+                        }
+                        else
+                        {
+                            ShowNotification("海报已保存, 路径见日志");
+                            LogHelper.Warn("[PosterShare] native share unavailable, poster saved: " + path);
                         }
 #elif UNITY_IOS
                         try
@@ -265,7 +256,7 @@ public partial class CanvasUIManager : MonoBehaviour
                         }
                         catch (Exception ex)
                         {
-                            Debug.LogException(ex);
+                            LogHelper.Exception(ex);
                             FallbackShare(path, shareText);
                         }
 #else
@@ -280,7 +271,7 @@ public partial class CanvasUIManager : MonoBehaviour
                 }
                 catch (Exception ex)
                 {
-                    Debug.LogException(ex);
+                    LogHelper.Exception(ex);
                     _isSharing = false;
                     RunOnMainThread(() => ShowNotification("分享失败: " + ex.Message));
                 }
@@ -288,7 +279,7 @@ public partial class CanvasUIManager : MonoBehaviour
         }
         catch (Exception ex)
         {
-            Debug.LogException(ex);
+            LogHelper.Exception(ex);
             _isSharing = false;
             ShowNotification("分享失败: " + ex.Message);
         }
@@ -298,7 +289,7 @@ public partial class CanvasUIManager : MonoBehaviour
     {
         byte[] bytes = System.IO.File.ReadAllBytes(path);
         string base64 = System.Convert.ToBase64String(bytes);
-        Debug.Log("Fallback Share - Path: " + path + ", Size: " + bytes.Length);
+        LogHelper.Debug("Fallback Share - Path: " + path + ", Size: " + bytes.Length);
         ShowNotification("海报已保存，请手动分享");
     }
     

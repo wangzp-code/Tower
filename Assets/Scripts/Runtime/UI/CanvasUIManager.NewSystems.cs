@@ -23,7 +23,8 @@ public partial class CanvasUIManager
 
     void BuildLegacyOverlay()
     {
-        var content = BuildOverlayScaffold(ref _legacyOvl, "LegacyOvl", "★ 附身遗产", Purp, OvlBgDense);
+        // ★ 批次8: Purp → HealthGreen (accent 青去紫化)
+        var content = BuildOverlayScaffold(ref _legacyOvl, "LegacyOvl", "附身遗产", ParasiteTowerColorScheme.HealthGreen, OvlBgDense);
         var listGo = new GameObject("LegacyList", typeof(RectTransform), typeof(VerticalLayoutGroup));
         listGo.transform.SetParent(content, false);
         var lg = listGo.GetComponent<VerticalLayoutGroup>();
@@ -55,7 +56,12 @@ public partial class CanvasUIManager
             if (i < equipped.Count)
             {
                 var leg = equipped[i];
-                Color rarityColor = leg.rarity == 2 ? Purp : leg.rarity == 1 ? Gold : Bright;
+                // ★ 批次8: Purp → GlowGold (史诗金), Gold → HealthGreen (accent 青), Bright → TextPrimary
+                Color rarityColor = leg.rarity == 2
+                    ? ParasiteTowerColorScheme.GlowGold
+                    : leg.rarity == 1
+                        ? ParasiteTowerColorScheme.HealthGreen
+                        : ParasiteTowerColorScheme.TextPrimary;
                 Color cardBg = leg.isMutated
                     ? new Color(0.15f, 0.06f, 0.06f, 0.9f)
                     : new Color(0.08f, 0.08f, 0.15f, 0.9f);
@@ -64,11 +70,12 @@ public partial class CanvasUIManager
                 var cardOutline = card.GetComponent<Outline>();
                 if (cardOutline != null)
                 {
+                    // ★ 批次8: 稀有度 Outline 对齐稀有度颜色本身 (更一致)
                     Color borderColor = leg.rarity == 2
-                        ? new Color(0.6f, 0.2f, 0.9f, 0.7f)
+                        ? ParasiteTowerColorScheme.GlowGold  // 史诗金 0.30 alpha
                         : leg.rarity == 1
-                            ? new Color(1f, 0.8f, 0.2f, 0.55f)
-                            : new Color(0.5f, 0.5f, 0.55f, 0.25f);
+                            ? ParasiteTowerColorScheme.GlowBorder  // accent 青 0.22
+                            : new Color(0.5f, 0.5f, 0.55f, 0.25f);  // 常见灰
                     cardOutline.effectColor = borderColor;
                     cardOutline.effectDistance = new Vector2(2, 2);
                 }
@@ -94,7 +101,7 @@ public partial class CanvasUIManager
             }
             else
             {
-                var card = CardGo(_legacyList, new Color(0.04f, 0.04f, 0.08f, 0.7f), 50);
+                var card = CardGo(_legacyList, ParasiteTowerColorScheme.NearBlack, 50);
                 var vl = AddVL(card, 6, 4);
                 Txt(vl.gameObject, $"[空槽 {i + 1}]", 13, Dim, 22);
                 Txt(vl.gameObject, "替换形态后获得遗产", 10, Dim, 16);
@@ -112,19 +119,23 @@ public partial class CanvasUIManager
 
     public void ShowFloorEventDelayed(string icon, string name)
     {
-        ShowFlashBanner($"{icon} {name}", Gold, 1.2f);
+        // ★ 提示减法: 事件预告横幅已删 — 1.4s 后事件面板即弹出, 横幅与面板信息重复
         StartCoroutine(DelayedShowFloorEvent());
     }
 
+    // ★ 缓存固定延迟 —— 避免协程每次调用 new WaitForSeconds(1.4f) 产生 GC
+    // WaitForSeconds 在 Unity 2022+ 不再隐式实现 IEnumerator, 直接用 WaitForSeconds 类型声明
+    static readonly WaitForSeconds _ws14 = new WaitForSeconds(1.4f);
+
     System.Collections.IEnumerator DelayedShowFloorEvent()
     {
-        yield return new WaitForSeconds(1.4f);
+        yield return _ws14;
         ShowFloorEventPanel();
     }
 
     void BuildFloorEventOverlay()
     {
-        var content = BuildOverlayScaffold(ref _floorEventOvl, "FloorEventOvl", "📦 发现物品", Gold, OvlBgDense);
+        var content = BuildOverlayScaffold(ref _floorEventOvl, "FloorEventOvl", " 发现物品", Gold, OvlBgDense);
         var listGo = new GameObject("EventContent", typeof(RectTransform), typeof(VerticalLayoutGroup));
         listGo.transform.SetParent(content, false);
         var lg = listGo.GetComponent<VerticalLayoutGroup>();
@@ -166,7 +177,7 @@ public partial class CanvasUIManager
                 int choiceIdx = i;
                 string choiceText = config.choices[i];
 
-                Color btnBg = i == 0 ? new Color(0.06f, 0.18f, 0.15f, 0.95f) : DarkItemBg;
+                Color btnBg = i == 0 ? ParasiteTowerColorScheme.GlowAccent : DarkItemBg;
                 Color btnText = i == 0 ? Cyan : Bright;
 
                 var btnGo = new GameObject($"Choice_{i}", typeof(RectTransform), typeof(Image), typeof(Button), typeof(Outline));
@@ -207,8 +218,8 @@ public partial class CanvasUIManager
     {
         if (!string.IsNullOrEmpty(result.message))
         {
-            CompleteGameSystem.Instance?.AddCombatLog($"⚡ {result.message}");
-            ShowFlashBanner($"⚡ {result.message}", Gold, 1.5f);
+            CompleteGameSystem.Instance?.AddCombatLog(result.message);
+            ShowFlashBanner(result.message, Gold, 1.5f);
         }
     }
 
@@ -231,7 +242,7 @@ public partial class CanvasUIManager
 
     void BuildCorruptionSkillSelector()
     {
-        var content = BuildOverlayScaffold(ref _corruptSkillOvl, "CorruptSkillOvl", "☢ 污染技能", new Color(0.9f, 0.5f, 0.1f), OvlBgDense);
+        var content = BuildOverlayScaffold(ref _corruptSkillOvl, "CorruptSkillOvl", "污染技能", new Color(0.9f, 0.5f, 0.1f), OvlBgDense);
         var listGo = new GameObject("SkillList", typeof(RectTransform), typeof(VerticalLayoutGroup));
         listGo.transform.SetParent(content, false);
         var lg = listGo.GetComponent<VerticalLayoutGroup>();
@@ -273,8 +284,8 @@ public partial class CanvasUIManager
             int cd = mgr.GetCooldownRemaining(config.id);
 
             Color cardBg = available
-                ? new Color(0.06f, 0.15f, 0.12f, 0.9f)
-                : (unlocked ? new Color(0.08f, 0.08f, 0.15f, 0.9f) : new Color(0.05f, 0.04f, 0.08f, 0.9f));
+                ? ParasiteTowerColorScheme.GlowAccent
+                : (unlocked ? new Color(0.08f, 0.08f, 0.15f, 0.9f) : ParasiteTowerColorScheme.NearBlack);
 
             var card = CardGo(_corruptSkillContent, cardBg, 90);
             var vl = AddVL(card, 8, 4);
@@ -316,7 +327,7 @@ public partial class CanvasUIManager
                     var result = CorruptionSkillManager.Instance?.UseSkill(skillId);
                     if (result.HasValue && result.Value.success)
                     {
-                        CompleteGameSystem.Instance?.AddCombatLog($"☢ {result.Value.message}");
+                        CompleteGameSystem.Instance?.AddCombatLog(result.Value.message);
                         if (result.Value.damageDealt > 0)
                         {
                             CompleteGameSystem.Instance?.ApplyDamageToEnemy(result.Value.damageDealt);

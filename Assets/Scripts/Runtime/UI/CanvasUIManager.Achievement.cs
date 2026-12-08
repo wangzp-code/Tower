@@ -54,7 +54,8 @@ public partial class CanvasUIManager
 
             var statusTxt = TxtGo(nameRow.transform, done ? "✓" : "○", 14, done ? SuccessGreen : Dim);
             statusTxt.gameObject.AddComponent<LayoutElement>().preferredWidth = 20;
-            var achNameTxt = TxtGo(nameRow.transform, $"{ach.icon} {ach.name}", 14, done ? Gold : Dim);
+            // ★ 去掉单字图标前缀 ("攻/盾"占位符像乱码) — 行首已有 ✓/○ 状态符
+            var achNameTxt = TxtGo(nameRow.transform, ach.name, 14, done ? Gold : Dim);
             achNameTxt.fontStyle = done ? FontStyle.Bold : FontStyle.Normal;
             achNameTxt.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1;
 
@@ -85,7 +86,7 @@ public partial class CanvasUIManager
         rt.anchorMin = new Vector2(0.05f, 0.88f);
         rt.anchorMax = new Vector2(0.95f, 0.96f);
         rt.offsetMin = Vector2.zero; rt.offsetMax = Vector2.zero;
-        _achToast.GetComponent<Image>().color = new Color(0.06f, 0.05f, 0.12f, 0.93f);
+        _achToast.GetComponent<Image>().color = ParasiteTowerColorScheme.NearBlack;
         var outline = _achToast.AddComponent<Outline>();
         outline.effectColor = new Color(Gold.r, Gold.g, Gold.b, 0.35f);
         outline.effectDistance = new Vector2(0.5f, -0.5f);
@@ -128,7 +129,7 @@ public partial class CanvasUIManager
         hrt.offsetMax = Vector2.zero;
         
         var img = _softHintBubble.GetComponent<Image>();
-        img.color = new Color(0.05f, 0.12f, 0.14f, 0.93f);
+        img.color = ParasiteTowerColorScheme.GlowAccent;
         img.sprite = CreateRoundedSprite(Color.white, 220, 70, 10);
         
         var outline = _softHintBubble.GetComponent<Outline>();
@@ -155,22 +156,30 @@ public partial class CanvasUIManager
         _softHintText.GetComponent<Outline>().effectColor = new Color(0f, 0.5f, 0.4f, 0.6f);
         _softHintText.GetComponent<Outline>().effectDistance = new Vector2(2, 2);
 
-        var arrowGo = new GameObject("Arrow", typeof(RectTransform), typeof(Image), typeof(Outline));
-        arrowGo.transform.SetParent(hrt, false);
-        var arrowRT = arrowGo.GetComponent<RectTransform>();
-        _softHintArrow = arrowRT;
-        arrowRT.anchorMin = new Vector2(0.5f, 0); arrowRT.anchorMax = new Vector2(0.5f, 0);
-        arrowRT.pivot = new Vector2(0.5f, 1);
-        arrowRT.offsetMin = new Vector2(-18, -32);
-        arrowRT.offsetMax = new Vector2(18, -2);
-        
-        var arrowImg = arrowGo.GetComponent<Image>();
-        arrowImg.color = new Color(0f, 0.9f, 0.75f, 1f);
-        arrowImg.sprite = CreateTriangleSprite(Color.white);
-        
-        var arrowOutline = arrowGo.GetComponent<Outline>();
-        arrowOutline.effectColor = new Color(0f, 1f, 0.816f, 0.5f);
-        arrowOutline.effectDistance = new Vector2(1, 1);
+        // —— 手指引导  ——
+        // 挂在 bubble 上, SyncSoftHint 里会移动到 targetBtn 位置
+        var handGo = new GameObject("Hand", typeof(RectTransform), typeof(Text), typeof(Shadow), typeof(Outline));
+        handGo.transform.SetParent(hrt, false);
+        var handRT = handGo.GetComponent<RectTransform>();
+        _softHintHand = handGo.GetComponent<Text>();
+        _softHintHand.font = _font;
+        _softHintHand.text = "";
+        _softHintHand.fontSize = 44;
+        _softHintHand.color = new Color(1f, 0.95f, 0.3f, 1f);  // 亮黄色
+        _softHintHand.alignment = TextAnchor.MiddleCenter;
+        _softHintHand.raycastTarget = false;
+        var handShadow = handGo.GetComponent<Shadow>();
+        handShadow.effectColor = new Color(0, 0, 0, 0.6f);
+        handShadow.effectDistance = new Vector2(2, -2);
+        var handOutline = handGo.GetComponent<Outline>();
+        handOutline.effectColor = new Color(0f, 0.75f, 0.65f, 0.5f);
+        handOutline.effectDistance = new Vector2(1, 1);
+        handRT.sizeDelta = new Vector2(60, 60);
+        // 默认位置: bubble 底部正中, 手指指向下
+        handRT.anchorMin = new Vector2(0.5f, 0);
+        handRT.anchorMax = new Vector2(0.5f, 0);
+        handRT.pivot = new Vector2(0.5f, 0);
+        handRT.anchoredPosition = new Vector2(0, -40);
 
         _softHintBubble.SetActive(false);
         _softHintBubble.transform.SetAsLastSibling();
@@ -236,7 +245,10 @@ public partial class CanvasUIManager
         if (_achToastQueue.Count > 0)
         {
             var ach = _achToastQueue.Dequeue();
-            ST(_achToastIcon, ach.icon ?? "★");
+            // ★ 用户校正: 教程期静默已撤 — 首杀"初猎"的成就 toast 是唯一提示, 之前"2个"是本系统自己的
+            //   toast卡片+金光横幅双重弹, 横幅删除后只保留 toast 卡片这一个
+            // ★ 统一金色星徽标 — ach.icon 是"攻/盾"等单汉字占位符, 弹出来像乱码 (用户反馈)
+            ST(_achToastIcon, "★");
             ST(_achToastName, $"成就解锁: {ach.name}");
             string desc = ach.description;
             if (ach.bonus != null && !string.IsNullOrEmpty(ach.bonus.description))
@@ -244,6 +256,7 @@ public partial class CanvasUIManager
             ST(_achToastDesc, desc);
             _achToast.SetActive(true);
             _achToast.transform.SetAsLastSibling();
+            // ★ 提示减法: 顶部金光横幅已删 — 成就 toast 卡片已是完整提示(名字+描述+奖励), 横幅属重复弹
             _achToastCo = StartCoroutine(AchToastSequence());
         }
     }
@@ -251,9 +264,30 @@ public partial class CanvasUIManager
     IEnumerator AchToastSequence()
     {
         var rt = _achToast.GetComponent<RectTransform>();
-        yield return StartCoroutine(UIAnimationSystem.FadeIn(rt, 0.3f));
-        yield return new WaitForSeconds(2.2f);
-        yield return StartCoroutine(UIAnimationSystem.FadeOut(rt, 0.5f));
+        var iconRT = _achToastIcon != null ? _achToastIcon.GetComponent<RectTransform>() : null;
+
+        // 进入: 弹性缩放入场 (EaseOutElastic, 自带淡入)
+        yield return StartCoroutine(UIAnimationSystem.ScaleIn(rt, 0.4f));
+
+        // 进入后 icon 小脉冲一下
+        if (iconRT != null)
+            yield return StartCoroutine(UIAnimationSystem.ScalePulse(iconRT, 1.25f, 0.25f));
+
+        // 显示期间 icon 持续缓慢脉冲
+        float holdTime = 2.0f;
+        float pulseInterval = 0.7f;
+        float t = 0;
+        while (t < holdTime)
+        {
+            yield return new WaitForSeconds(pulseInterval);
+            if (iconRT != null && _achToast != null && _achToast.activeSelf)
+                StartCoroutine(UIAnimationSystem.ScalePulse(iconRT, 1.15f, 0.2f));
+            t += pulseInterval;
+        }
+
+        // 退出: 缩小淡出
+        yield return StartCoroutine(UIAnimationSystem.ScaleOutSmooth(rt, 0.9f, 0.35f));
+
         _achToast.SetActive(false);
         var cg = _achToast.GetComponent<CanvasGroup>();
         if (cg) cg.alpha = 0;

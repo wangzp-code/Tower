@@ -16,8 +16,13 @@ public class SaveData
     public InventorySaveData inventory;
     public ProgressSaveData progress;
     public AchievementSaveData achievements;
-    
+    public AssemblySaveData assembly;   // ★ 器官拼装状态 (5 槽) — 读档恢复槽 + 校准推送缓存
+
     public FloorStateSave floorState;
+
+    // ★ 存档完整性校验 — Save() 时计算, Load() 时验证
+    // 玩家改 JSON 任何字段都会导致 checksum 不匹配 → Load 拒绝
+    public long checksum;
 
     public DateTime saveTime
     {
@@ -27,6 +32,17 @@ public class SaveData
             return DateTime.MinValue;
         }
     }
+}
+
+[Serializable]
+public class AssemblySaveData
+{
+    /// <summary>5 槽器官 id (按 PartSlot 枚举顺序 Head/Torso/ArmL/ArmR/Legs), 空槽 = ""</summary>
+    public string[] organIds;
+    /// <summary>安装时污染值 (失控判定基准)</summary>
+    public float[] installedPollution;
+    /// <summary>失控叠层 (累积, 越高被动越强)</summary>
+    public int[] chaosStacks;
 }
 
 [Serializable]
@@ -42,6 +58,8 @@ public class FloorStateSave
     public List<string> discoveredCells;
     public List<string> walkableCells;
     public List<ExploreActionSave> actions;
+    public float shortModeTimer = -1f;      // ★ Short 模式倒计时持久化 (-1 = 旧档无此数据, 走默认 900)
+    public bool shortModeTimerActive;
 }
 
 [Serializable]
@@ -128,6 +146,15 @@ public class PlayerSaveData
     public bool hasRevived;
     public int formBondCount;
 
+    // 战斗属性加成（进化树 / 器官拼装 / 遗产 修改，战斗公式消费）
+    public float attackBonus;
+    public float defenseBonus;
+    public float regenPerTurn;
+    public float poisonChance;
+    public float lifesteal;
+    public float critRate;
+    public float dodgeRate;   // ★ 套装闪避 (冷血猎手/暗夜行者/虚空主宰) — 与 lifesteal/critRate 同模式持久化
+
     public string[] seenMonsterTypes;
     public bool[] deadForms;
     public string[] traits;
@@ -166,6 +193,9 @@ public class AchievementSaveData
 {
     public string[] unlockedAchievements;
     public int[] achievementProgress;
+
+    // ★ 完整性校验
+    public long checksum;
 }
 
 [Serializable]
@@ -174,6 +204,9 @@ public class AnchorSaveData
     public int[] floors;
     public bool[] activated;
     public bool[] used;
+
+    // ★ 完整性校验 — Save 时计算, Load 时验证 (checksum=0 是旧档跳过)
+    public long checksum;
 }
 
 [Serializable]
@@ -215,6 +248,9 @@ public class MetaProgressSaveData
     public int ngpLevel;
     public int maxExpeditionStage;
     public int expeditionFullClears;
+
+    // ★ 完整性校验 — Save 时计算, Load 时验证 (checksum=0 是旧档跳过)
+    public long checksum;
 }
 
 [Serializable]

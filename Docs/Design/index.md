@@ -2,7 +2,7 @@
 
 ## 概述
 
-《寄生塔》（对外名称：你也是我 / You Are Me）游戏设计文档中心。
+《血肉拼装塔》游戏设计文档中心。
 
 ---
 
@@ -28,6 +28,7 @@
 
 | 文档 | 描述 |
 |------|------|
+| [worldbuilding](worldbuilding.md) | ★ **世界观设定**：塔的起源 · 玩家身份 · 五职业人格 · 5种结局 · 主题 |
 | [game_overview](game_overview.md) | 系统架构总览 |
 | [form_system](form_system.md) | 形态管理、切换、槽位 |
 | [possession_system](possession_system.md) | 附身机制、破防窗口 |
@@ -85,3 +86,4 @@ CompleteGameSystem (核心玩法引擎)
 | v1.1 | 2026-06 | 更新修复后的系统设计 |
 | v2.0 | 2026-06-23 | 全面更新：新增共鸣/锚点/曲线文档，修正过时内容，添加伤害标签/soft cap/远征抉择/短局节奏压缩等 |
 | v2.1 | 2026-06-27 | 新增 Bio-Assembly 系统：拼装架构总览 + API 参考，更新构筑子系统架构图 |
+| v2.2 | 2026-11-02 | 新增世界观设定 worldbuilding.md（塔起源/玩家身份/5职业人格/5结局/叙事弧线/主题）· 重写 game_overview.md（从旧卡牌时代 → 拼装身体真实玩法）· 重写 00_项目总览.md |

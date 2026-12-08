@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 using UnityEngine;
 using System.Collections.Generic;
 using System.Collections;
@@ -75,9 +76,9 @@ public class SmokeTestRunner : MonoBehaviour
         _results.Clear();
         _currentTestIndex = 0;
         
-        UnityEngine.Debug.Log("========== 开始游戏冒烟测试 ==========");
-        UnityEngine.Debug.Log($"开始时间: {System.DateTime.Now:yyyy-MM-dd HH:mm:ss}");
-        UnityEngine.Debug.Log("========================================");
+        LogHelper.Debug("========== 开始游戏冒烟测试 ==========");
+        LogHelper.Debug($"开始时间: {System.DateTime.Now:yyyy-MM-dd HH:mm:ss}");
+        LogHelper.Debug("========================================");
         
         yield return RunTest("系统初始化", TestSystemInitialization);
         yield return RunTest("游戏管理器状态", TestGameManagerState);
@@ -89,10 +90,10 @@ public class SmokeTestRunner : MonoBehaviour
         yield return RunTest("资源加载", TestResourceLoading);
         yield return RunTest("性能基准", TestPerformanceBaseline);
         
-        UnityEngine.Debug.Log("========================================");
-        UnityEngine.Debug.Log("冒烟测试完成！");
-        UnityEngine.Debug.Log(GetSummary());
-        UnityEngine.Debug.Log("========================================");
+        LogHelper.Debug("========================================");
+        LogHelper.Debug("冒烟测试完成！");
+        LogHelper.Debug(GetSummary());
+        LogHelper.Debug("========================================");
         
         _isRunning = false;
     }
@@ -106,7 +107,7 @@ public class SmokeTestRunner : MonoBehaviour
             startTime = System.DateTime.Now
         };
         
-        UnityEngine.Debug.Log($"[测试] 开始: {testName}");
+        LogHelper.Debug($"[测试] 开始: {testName}");
         
         bool testPassed = true;
         string errorMessage = "";
@@ -156,9 +157,9 @@ public class SmokeTestRunner : MonoBehaviour
         
         _results.Add(result);
         
-        string statusIcon = result.status == TestStatus.Passed ? "✅" : 
-                            result.status == TestStatus.Failed ? "❌" : "⏭️";
-        UnityEngine.Debug.Log($"[测试] {statusIcon} {testName}: {result.status} ({result.durationMs:F0}ms) - {result.message}");
+        string statusIcon = result.status == TestStatus.Passed ? "" : 
+                            result.status == TestStatus.Failed ? "✗" : "»";
+        LogHelper.Debug($"[测试] {statusIcon} {testName}: {result.status} ({result.durationMs:F0}ms) - {result.message}");
         
         yield return new WaitForSeconds(stepDelay);
     }
@@ -182,7 +183,7 @@ public class SmokeTestRunner : MonoBehaviour
             throw new System.Exception($"以下系统未初始化: {string.Join(", ", checks)}");
         }
         
-        UnityEngine.Debug.Log("✅ 所有核心系统初始化完成");
+        LogHelper.Debug(" 所有核心系统初始化完成");
     }
 
     private IEnumerator TestGameManagerState()
@@ -195,14 +196,14 @@ public class SmokeTestRunner : MonoBehaviour
         }
         
         var state = GameManager.Instance.CurrentState;
-        UnityEngine.Debug.Log($"游戏当前状态: {state}");
+        LogHelper.Debug($"游戏当前状态: {state}");
         
         if (!System.Enum.IsDefined(typeof(GameManager.GameState), state))
         {
             throw new System.Exception($"无效的游戏状态: {state}");
         }
         
-        UnityEngine.Debug.Log("✅ 游戏管理器状态正常");
+        LogHelper.Debug(" 游戏管理器状态正常");
     }
 
     private IEnumerator TestUISystemCreation()
@@ -220,7 +221,7 @@ public class SmokeTestRunner : MonoBehaviour
             throw new System.Exception("UI根节点为 null");
         }
         
-        UnityEngine.Debug.Log($"✅ UI系统创建正常 (根节点: {root.name})");
+        LogHelper.Debug($" UI系统创建正常 (根节点: {root.name})");
     }
 
     private IEnumerator TestEventBus()
@@ -248,7 +249,7 @@ public class SmokeTestRunner : MonoBehaviour
         // 清理
         EventBus.Unregister<string>(testEventName, null);
         
-        UnityEngine.Debug.Log("✅ 事件总线工作正常");
+        LogHelper.Debug(" 事件总线工作正常");
     }
 
     private IEnumerator TestSaveSystem()
@@ -266,7 +267,7 @@ public class SmokeTestRunner : MonoBehaviour
             System.IO.Directory.CreateDirectory(saveDir);
         }
         
-        UnityEngine.Debug.Log($"✅ 存档系统正常 (目录: {saveDir})");
+        LogHelper.Debug($" 存档系统正常 (目录: {saveDir})");
     }
 
     private IEnumerator TestCombatSystem()
@@ -281,10 +282,10 @@ public class SmokeTestRunner : MonoBehaviour
         if (CompleteGameSystem.Instance != null)
         {
             var log = CompleteGameSystem.Instance.CombatLog;
-            UnityEngine.Debug.Log($"战斗日志可用，当前条目数: {log?.Count ?? 0}");
+            LogHelper.Debug($"战斗日志可用，当前条目数: {log?.Count ?? 0}");
         }
         
-        UnityEngine.Debug.Log("✅ 战斗系统可用");
+        LogHelper.Debug(" 战斗系统可用");
     }
 
     private IEnumerator TestPlayerData()
@@ -293,7 +294,7 @@ public class SmokeTestRunner : MonoBehaviour
         
         if (GameManager.Instance == null || GameManager.Instance.Player == null)
         {
-            UnityEngine.Debug.LogWarning("玩家数据未加载（可能需要先开始游戏），跳过此测试");
+            LogHelper.Warn("玩家数据未加载（可能需要先开始游戏），跳过此测试");
             yield break;
         }
         
@@ -308,11 +309,11 @@ public class SmokeTestRunner : MonoBehaviour
         
         if (checks.Count > 0)
         {
-            UnityEngine.Debug.LogWarning($"玩家数据警告: {string.Join(", ", checks)}");
+            LogHelper.Warn($"玩家数据警告: {string.Join(", ", checks)}");
         }
         
-        UnityEngine.Debug.Log($"玩家数据: HP={player.hp}/{player.maxHp}, ATK={player.baseAttack}, DEF={player.baseDefense}, 污染={player.pollution}");
-        UnityEngine.Debug.Log("✅ 玩家数据正常");
+        LogHelper.Debug($"玩家数据: HP={player.hp}/{player.maxHp}, ATK={player.baseAttack}, DEF={player.baseDefense}, 污染={player.pollution}");
+        LogHelper.Debug(" 玩家数据正常");
     }
 
     private IEnumerator TestResourceLoading()
@@ -322,11 +323,11 @@ public class SmokeTestRunner : MonoBehaviour
         var testObj = Resources.Load<GameObject>("TestPrefab");
         if (testObj != null)
         {
-            UnityEngine.Debug.Log("✅ Resources加载测试通过");
+            LogHelper.Debug(" Resources加载测试通过");
         }
         else
         {
-            UnityEngine.Debug.LogWarning("Resources测试资源不存在（这是正常的），跳过加载测试");
+            LogHelper.Warn("Resources测试资源不存在（这是正常的），跳过加载测试");
         }
     }
 
@@ -338,22 +339,22 @@ public class SmokeTestRunner : MonoBehaviour
         if (GameDiagnostics.Instance != null)
         {
             var summary = GameDiagnostics.Instance.GetQuickSummary();
-            UnityEngine.Debug.Log($"性能基准测试:\n{summary}");
+            LogHelper.Debug($"性能基准测试:\n{summary}");
             
             var report = GameDiagnostics.Instance.GenerateReport();
-            UnityEngine.Debug.Log(report.ToSummaryString());
+            LogHelper.Debug(report.ToSummaryString());
             
             if (report.avgFPS < 30f)
             {
-                UnityEngine.Debug.LogWarning($"平均FPS低于30: {report.avgFPS:F1}");
+                LogHelper.Warn($"平均FPS低于30: {report.avgFPS:F1}");
             }
         }
         else
         {
-            UnityEngine.Debug.LogWarning("GameDiagnostics 未初始化，跳过性能测试");
+            LogHelper.Warn("GameDiagnostics 未初始化，跳过性能测试");
         }
         
-        UnityEngine.Debug.Log("✅ 性能基准测试完成");
+        LogHelper.Debug(" 性能基准测试完成");
     }
 
     #endregion
@@ -367,8 +368,8 @@ public class SmokeTestRunner : MonoBehaviour
         
         var summary = $"========== 测试摘要 ==========\n" +
                       $"总测试数: {total}\n" +
-                      $"通过: {passed} ✅\n" +
-                      $"失败: {failed} ❌\n" +
+                      $"通过: {passed} \n" +
+                      $"失败: {failed} ✗\n" +
                       $"总耗时: {totalTime:F0}ms\n";
         
         if (failed > 0)
@@ -376,7 +377,7 @@ public class SmokeTestRunner : MonoBehaviour
             summary += $"\n失败的测试:\n";
             foreach (var result in _results.Where(r => r.status == TestStatus.Failed))
             {
-                summary += $"  ❌ {result.testName}: {result.message}\n";
+                summary += $"  ✗ {result.testName}: {result.message}\n";
             }
         }
         
@@ -390,3 +391,4 @@ public class SmokeTestRunner : MonoBehaviour
         return new List<TestResult>(_results);
     }
 }
+#endif

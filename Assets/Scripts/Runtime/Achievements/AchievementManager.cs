@@ -19,23 +19,23 @@ public class AchievementManager : SingletonBase<AchievementManager>
 
     private void InitializeAchievements()
     {
-        achievementDatabase["first_kill"] = CreateAchievement("first_kill", "初猎", "击杀第一只怪物", "⚔", AchievementType.Kill, 1, "atk", 1, "攻击+1");
+        achievementDatabase["first_kill"] = CreateAchievement("first_kill", "初猎", "击杀第一只怪物", "攻", AchievementType.Kill, 1, "atk", 1, "攻击+1");
         achievementDatabase["first_possess"] = CreateAchievement("first_possess", "寄生觉醒", "首次成功附身", "★", AchievementType.Possession, 1, "possessBonus", 0.05f, "附身成功率+5%");
         achievementDatabase["floor10"] = CreateAchievement("floor10", "深入", "到达第10层", "◄", AchievementType.Floor, 10, null, 0, null);
-        achievementDatabase["floor25"] = CreateAchievement("floor25", "中途觉醒", "到达第25层", "⚡", AchievementType.Floor, 25, "maxHp", 20, "最大生命+20");
-        achievementDatabase["floor50"] = CreateAchievement("floor50", "登顶", "到达第50层", "♛", AchievementType.Floor, 50, "atk", 3, "攻击+3");
+        achievementDatabase["floor25"] = CreateAchievement("floor25", "中途觉醒", "到达第25层", "闪", AchievementType.Floor, 25, "maxHp", 20, "最大生命+20");
+        achievementDatabase["floor50"] = CreateAchievement("floor50", "登顶", "到达第50层", "领", AchievementType.Floor, 50, "atk", 3, "攻击+3");
         achievementDatabase["possess5"] = CreateAchievement("possess5", "收集者", "附身5种不同生物", "♦", AchievementType.PossessionCount, 5, null, 0, null);
         achievementDatabase["possess10"] = CreateAchievement("possess10", "百变怪", "附身10种不同生物", "↔", AchievementType.PossessionCount, 10, "def", 2, "防御+2");
-        achievementDatabase["no_death"] = CreateAchievement("no_death", "不死传说", "不死亡通关25层", "☠", AchievementType.NoDeath, 25, "evoPoints", 100, "起始进化点+100");
+        achievementDatabase["no_death"] = CreateAchievement("no_death", "不死传说", "不死亡通关25层", "毒", AchievementType.NoDeath, 25, "evoPoints", 100, "起始进化点+100");
         achievementDatabase["titan_end"] = CreateAchievement("titan_end", "不可移动的永恒", "达成泰坦结局", "■", AchievementType.Ending, 1, null, 0, null);
-        achievementDatabase["ghost_end"] = CreateAchievement("ghost_end", "不存在的自由", "达成幽灵结局", "◎", AchievementType.Ending, 1, null, 0, null);
+        achievementDatabase["ghost_end"] = CreateAchievement("ghost_end", "不存在的自由", "达成幽灵结局", "巨", AchievementType.Ending, 1, null, 0, null);
         achievementDatabase["swarm_end"] = CreateAchievement("swarm_end", "增殖的混沌", "达成虫群结局", "†", AchievementType.Ending, 1, null, 0, null);
-        achievementDatabase["blood_end"] = CreateAchievement("blood_end", "永恒的饥渴", "达成血族结局", "♥", AchievementType.Ending, 1, null, 0, null);
+        achievementDatabase["blood_end"] = CreateAchievement("blood_end", "永恒的饥渴", "达成血族结局", "生", AchievementType.Ending, 1, null, 0, null);
         achievementDatabase["mech_end"] = CreateAchievement("mech_end", "超越肉体", "达成机甲结局", "⚙", AchievementType.Ending, 1, null, 0, null);
         achievementDatabase["hidden_end"] = CreateAchievement("hidden_end", "递归的观察者", "达成隐藏结局", "◈", AchievementType.Ending, 1, "pollution", -10, "起始污染-10");
         achievementDatabase["defend10"] = CreateAchievement("defend10", "铁壁", "单场战斗防御10次", "◆", AchievementType.Defend, 10, null, 0, null);
         achievementDatabase["switch3"] = CreateAchievement("switch3", "形态大师", "单场战斗切换形态3次", "↩", AchievementType.FormSwitch, 3, null, 0, null);
-        achievementDatabase["pollution0"] = CreateAchievement("pollution0", "纯净", "通关25层时污染为0", "✨", AchievementType.PureRun, 25, null, 0, null);
+        achievementDatabase["pollution0"] = CreateAchievement("pollution0", "纯净", "通关25层时污染为0", "★", AchievementType.PureRun, 25, null, 0, null);
     }
 
     private AchievementData CreateAchievement(string id, string name, string desc, string iconStr, AchievementType type, int target, string bonusStat, float bonusValue, string bonusDesc)
@@ -83,6 +83,7 @@ public class AchievementManager : SingletonBase<AchievementManager>
 
         ApplyBonus(achievement);
         SaveProgress();
+        MetaProgressSystem.Instance?.OnAchievementUnlock();
         OnAchievementUnlocked?.Invoke(achievement);
 
         if (CompleteGameSystem.Instance != null)
@@ -160,7 +161,7 @@ public class AchievementManager : SingletonBase<AchievementManager>
                 player.evolutionPoints += Mathf.RoundToInt(achievement.bonus.value);
                 break;
             case "pollution":
-                player.pollution = Mathf.Max(0f, player.pollution + achievement.bonus.value);
+                PollutionSystem.Instance?.GainPollution(achievement.bonus.value);
                 break;
         }
         EventBus.Emit(EventTypes.PlayerStatsChanged);

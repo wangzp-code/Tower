@@ -80,7 +80,8 @@ public class PollutionOverlay : SingletonBase<PollutionOverlay>
 
     void UpdatePollutionVisual(float pollution)
     {
-        if (pollution < 90f)
+        // 从 30% 开始就显示叠加（原 90% — 太晚）
+        if (pollution < 30f)
         {
             _targetAlpha = 0f;
             _targetColor = Color.clear;
@@ -91,9 +92,10 @@ public class PollutionOverlay : SingletonBase<PollutionOverlay>
             _targetAlpha = _targetColor.a;
         }
 
-        if (_vignette != null && pollution >= 90f)
+        // Vignette 从 70% 开始出现（原 90%），更柔和
+        if (_vignette != null && pollution >= 70f)
         {
-            float vigAlpha = Mathf.Clamp01((pollution - 90f) / 10f) * 0.1f;
+            float vigAlpha = Mathf.Clamp01((pollution - 70f) / 30f) * 0.12f;  // 封顶 0.12
             _vignette.color = new Color(0, 0, 0, vigAlpha);
         }
         else if (_vignette != null)

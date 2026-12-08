@@ -103,11 +103,11 @@ public static class ParasiteTowerArtOptimization
             public const float CornerRadius = 12f;
             public const float BorderWidth = 1f;
             public const float GlowIntensity = 0.5f;
-            public const float BackgroundOpacity = 0.95f;
+            public const float BackgroundOpacity = 0.62f;
 
-            public static readonly Color BorderColor = new Color(0f, 1f, 0.8f, 0.25f);
-            public static readonly Color BackgroundColor = new Color(0.08f, 0.06f, 0.16f, 0.95f);
-            public static readonly Color HighlightColor = new Color(0.7f, 0.4f, 1f, 0.15f);
+            public static readonly Color BorderColor = new Color(0.10f, 0.78f, 0.62f, 0.22f);
+            public static readonly Color BackgroundColor = new Color(0.13f, 0.15f, 0.24f, 0.90f);
+            public static readonly Color HighlightColor = new Color(0.10f, 0.78f, 0.62f, 0.12f);
         }
 
         // 文本样式

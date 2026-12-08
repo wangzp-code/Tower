@@ -163,14 +163,16 @@ public class FormResonanceSystem : SingletonBase<FormResonanceSystem>
 
         // 污染增强
         float pollution = GameManager.Instance?.Player?.pollution ?? 0;
+        bool hasResonanceFlag = CompleteGameSystem.Instance == null || CompleteGameSystem.Instance.HasFeature(CompleteGameSystem.FeatureFlag.Resonance);
         if (pollution >= 85f)
         {
             valueMult *= 1.5f;
             durationBonus += 1;
-            if (UnityEngine.Random.value < 0.15f)
+            // 共鸣反噬只在 Resonance flag 开启时触发（新手/轻量模式避免叠加复杂度）
+            if (hasResonanceFlag && UnityEngine.Random.value < 0.15f)
             {
                 int recoil = Mathf.CeilToInt(GameManager.Instance.Player.maxHp * 0.05f);
-                GameManager.Instance.Player.hp -= recoil;
+                GameManager.Instance.Player.hp = Mathf.Max(0, GameManager.Instance.Player.hp - recoil);
                 CompleteGameSystem.Instance?.AddCombatLog($"<color=#ff4444>共鸣反噬 -{recoil}HP</color>");
             }
         }
@@ -192,6 +194,9 @@ public class FormResonanceSystem : SingletonBase<FormResonanceSystem>
             int dmg = Mathf.FloorToInt(pollution * finalValue);
             CompleteGameSystem.Instance?.ApplyDamageToEnemy(dmg);
             CompleteGameSystem.Instance?.AddCombatLog($"<color=#00ccff>◈ {combo.name}: 造成{dmg}点污染伤害</color>");
+            // ★ 立即结算 combo 也应触发 UI 反馈 —— 否则 pollution_damage/regen_burst 没有橙色横幅
+            CompleteGameSystem.Instance?.OnResonanceTriggered(combo.name);
+            ScreenEffectsManager.Instance?.FlashResonance();
             return;
         }
 
@@ -204,6 +209,8 @@ public class FormResonanceSystem : SingletonBase<FormResonanceSystem>
                 player.hp = Mathf.Min(player.hp + heal, player.maxHp);
                 CompleteGameSystem.Instance?.AddCombatLog($"<color=#88ff88>◈ {combo.name}: 回复{heal}HP</color>");
             }
+            CompleteGameSystem.Instance?.OnResonanceTriggered(combo.name);
+            ScreenEffectsManager.Instance?.FlashResonance();
             return;
         }
 
@@ -220,8 +227,8 @@ public class FormResonanceSystem : SingletonBase<FormResonanceSystem>
 
         string legacyInfo = legacyMult > 1f ? " [遗产共鸣!]" : "";
         CompleteGameSystem.Instance?.AddCombatLog($"<color=#00ccff>◈ {combo.name}: {combo.desc} ({finalDuration}回合){legacyInfo}</color>");
+        // ★ 提示减法: 切形态的共鸣横幅已删 — 高频操作每次弹横幅纯属刷屏, 信息在战斗日志(◈行)+屏幕闪光保留
         CompleteGameSystem.Instance?.OnResonanceTriggered(combo.name);
-        CanvasUIManager.Instance?.ShowFlashBanner($"◈ {combo.name}", new Color(0f, 0.8f, 1f), 1.0f);
         ScreenEffectsManager.Instance?.FlashResonance();
     }
 
@@ -234,7 +241,7 @@ public class FormResonanceSystem : SingletonBase<FormResonanceSystem>
             turnsRemaining = 1,
             comboName = "切换护盾"
         });
-        CompleteGameSystem.Instance?.AddCombatLog("<color=#aaaaff>◇ 形态切换: 1回合护盾</color>");
+        CompleteGameSystem.Instance?.AddCombatLog("<color=#aaaaff>DEF 形态切换: 1回合护盾</color>");
     }
 
     public void OnTurnEnd()
@@ -261,7 +268,7 @@ public class FormResonanceSystem : SingletonBase<FormResonanceSystem>
                 if (_proficiencyBonus[_currentFormId] < PROFICIENCY_MAX)
                 {
                     _proficiencyBonus[_currentFormId] += PROFICIENCY_PER_STEP;
-                    CompleteGameSystem.Instance?.AddCombatLog($"<color=#aaddff>◎ 形态熟练度提升 +{_proficiencyBonus[_currentFormId] * 100:F0}%</color>");
+                    CompleteGameSystem.Instance?.AddCombatLog($"<color=#aaddff>巨 形态熟练度提升 +{_proficiencyBonus[_currentFormId] * 100:F0}%</color>");
                 }
             }
         }

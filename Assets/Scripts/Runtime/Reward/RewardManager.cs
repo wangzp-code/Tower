@@ -48,10 +48,10 @@ public class RewardManager : SingletonBase<RewardManager>
 
         player.gold += reward.gold;
         player.evolutionPoints += reward.exp;
-        if (reward.fragment)
+        if (reward.fragment && CompleteGameSystem.FragmentsUnlocked)   // ★ 屏蔽期/第 4 轮解锁前跳过发放
             player.fragments++;
 
-        player.pollution = Mathf.Min(100f, player.pollution + 0.02f);
+        PollutionSystem.Instance?.GainPollution(0.02f);
 
         if (reward.formId != null && reward.formId != "")
         {

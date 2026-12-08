@@ -66,6 +66,8 @@ public class GestureInputManager : MonoBehaviour
         {
             Instance = this;
             DontDestroyOnLoad(gameObject);
+            // 从 PlayerPrefs 恢复震动设置（新号默认开）
+            enableVibration = PlayerPrefs.GetInt("pt_setting_vibration", 1) == 1;
         }
         else
         {

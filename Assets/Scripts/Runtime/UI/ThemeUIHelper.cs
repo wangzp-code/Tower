@@ -6,19 +6,19 @@ using UnityEngine.UI;
 /// </summary>
 public static class ThemeUIHelper
 {
-    public static Color ArtBackgroundTint(float alpha = 0.82f)
+    public static Color ArtBackgroundTint(float alpha = 0.50f)  // 原0.82太重 → 0.35太弱 → 0.50 平衡
     {
-        return new Color(0.78f, 0.72f, 0.92f, alpha);
+        return new Color(0.85f, 0.82f, 0.95f, alpha);  // 提亮 原0.78/0.72/0.92
     }
 
-    public static Color ArtBackgroundDarkOverlay(float alpha = 0.35f)
+    public static Color ArtBackgroundDarkOverlay(float alpha = 0.15f)  // 原0.20 → 0.15 更透
     {
         var c = ParasiteTowerColorScheme.BioBgDeep;
         c.a = alpha;
         return c;
     }
 
-    public static void ApplyArtBackgroundTint(RawImage img, float alpha = 0.82f)
+    public static void ApplyArtBackgroundTint(RawImage img, float alpha = 0.50f)
     {
         if (img == null) return;
         img.color = ArtBackgroundTint(alpha);

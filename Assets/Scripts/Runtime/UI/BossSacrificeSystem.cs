@@ -67,7 +67,7 @@ public class BossSacrificeSystem : MonoBehaviour
         {
             string anchorKey = AnchorSystem.Instance.GetTopAnchorKey();
             AnchorSystem.Instance.RemoveTopAnchor();
-            gs?.AddCombatLog($"🔥 献祭锚点[{anchorKey}] → Boss ATK -20%");CanvasUIManager.Instance?.ShowFlashBanner($"🔥 锚点已献祭", new Color(0.9f, 0.4f, 0.2f), 1.5f);
+            gs?.AddCombatLog($" 献祭锚点[{anchorKey}] → Boss ATK -20%");CanvasUIManager.Instance?.ShowFlashBanner($" 锚点已献祭", new Color(0.9f, 0.4f, 0.2f), 1.5f);
             // 给 Boss 加 Debuff (找当前敌人)
             if (gs != null && gs.CurrentEnemy != null)
             {
@@ -89,7 +89,7 @@ public class BossSacrificeSystem : MonoBehaviour
         if (ps != null)
         {
             ps.ReducePollution(30f);
-            gs?.AddCombatLog("🔥 献祭 Legacy → 污染-30%");CanvasUIManager.Instance?.ShowFlashBanner("🔥 Legacy 已献祭", new Color(0.9f, 0.4f, 0.2f), 1.5f);
+            gs?.AddCombatLog(" 献祭 Legacy → 污染-30%");CanvasUIManager.Instance?.ShowFlashBanner(" Legacy 已献祭", new Color(0.9f, 0.4f, 0.2f), 1.5f);
         }
         Proceed();
     }
@@ -99,7 +99,7 @@ public class BossSacrificeSystem : MonoBehaviour
         var gs = CompleteGameSystem.Instance;
         var player = GameManager.Instance.Player;
         // 移除当前形态, 但给强化
-        gs?.AddCombatLog($"🔥 献祭形态[{player.currentFormId}] → Boss 难度 -15%");CanvasUIManager.Instance?.ShowFlashBanner("🔥 形态已献祭", new Color(0.9f, 0.4f, 0.2f), 1.5f);
+        gs?.AddCombatLog($" 献祭形态[{player.currentFormId}] → Boss 难度 -15%");CanvasUIManager.Instance?.ShowFlashBanner(" 形态已献祭", new Color(0.9f, 0.4f, 0.2f), 1.5f);
         if (gs != null && gs.CurrentEnemy != null)
         {
             gs.CurrentEnemy.hp = Mathf.FloorToInt(gs.CurrentEnemy.hp * 0.85f);
@@ -144,10 +144,10 @@ public class BossSacrificeSystem : MonoBehaviour
         ovGo.GetComponent<Image>().color = new Color(0.04f, 0.015f, 0.02f, 0.94f);
         StartCoroutine(FadeIn(ovGo.GetComponent<CanvasGroup>(), 0.4f));
 
-        var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        var font = ThemeUIFonts.Get();
 
         // 标题
-        var title = MakeText(ovGo.transform, "⚔ BOSS 战 · 献祭时刻", 26, new Color(0.9f, 0.3f, 0.2f), font);
+        var title = MakeText(ovGo.transform, "ATK BOSS 战 · 献祭时刻", 26, new Color(0.9f, 0.3f, 0.2f), font);
         var tRT = title.GetComponent<RectTransform>();
         tRT.anchorMin = new Vector2(0, 1); tRT.anchorMax = new Vector2(1, 1);
         tRT.pivot = new Vector2(0.5f, 1); tRT.sizeDelta = new Vector2(tRT.sizeDelta.x, 70f);
@@ -160,9 +160,9 @@ public class BossSacrificeSystem : MonoBehaviour
         dRT.anchoredPosition = new Vector2(0, -150f);
 
         // 选项 1: 献祭锚点
-        MakeOptionBtn(ovGo.transform, "🔥 献祭锚点", "Boss ATK -20%", new Color(0.9f, 0.4f, 0.2f), font, OnSacrificeAnchor, 250f);
-        MakeOptionBtn(ovGo.transform, "🔥 献祭 Legacy", "污染 -30%", new Color(0.6f, 0.3f, 0.9f), font, OnSacrificeLegacy, 165f);
-        MakeOptionBtn(ovGo.transform, "🔥 献祭当前形态", "Boss HP -15%", new Color(0.3f, 0.8f, 0.6f), font, OnSacrificeForm, 80f);
+        MakeOptionBtn(ovGo.transform, " 献祭锚点", "Boss ATK -20%", new Color(0.9f, 0.4f, 0.2f), font, OnSacrificeAnchor, 250f);
+        MakeOptionBtn(ovGo.transform, " 献祭 Legacy", "污染 -30%", new Color(0.78f, 0.70f, 0.38f), font, OnSacrificeLegacy, 165f);
+        MakeOptionBtn(ovGo.transform, " 献祭当前形态", "Boss HP -15%", new Color(0.3f, 0.8f, 0.6f), font, OnSacrificeForm, 80f);
 
         // 跳过
         var skip = MakeBtn(ovGo.transform, "[跳过]", 14, new Color(0.85f, 0.85f, 0.85f), font, OnSkip);
@@ -228,6 +228,11 @@ public class BossSacrificeSystem : MonoBehaviour
         var t = go.GetComponent<Text>();
         t.text = s; t.font = f; t.fontSize = size; t.color = c;
         t.alignment = TextAnchor.MiddleCenter; t.raycastTarget = false;
+        t.horizontalOverflow = HorizontalWrapMode.Wrap;
+        t.verticalOverflow = VerticalWrapMode.Truncate;
+        t.resizeTextForBestFit = true;
+        t.resizeTextMinSize = Mathf.Max(8, size - 8);
+        t.resizeTextMaxSize = size;
         var o = go.AddComponent<UnityEngine.UI.Shadow>();
         o.effectColor = new Color(0f, 0f, 0f, 0.55f);
         o.effectDistance = new Vector2(1f, -1f);
@@ -249,7 +254,11 @@ public class BossSacrificeSystem : MonoBehaviour
         var t = tGo.GetComponent<Text>();
         t.font = f; t.fontSize = size; t.color = c;
         t.alignment = TextAnchor.MiddleCenter; t.fontStyle = FontStyle.Bold;
-        t.horizontalOverflow = HorizontalWrapMode.Overflow;
+        t.horizontalOverflow = HorizontalWrapMode.Wrap;
+        t.verticalOverflow = VerticalWrapMode.Truncate;
+        t.resizeTextForBestFit = true;
+        t.resizeTextMinSize = Mathf.Max(8, size - 8);
+        t.resizeTextMaxSize = size;
         t.enabled = true; t.text = label;
         var sh = tGo.AddComponent<UnityEngine.UI.Shadow>();
         sh.effectColor = new Color(0f, 0f, 0f, 0.55f);

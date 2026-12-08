@@ -74,8 +74,8 @@ public static class UIDesignTokens
         public const float TopBarSmallFont = 9f;    // 顶部栏小字号
         
         // 头像
-        public const float AvatarSize = 38f;        // 头像尺寸 (保持原值)
-        public const float AvatarFont = 22f;        // 头像后备字号 (保持原值)
+        public const float AvatarSize = 54f;        // 头像尺寸 (38→54 — 主页顶栏视觉主体)
+        public const float AvatarFont = 30f;        // 头像后备字号 (同步放大)
         
         // 弹窗
         public const float DialogIconSize = 32f;    // 弹窗图标尺寸 (保持原值)

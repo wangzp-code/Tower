@@ -5,15 +5,10 @@ using System.Linq;
 
 public partial class CanvasUIManager
 {
-    private GameObject _formReplacementPanel;
-    private Text _formReplacementTitle;
-    private Transform _formSlotContainer;
-
     private GameObject _legacySelectionPanel;
     private Text _legacySelectionTitle;
     private Transform _legacyContainer;
 
-    private string _pendingFormId;
     private List<LegacyAbility> _pendingLegacies;
     private string _pendingSourceFormId;
     private LegacyAbility _pendingNewLegacy;
@@ -26,7 +21,11 @@ public partial class CanvasUIManager
     {
         var container = new GameObject("Container", typeof(RectTransform), typeof(Image), typeof(Outline));
         container.transform.SetParent(overlay.GetComponent<RectTransform>(), false);
-        container.GetComponent<Image>().color = DarkItemBg;
+        // ★ 精品化: 圆角卡片 (9-sliced), 替代直角矩形
+        var cImg = container.GetComponent<Image>();
+        cImg.sprite = RoundedSprite;
+        cImg.type = Image.Type.Sliced;
+        cImg.color = DarkItemBg;
         var ol = container.GetComponent<Outline>();
         ol.effectColor = new Color(0f, 1f, 0.816f, 0.5f);
         ol.effectDistance = new Vector2(2, 2);
@@ -37,155 +36,64 @@ public partial class CanvasUIManager
         cRT.anchorMax = new Vector2(0.5f + hw, 0.5f + hh);
         cRT.offsetMin = Vector2.zero;
         cRT.offsetMax = Vector2.zero;
+
+        // ★ 精品细节: 顶部 1.5px teal accent 细线, 低存在感收拢视线 (ignoreLayout 防止参与 VL 排版)
+        var accent = new GameObject("TopAccent", typeof(RectTransform), typeof(Image), typeof(LayoutElement));
+        accent.transform.SetParent(cRT, false);
+        accent.GetComponent<LayoutElement>().ignoreLayout = true;
+        var aRT = accent.GetComponent<RectTransform>();
+        aRT.anchorMin = new Vector2(0.04f, 1f);
+        aRT.anchorMax = new Vector2(0.96f, 1f);
+        aRT.pivot = new Vector2(0.5f, 1f);
+        aRT.anchoredPosition = new Vector2(0, -7);
+        aRT.sizeDelta = new Vector2(0, 1.5f);
+        var aImg = accent.GetComponent<Image>();
+        aImg.sprite = WhiteSprite;
+        aImg.color = new Color(0f, 1f, 0.816f, 0.22f);
+        aImg.raycastTarget = false;
         return container;
     }
 
-    // ==================== 形态替换面板 ====================
-    public void BuildFormReplacementPanel()
-    {
-        _formReplacementPanel = Panel("FormReplacement", OvlBgDense);
-        _formReplacementPanel.SetActive(false);
-
-        var container = MakePopupContainer(_formReplacementPanel, 0.42f, 0.30f);
-        var vl = AddVL(container, 20, 12);
-
-        Spacer(vl, 8);
-
-        _formReplacementTitle = TxtGo(vl.transform, "形态槽已满！", 20, Cyan);
-        _formReplacementTitle.alignment = TextAnchor.MiddleCenter;
-        _formReplacementTitle.fontStyle = FontStyle.Bold;
-
-        var hintTxt = TxtGo(vl.transform, "选择要替换的形态（本命无法替换）", 13, Dim);
-        hintTxt.alignment = TextAnchor.MiddleCenter;
-
-        Spacer(vl, 6);
-
-        _formSlotContainer = new GameObject("FormSlots", typeof(RectTransform), typeof(HorizontalLayoutGroup)).transform;
-        _formSlotContainer.SetParent(vl.transform, false);
-        _formSlotContainer.gameObject.AddComponent<LayoutElement>().preferredHeight = 100;
-        var hl = _formSlotContainer.GetComponent<HorizontalLayoutGroup>();
-        hl.spacing = 12;
-        hl.childAlignment = TextAnchor.MiddleCenter;
-        hl.childForceExpandWidth = false;
-        hl.childForceExpandHeight = false;
-
-        Spacer(vl, 6);
-
-        var cancelBtn = BtnGo(vl.transform, "取消", 14, Dim, 40);
-        cancelBtn.GetComponent<Button>().onClick.AddListener(() => HideFormReplacementPanel());
-
-        EventBus.Register<string>(EventTypes.FormSlotFull, OnFormSlotFull);
-    }
-
-    void OnFormSlotFull(string newFormId)
-    {
-        _pendingFormId = newFormId;
-        ShowFormReplacementPanel();
-    }
-
-    void ShowFormReplacementPanel()
-    {
-        ClearFormSlotButtons();
-
-        var player = GameManager.Instance.Player;
-        for (int i = 0; i < player.ownedForms.Count; i++)
-        {
-            var formId = player.ownedForms[i];
-            bool isPrimary = (i == FormManager.PRIMARY_FORM_SLOT);
-
-            var btnGo = new GameObject($"FormSlot_{i}", typeof(RectTransform), typeof(Image), typeof(Button));
-            btnGo.transform.SetParent(_formSlotContainer, false);
-
-            var btn = btnGo.GetComponent<Button>();
-            btn.interactable = !isPrimary;
-
-            var img = btnGo.GetComponent<Image>();
-            img.color = isPrimary ? new Color(0.2f, 0.4f, 0.3f) : new Color(0.15f, 0.1f, 0.25f);
-
-            var le = btnGo.AddComponent<LayoutElement>();
-            le.preferredWidth = 90;
-            le.preferredHeight = 90;
-            le.minWidth = 90;
-            le.minHeight = 90;
-
-            // Icon container positioned in upper portion of button
-            var iconContainer = new GameObject("IconContainer", typeof(RectTransform));
-            iconContainer.transform.SetParent(btnGo.transform, false);
-            var iconCRT = iconContainer.GetComponent<RectTransform>();
-            iconCRT.anchorMin = new Vector2(0.5f, 0.5f);
-            iconCRT.anchorMax = new Vector2(0.5f, 0.5f);
-            iconCRT.pivot = new Vector2(0.5f, 0.5f);
-            iconCRT.anchoredPosition = Vector2.up * 12;
-            iconCRT.sizeDelta = new Vector2(48, 48);
-
-            var tex = LoadTex($"Icons/Monsters/{formId}");
-            if (tex != null)
-            {
-                // 使用BuildAspectIcon保持宽高比
-                BuildAspectIcon(iconContainer.transform, tex, 0);
-            }
-
-            var nameTxt = TxtGo(btnGo.transform, GetMonsterDisplayName(formId), 11, isPrimary ? SuccessGreen : Bright);
-            nameTxt.alignment = TextAnchor.MiddleCenter;
-            nameTxt.rectTransform.anchoredPosition = Vector2.down * 18;
-
-            if (isPrimary)
-            {
-                var lockGo = new GameObject("Lock", typeof(RectTransform), typeof(Text));
-                lockGo.transform.SetParent(btnGo.transform, false);
-                var lockTxt = lockGo.GetComponent<Text>();
-                lockTxt.text = "本命";
-                lockTxt.font = F();
-                lockTxt.fontSize = 9;
-                lockTxt.color = SuccessGreen;
-                lockTxt.alignment = TextAnchor.MiddleCenter;
-            }
-            else
-            {
-                int slotIdx = i;
-                btn.onClick.AddListener(() => OnFormSlotSelected(slotIdx));
-            }
-        }
-
-        _formReplacementPanel.SetActive(true);
-    }
-
-    void ClearFormSlotButtons()
-    {
-        foreach (Transform child in _formSlotContainer)
-            Destroy(child.gameObject);
-    }
-
-    void OnFormSlotSelected(int slotIndex)
-    {
-        HideFormReplacementPanel();
-        bool success = FormManager.Instance.ReplaceForm(slotIndex, _pendingFormId);
-        if (success)
-        {
-            Analytics.Track("FormReplaced", ("Slot", slotIndex), ("FormId", _pendingFormId));
-        }
-    }
-
-    void HideFormReplacementPanel()
-    {
-        _formReplacementPanel.SetActive(false);
-        _pendingFormId = null;
-    }
+    // ==================== 形态替换面板 (已废弃) ====================
+    // 槽满弹窗统一走 GameplayOvl.SyncFormReplace (ShowingFormReplace 状态驱动),
+    // 原 FormSlotFull 事件小弹窗整段移除 — 见 CompleteGameSystem.RequestFormReplace
 
     // ==================== 遗产选择面板 ====================
     public void BuildLegacySelectionPanel()
     {
-        _legacySelectionPanel = Panel("LegacySelection", OvlBgDense);
+        _legacySelectionPanel = ModalPanel("LegacySelection", OvlBgDense);
         _legacySelectionPanel.SetActive(false);
 
-        var container = MakePopupContainer(_legacySelectionPanel, 0.42f, 0.35f);
-        var vl = AddVL(container, 18, 10);
+        // ★ 批次8: 双层描边 — SlateMid 锐利 + GlowBorder accent 青发光 + Shadow 右下 2px
+        {
+            var edgeOl = _legacySelectionPanel.GetComponent<Outline>();
+            edgeOl.effectColor = ParasiteTowerColorScheme.SlateMid;
+            edgeOl.effectDistance = new Vector2(1, 1);
+            var glowOl = _legacySelectionPanel.AddComponent<Outline>();
+            glowOl.effectColor = ParasiteTowerColorScheme.GlowBorder;
+            glowOl.effectDistance = new Vector2(2, 2);
+            var sh = _legacySelectionPanel.AddComponent<Shadow>();
+            sh.effectColor = new Color(0, 0, 0, 0.25f);
+            sh.effectDistance = new Vector2(2, -2);
+        }
+
+        // ★ 弹窗整体放大: 0.42×0.35 → 0.68×0.55 (占屏幕近 7 成宽)
+        var container = MakePopupContainer(_legacySelectionPanel, 0.68f, 0.55f);
+        var vl = AddVL(container, 24, 14);
 
         Spacer(vl, 6);
 
-        _legacySelectionTitle = TxtGo(vl.transform, "获得遗产！", 20, Purp);
+        // ★ 面板放大后标题同步加大: 26 → 32
+        _legacySelectionTitle = TxtGo(vl.transform, "获得遗产！", 32, ParasiteTowerColorScheme.HealthGreen);
+        AddTitleAccentLine(_legacySelectionTitle.transform, ParasiteTowerColorScheme.HealthGreen);
         _legacySelectionTitle.alignment = TextAnchor.MiddleCenter;
         _legacySelectionTitle.fontStyle = FontStyle.Bold;
+        var legacyTitleOutline = _legacySelectionTitle.GetComponent<Outline>();
+        if (legacyTitleOutline != null)
+        {
+            legacyTitleOutline.effectColor = ParasiteTowerColorScheme.GlowBorder;
+            legacyTitleOutline.effectDistance = new Vector2(2, 2);
+        }
 
         Spacer(vl, 4);
 
@@ -198,7 +106,7 @@ public partial class CanvasUIManager
 
         Spacer(vl, 6);
 
-        var cancelBtn = BtnGo(vl.transform, "放弃", 14, Dim, 38);
+        var cancelBtn = BtnGo(vl.transform, "放弃", 16, Bright, 48);
         cancelBtn.GetComponent<Button>().onClick.AddListener(() => HideLegacySelectionPanel());
 
         EventBus.Register<List<LegacyAbility>, string>(EventTypes.LegacySelection, OnLegacySelection);
@@ -228,10 +136,17 @@ public partial class CanvasUIManager
             btn.onClick.AddListener(() => OnLegacySelected(capturedAbility));
 
             var img = btnGo.GetComponent<Image>();
+            img.sprite = RoundedSprite;
+            img.type = Image.Type.Sliced;
             img.color = new Color(0.15f, 0.1f, 0.25f);
             btn.targetGraphic = img;
 
-            btnGo.AddComponent<LayoutElement>().preferredHeight = 60;
+            // ★ 只改高度: 70 → 84, 配合放大后的面板
+            btnGo.AddComponent<LayoutElement>().preferredHeight = 84;
+
+            var cardOL = btnGo.AddComponent<Outline>();
+            cardOL.effectColor = new Color(0.10f, 0.78f, 0.62f, 0.30f);
+            cardOL.effectDistance = new Vector2(1, 1);
 
             var hl = btnGo.AddComponent<HorizontalLayoutGroup>();
             hl.spacing = 10;
@@ -241,32 +156,37 @@ public partial class CanvasUIManager
             hl.childForceExpandHeight = true;
 
             Color rc = ability.rarity == 2 ? Purp : ability.rarity == 1 ? Gold : Bright;
-            var iconTxt = TxtGo(btnGo.transform, ability.icon, 18, rc);
+            // ★ 面板放大后同步加大: 图标 22 / 名称 19 / 徽章 14 / 描述 15
+            var iconTxt = TxtGo(btnGo.transform, ability.icon, 22, rc);
             iconTxt.alignment = TextAnchor.MiddleCenter;
+            iconTxt.fontStyle = FontStyle.Bold;
 
             var infoCol = new GameObject("Info", typeof(RectTransform), typeof(VerticalLayoutGroup));
             infoCol.transform.SetParent(btnGo.transform, false);
             infoCol.AddComponent<LayoutElement>().flexibleWidth = 1;
             var iv = infoCol.GetComponent<VerticalLayoutGroup>();
-            iv.spacing = 2;
+            iv.spacing = 3;
             iv.childAlignment = TextAnchor.MiddleLeft;
             iv.childForceExpandHeight = false;
             iv.childForceExpandWidth = true;
 
-            var nameTxt = TxtGo(infoCol.transform, $"{ability.name} [{ability.RarityLabel()}]", 14, rc);
+            var nameTxt = TxtGo(infoCol.transform, $"{ability.name} [{ability.RarityLabel()}]", 19, rc);
             nameTxt.alignment = TextAnchor.MiddleLeft;
+            nameTxt.fontStyle = FontStyle.Bold;
 
             if (IsBeginnerLegacy(ability))
             {
-                var recBadge = TxtGo(infoCol.transform, "★ 推荐新手", 10, new Color(1f, 0.7f, 0.2f));
+                var recBadge = TxtGo(infoCol.transform, "推荐新手", 14, new Color(1f, 0.7f, 0.2f));
                 recBadge.alignment = TextAnchor.MiddleLeft;
             }
 
-            var descTxt = TxtGo(infoCol.transform, ability.description, 11, Dim);
+            var descTxt = TxtGo(infoCol.transform, ability.description, 15, ParasiteTowerColorScheme.MidGray);
             descTxt.alignment = TextAnchor.MiddleLeft;
         }
 
         _legacySelectionPanel.SetActive(true);
+        PopupFadeIn(_legacySelectionPanel);
+        AudioManager.Instance?.PlaySFX("pickup", 1.1f);
     }
 
     void ClearLegacyButtons()
@@ -343,11 +263,13 @@ public partial class CanvasUIManager
         }
 
         _legacyReplacePanel.SetActive(true);
+        PopupFadeIn(_legacyReplacePanel);
+        AudioManager.Instance?.PlaySFX("pickup", 1.1f);
     }
 
     void BuildLegacyReplacePanel()
     {
-        _legacyReplacePanel = Panel("LegacyReplace", OvlBgDense);
+        _legacyReplacePanel = ModalPanel("LegacyReplace", OvlBgDense);
         _legacyReplacePanel.SetActive(false);
 
         var container = MakePopupContainer(_legacyReplacePanel, 0.42f, 0.32f);
@@ -392,6 +314,7 @@ public partial class CanvasUIManager
         _legacySelectionPanel.SetActive(false);
         _pendingLegacies = null;
         _pendingSourceFormId = null;
+        if (LegacyManager.Instance != null) LegacyManager.Instance.HasPendingLegacySelection = false;
     }
 
     string GetMonsterDisplayName(string monsterId)

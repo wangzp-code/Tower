@@ -146,14 +146,14 @@ public static class UILayoutConstants
     /// </summary>
     public static class Colors
     {
-        // 背景色
-        public static readonly Color CombatBg = new Color(0.06f, 0.04f, 0.10f);
-        public static readonly Color TopBarBg = new Color(0.10f, 0.06f, 0.16f, 0.95f);
-        public static readonly Color PlayerCardBg = new Color(0.06f, 0.16f, 0.18f, 0.95f);
-        public static readonly Color EnemyCardBg = new Color(0.14f, 0.05f, 0.10f, 0.95f);
-        public static readonly Color LogBg = new Color(0.05f, 0.04f, 0.09f, 0.85f);
-        public static readonly Color PossessBarBg = new Color(0f, 0.4f, 0.35f, 0.9f);
-        public static readonly Color BottomHudBg = new Color(0.05f, 0.05f, 0.08f, 0.92f);
+        // 背景色 — 全部统一 slate 蓝灰, 去除紫/青/红调
+        public static readonly Color CombatBg = new Color(0.09f, 0.11f, 0.18f);
+        public static readonly Color TopBarBg = new Color(0.13f, 0.15f, 0.24f, 0.92f);
+        public static readonly Color PlayerCardBg = new Color(0.13f, 0.15f, 0.24f, 0.95f);
+        public static readonly Color EnemyCardBg = new Color(0.13f, 0.15f, 0.24f, 0.95f);
+        public static readonly Color LogBg = new Color(0.13f, 0.15f, 0.24f, 0.88f);
+        public static readonly Color PossessBarBg = new Color(0.10f, 0.78f, 0.62f, 0.90f);
+        public static readonly Color BottomHudBg = new Color(0.13f, 0.15f, 0.24f, 0.92f);
 
         // 强调色
         public static readonly Color AccentCyan = new Color(0f, 1f, 0.816f);

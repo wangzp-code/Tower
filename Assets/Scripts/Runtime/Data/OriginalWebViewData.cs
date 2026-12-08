@@ -14,22 +14,22 @@ public static class OriginalShopData
 
     public static readonly ShopItem[] Items = new ShopItem[]
     {
-        new ShopItem{id="heal_potion",name="生命药水",cost=150,desc="恢复50%生命(每次涨价，限3次)",type="heal",cat="supply",priceScale=1.8f,maxBuy=3,minZone=0},
-        new ShopItem{id="atk_potion",name="力量药剂",cost=300,desc="+2攻击(每次涨价)",type="atk",cat="supply",priceScale=1.4f,maxBuy=5,minZone=0},
-        new ShopItem{id="def_potion",name="护甲强化",cost=300,desc="+2防御(每次涨价)",type="def",cat="supply",priceScale=1.4f,maxBuy=5,minZone=0},
-        new ShopItem{id="hp_essence",name="生命精华",cost=350,desc="+8%最大生命(每次涨价)",type="maxhp",cat="supply",priceScale=1.5f,maxBuy=5,minZone=0},
+        new ShopItem{id="heal_potion",name="寄生体液",cost=150,desc="恢复50%HP(每次涨价，限3次)",type="heal",cat="supply",priceScale=1.8f,maxBuy=3,minZone=0},
+        new ShopItem{id="atk_potion",name="肌肉增生剂",cost=300,desc="攻击+2 (每次涨价)",type="atk",cat="supply",priceScale=1.4f,maxBuy=5,minZone=0},
+        new ShopItem{id="def_potion",name="外骨骼加固",cost=300,desc="防御+2 (每次涨价)",type="def",cat="supply",priceScale=1.4f,maxBuy=5,minZone=0},
+        new ShopItem{id="hp_essence",name="胞核浓缩液",cost=350,desc="生命上限+8% (每次涨价)",type="maxhp",cat="supply",priceScale=1.5f,maxBuy=5,minZone=0},
         new ShopItem{id="purify_small",name="污染压制",cost=300,desc="污染-20",type="purify_small",cat="survival",priceScale=1f,maxBuy=99,minZone=0},
         new ShopItem{id="purify_full",name="污染净化",cost=1200,desc="污染清零",type="purify_full",cat="survival",priceScale=1f,maxBuy=99,minZone=0},
-        new ShopItem{id="collapse_resist",name="崩溃抵抗",cost=2000,desc="下次污染100时自动清醒",type="collapse_resist",cat="survival",priceScale=1f,maxBuy=3,minZone=0},
-        new ShopItem{id="death_revive",name="死亡复活",cost=2500,desc="下次死亡保留形态不回滚",type="death_revive",cat="survival",priceScale=1f,maxBuy=2,minZone=0},
-        new ShopItem{id="form_slot",name="形态记忆槽",cost=2000,desc="可携带形态+1",type="form_slot",cat="growth",priceScale=1f,maxBuy=2,minZone=0},
-        new ShopItem{id="form_lock",name="形态固化",cost=800,desc="当前形态死亡后仍保留1次",type="form_lock",cat="growth",priceScale=1f,maxBuy=3,minZone=0},
-        new ShopItem{id="human_enhance",name="人类强化",cost=3000,desc="基础人类ATK+5/DEF+3",type="human_enhance",cat="growth",priceScale=1f,maxBuy=1,minZone=0},
+        new ShopItem{id="collapse_resist",name="融合抵抗",cost=2000,desc="下次污染≥100时自动清醒",type="collapse_resist",cat="survival",priceScale=1f,maxBuy=3,minZone=0},
+        new ShopItem{id="death_revive",name="意识续存",cost=2500,desc="下次死亡保留当前形态",type="death_revive",cat="survival",priceScale=1f,maxBuy=2,minZone=0},
+        new ShopItem{id="form_slot",name="宿主卡槽",cost=2000,desc="可携带形态+1",type="form_slot",cat="growth",priceScale=1f,maxBuy=2,minZone=0},
+        new ShopItem{id="form_lock",name="基因锚定",cost=800,desc="当前形态死亡后仍保留1次",type="form_lock",cat="growth",priceScale=1f,maxBuy=3,minZone=0},
+        new ShopItem{id="human_enhance",name="原型强化",cost=3000,desc="原型人类攻击+5 / 防御+3",type="human_enhance",cat="growth",priceScale=1f,maxBuy=1,minZone=0},
         new ShopItem{id="map_scan",name="地图扫描",cost=300,desc="显示本层出口位置",type="map_scan",cat="info",priceScale=1f,maxBuy=99,minZone=0},
-        new ShopItem{id="monster_scan",name="怪物解析",cost=150,desc="查看地图上所有怪物属性",type="monster_scan",cat="info",priceScale=1f,maxBuy=99,minZone=0},
+        new ShopItem{id="monster_scan",name="目标解析",cost=150,desc="查看地图上所有异种属性",type="monster_scan",cat="info",priceScale=1f,maxBuy=99,minZone=0},
         new ShopItem{id="regen_combat",name="生物共生体",cost=600,desc="战斗中每回合恢复3%HP",type="regen_combat",cat="supply",priceScale=1f,maxBuy=1,minZone=3},
         new ShopItem{id="full_heal",name="菌膜修复液",cost=1000,desc="恢复100%HP",type="full_heal",cat="supply",priceScale=1f,maxBuy=99,minZone=4},
-        new ShopItem{id="perm_regen",name="寄生再生核",cost=2500,desc="永久:战斗中每回合回复5%HP",type="perm_regen",cat="growth",priceScale=1f,maxBuy=1,minZone=4}
+        new ShopItem{id="perm_regen",name="寄生再生核",cost=2500,desc="永久: 战斗中每回合回复5%HP",type="perm_regen",cat="growth",priceScale=1f,maxBuy=1,minZone=4}
     };
 
     public static void ApplyItem(string type, GameManager.PlayerData p)
@@ -91,11 +91,11 @@ public static class PollutionTierData
 
     public static readonly Tier[] Tiers = new Tier[]
     {
-        new Tier{min=0,  max=29, atkMult=1.0f, defMult=1.10f, label="净化", icon="◇"},
+        new Tier{min=0,  max=29, atkMult=1.0f, defMult=1.10f, label="净化", icon="防"},
         new Tier{min=30, max=59, atkMult=1.10f,defMult=1.0f,  label="觉醒", icon="◈"},
         new Tier{min=60, max=84, atkMult=1.20f,defMult=0.90f, label="侵蚀", icon="◆"},
-        new Tier{min=85, max=99, atkMult=1.30f,defMult=0.80f, label="临界", icon="✦"},
-        new Tier{min=100,max=100,atkMult=1.50f,defMult=0.70f, label="爆发", icon="☢"}
+        new Tier{min=85, max=99, atkMult=1.30f,defMult=0.80f, label="临界", icon="攻"},
+        new Tier{min=100,max=100,atkMult=1.50f,defMult=0.70f, label="爆发", icon="辐"}
     };
 
     public static Tier GetTier(float pollution)
@@ -148,26 +148,26 @@ public static class FloorSignatureData
         // --- 正面/中性签名 ---
         new Signature{id="regenLand",name="再生之地",icon="♣",desc="每步回复2%HP",regenPerStep=0.02f},
         new Signature{id="goldenRain",name="黄金雨",icon="$",desc="EP奖励×3",epMult=3f},
-        new Signature{id="peaceZone",name="和平区",icon="◇",desc="怪物不拦路 附身率+30%",peacefulMonsters=true,possessBonus=0.3f},
+        new Signature{id="peaceZone",name="和平区",icon="防",desc="怪物不拦路 附身率+30%",peacefulMonsters=true,possessBonus=0.3f},
         new Signature{id="xray",name="透视",icon="◉",desc="全图可见",fogRadius=99},
         new Signature{id="parasiteParadise",name="寄生乐园",icon="★",desc="附身率+20% 但+20污染",possessBonus=0.2f},
         new Signature{id="evoAccel",name="进化加速",icon="★",desc="EP奖励×2",epMult=2f},
-        new Signature{id="bountyHunt",name="猎杀令",icon="◎",desc="击杀悬赏目标+500EP",epMult=1f},
+        new Signature{id="bountyHunt",name="猎杀令",icon="巨",desc="击杀悬赏目标+500EP",epMult=1f},
         new Signature{id="healSpring",name="治愈温泉",icon="♨",desc="击杀怪物回复15%HP",healOnKill=0.15f},
-        new Signature{id="critZone",name="暴击场",icon="※",desc="所有攻击暴击率+30%",critBonus=0.3f},
+        new Signature{id="critZone",name="暴击场",icon="怒",desc="所有攻击暴击率+30%",critBonus=0.3f},
         // --- 风险/回报签名 ---
-        new Signature{id="hungerSwamp",name="饥饿沼泽",icon="◇",desc="停止不动流失HP 但移动回复1%HP",regenPerStep=0.01f},
-        new Signature{id="toxicFog",name="毒雾弥漫",icon="☁",desc="每步+1污染 但怪物ATK-40%",polPerStep=1f,monsterAtkMult=0.6f},
-        new Signature{id="fragileBarrier",name="脆弱结界",icon="♥",desc="所有伤害×2（双方均受影响）",dmgMult=2f},
-        new Signature{id="gamblerHeaven",name="赌徒天堂",icon="◎",desc="伤害0.5x-2x随机",randomDmg=true},
-        new Signature{id="giantify",name="巨人化",icon="◎",desc="怪物HP×2 ATK×1.5 EP×2",hpMult=2f,atkMult=1.5f,epMult=2f},
-        new Signature{id="duel",name="单挑",icon="⚔",desc="仅1只精英 属性×3 奖励×5",epMult=5f,isDuel=true},
-        new Signature{id="pollutionStorm",name="污染风暴",icon="☢",desc="每10步+5污染 怪物ATK-30% EP×1.5",epMult=1.5f,monsterAtkMult=0.7f},
-        new Signature{id="judgment",name="审判",icon="⚖",desc="从弱到强击杀 每正确击杀+50EP"},
+        new Signature{id="hungerSwamp",name="饥饿沼泽",icon="防",desc="停止不动流失HP 但移动回复1%HP",regenPerStep=0.01f},
+        new Signature{id="toxicFog",name="毒雾弥漫",icon="雾",desc="每步+1污染 但怪物攻击-40%",polPerStep=1f,monsterAtkMult=0.6f},
+        new Signature{id="fragileBarrier",name="脆弱结界",icon="生",desc="所有伤害×2（双方均受影响）",dmgMult=2f},
+        new Signature{id="gamblerHeaven",name="赌徒天堂",icon="巨",desc="伤害0.5x-2x随机",randomDmg=true},
+        new Signature{id="giantify",name="巨人化",icon="巨",desc="怪物HP×2 ATK×1.5 EP×2",hpMult=2f,atkMult=1.5f,epMult=2f},
+        new Signature{id="duel",name="单挑",icon="攻",desc="仅1只精英 属性×3 奖励×5",epMult=5f,isDuel=true},
+        new Signature{id="pollutionStorm",name="污染风暴",icon="辐",desc="每10步+5污染 怪物攻击-30% EP×1.5",epMult=1.5f,monsterAtkMult=0.7f},
+        new Signature{id="judgment",name="审判",icon="",desc="从弱到强击杀 每正确击杀+50EP"},
         // --- 挑战签名 ---
         new Signature{id="darkness",name="黑暗降临",icon="●",desc="视野缩小到3格 附身率+20%",fogRadius=3,possessBonus=0.2f,minFloor=8},
         new Signature{id="timeAccel",name="时间加速",icon="⏩",desc="怪物攻击2次 EP×2",monsterDoubleHit=true,epMult=2f,minFloor=15},
-        new Signature{id="lilliput",name="小人国",icon="◎",desc="怪物HP÷2 数量翻倍",monsterHpHalf=true}
+        new Signature{id="lilliput",name="小人国",icon="巨",desc="怪物HP÷2 数量翻倍",monsterHpHalf=true}
     };
 }
 
@@ -185,9 +185,9 @@ public static class StoryData
         new StoryEvent{floor=25,icon="⚠️",title="系统异常",text="你发现了一个没有出口的房间。\n墙壁上的字开始移动...\n'你不是第一个到达这里的。\n你也不会是最后一个。'",epReward=100},
         new StoryEvent{floor=30,icon="◆",title="被划掉的日记",text="大部分内容被划掉了，只留下:\n'...第三次迭代的受试者展现了前所未有的适应能力...\n...但它不知道自己是实验的一部分...'",epReward=100},
         new StoryEvent{floor=35,icon="◆",title="最后的警告",text="一个全息投影:\n'警告：意识递归深度超过安全阈值。\n建议终止实验。\n备注：建议被否决。实验继续。'",epReward=80},
-        new StoryEvent{floor=40,icon="◎",title="记忆碎片恢复",text="突然，大量记忆涌入你的意识...\n你看到了自己——不，是另一个「你」——\n在同样的塔里，做着同样的选择。\n你是实验的宿主本人。你陷入了意识递归循环。",epReward=100},
-        new StoryEvent{floor=45,icon="◎",title="第七次迭代记录",text="你发现了一份编号为7的迭代记录:\n'每次都是50层。每次受试者都会在第40层「恢复记忆」。\n每次他们都认为这是第一次发现真相。\n这是设计好的。这是实验的一部分。'",epReward=100},
-        new StoryEvent{floor=50,icon="※",title="起源之地",text="你站在镜子前。\n镜中的你微笑着。\n'每一层都是你吞噬的记忆。\n每一个怪物都是曾经的「你」。\n污染不是腐蚀，是你在苏醒。\n附身不是夺取，是你在回收。'",epReward=200}
+        new StoryEvent{floor=40,icon="💀",title="记忆碎片恢复",text="突然，大量记忆涌入你的意识...\n你看到了自己——不，是另一个「你」——\n在同样的塔里，做着同样的选择。\n你是实验的宿主本人。你陷入了意识递归循环。",epReward=100},
+        new StoryEvent{floor=45,icon="💀",title="第七次迭代记录",text="你发现了一份编号为7的迭代记录:\n'每次都是50层。每次受试者都会在第40层「恢复记忆」。\n每次他们都认为这是第一次发现真相。\n这是设计好的。这是实验的一部分。'",epReward=100},
+        new StoryEvent{floor=50,icon="🌀",title="起源之地",text="你站在镜子前。\n镜中的你微笑着。\n'每一层都是你吞噬的记忆。\n每一个怪物都是曾经的「你」。\n污染不是腐蚀，是你在苏醒。\n附身不是夺取，是你在回收。'",epReward=200}
     };
 }
 
@@ -203,7 +203,7 @@ public static class LocalizationData
         ["保存游戏"]="Save Game",["游戏已保存"]="Game Saved",
 
         // 主页
-        ["你 也 是 我"]="Y O U   A R E   M E",
+        ["血 肉 拼 装 塔"]="F L E S H   A S S E M B L Y   T O W E R",
         ["你每夺走一个身体，就离自己更远一步。"]="Every body you take brings you further from yourself.",
         ["继 续 寄 生"]="C O N T I N U E",
         ["新 一 轮 踏 塔"]="N E W   A S C E N T",
@@ -339,6 +339,7 @@ public static class LocalizationData
     public static string T(string zh)
     {
         if (!_useEnglish) return zh;
-        return ZhToEn.TryGetValue(zh, out var en) ? en : zh;
+        // 内嵌词典优先, 未命中走 CSV 词库层 (含动态模板匹配) — 两级都未命中原样返回中文
+        return ZhToEn.TryGetValue(zh, out var en) ? en : LocalizationManager.T(zh);
     }
 }

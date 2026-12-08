@@ -38,87 +38,94 @@ public class ShaderMaterialManager : SingletonBase<ShaderMaterialManager>
     //   - Accent alpha 0.30         (格子轮廓清晰但不抢眼)
     //   - ParticleDensity 30~55     (呼吸感, 不密集)
 
-    // F1 入口通道 — 深青微透 · 冷静的金属感
+    // ═══════════════════════════════════════════════════════
+    // FloorTheme 重构 v2 — 统一 teal 色系贯穿全部层
+    // 每层差异只在 Main/Sec/Tert 亮度渐进, 色相保持一致
+    // FloorTint/WallTint/Accent 统一 teal 基色只微调 alpha
+    // Speed/NoiseScale/ParticleDensity 渐进增加表现压力爬升
+    // ═══════════════════════════════════════════════════════
+
+    // F1 入口通道 — 浅 teal 入门
     static readonly FloorTheme T_F1 = new FloorTheme {
-        Main = new Color(0.015f, 0.025f, 0.04f),
-        Sec  = new Color(0.02f, 0.18f, 0.22f),
-        Tert = new Color(0.08f, 0.35f, 0.32f),
-        FloorTint = new Color(0.05f, 0.16f, 0.18f, 0.50f),
-        WallTint  = new Color(0.02f, 0.05f, 0.06f, 1.0f),
+        Main = new Color(0.02f, 0.06f, 0.06f),
+        Sec  = new Color(0.04f, 0.18f, 0.16f),
+        Tert = new Color(0.12f, 0.38f, 0.32f),
+        FloorTint = new Color(0.05f, 0.16f, 0.15f, 0.50f),
+        WallTint  = new Color(0.02f, 0.05f, 0.05f, 1.0f),
         Accent    = new Color(0.25f, 0.8f, 0.75f, 0.30f),
         Speed = 0.42f, NoiseScale = 7f, ParticleDensity = 30f,
         Name = "入口通道"
     };
 
-    // F2 生物研究室 — 青蓝深潜 · 暗流涌动
+    // F2 生物研究室 — 稍深 teal
     static readonly FloorTheme T_F2 = new FloorTheme {
-        Main = new Color(0.015f, 0.03f, 0.05f),
-        Sec  = new Color(0.04f, 0.22f, 0.34f),
-        Tert = new Color(0.15f, 0.38f, 0.48f),
-        FloorTint = new Color(0.06f, 0.14f, 0.22f, 0.50f),
-        WallTint  = new Color(0.03f, 0.04f, 0.08f, 1.0f),
-        Accent    = new Color(0.35f, 0.75f, 0.85f, 0.30f),
+        Main = new Color(0.018f, 0.05f, 0.05f),
+        Sec  = new Color(0.04f, 0.16f, 0.14f),
+        Tert = new Color(0.11f, 0.34f, 0.28f),
+        FloorTint = new Color(0.05f, 0.14f, 0.12f, 0.50f),
+        WallTint  = new Color(0.02f, 0.04f, 0.04f, 1.0f),
+        Accent    = new Color(0.28f, 0.78f, 0.72f, 0.30f),
         Speed = 0.50f, NoiseScale = 8f, ParticleDensity = 35f,
         Name = "生物研究室"
     };
 
-    // F3 变异培养舱 — 紫罗兰低语 · 异样的静谧
+    // F3 变异培养舱 — 中深 teal
     static readonly FloorTheme T_F3 = new FloorTheme {
-        Main = new Color(0.02f, 0.012f, 0.05f),
-        Sec  = new Color(0.14f, 0.05f, 0.28f),
-        Tert = new Color(0.35f, 0.18f, 0.48f),
-        FloorTint = new Color(0.09f, 0.05f, 0.18f, 0.50f),
-        WallTint  = new Color(0.04f, 0.02f, 0.08f, 1.0f),
-        Accent    = new Color(0.65f, 0.38f, 0.80f, 0.30f),
-        Speed = 0.60f, NoiseScale = 10f, ParticleDensity = 40f,
+        Main = new Color(0.016f, 0.04f, 0.04f),
+        Sec  = new Color(0.035f, 0.14f, 0.12f),
+        Tert = new Color(0.10f, 0.30f, 0.25f),
+        FloorTint = new Color(0.04f, 0.12f, 0.10f, 0.50f),
+        WallTint  = new Color(0.018f, 0.035f, 0.035f, 1.0f),
+        Accent    = new Color(0.30f, 0.76f, 0.70f, 0.32f),
+        Speed = 0.60f, NoiseScale = 9f, ParticleDensity = 40f,
         Name = "变异培养舱"
     };
 
-    // F4 神经连接层 — 深紫回路 · 脉动的网络
+    // F4 神经连接层 — 深 teal 微紫
     static readonly FloorTheme T_F4 = new FloorTheme {
-        Main = new Color(0.018f, 0.008f, 0.055f),
-        Sec  = new Color(0.18f, 0.04f, 0.38f),
-        Tert = new Color(0.45f, 0.24f, 0.58f),
-        FloorTint = new Color(0.10f, 0.04f, 0.20f, 0.50f),
-        WallTint  = new Color(0.04f, 0.015f, 0.09f, 1.0f),
-        Accent    = new Color(0.70f, 0.42f, 0.85f, 0.30f),
-        Speed = 0.68f, NoiseScale = 11f, ParticleDensity = 42f,
+        Main = new Color(0.014f, 0.035f, 0.038f),
+        Sec  = new Color(0.03f, 0.12f, 0.11f),
+        Tert = new Color(0.09f, 0.27f, 0.23f),
+        FloorTint = new Color(0.04f, 0.10f, 0.09f, 0.50f),
+        WallTint  = new Color(0.015f, 0.03f, 0.03f, 1.0f),
+        Accent    = new Color(0.32f, 0.74f, 0.68f, 0.34f),
+        Speed = 0.68f, NoiseScale = 10f, ParticleDensity = 42f,
         Name = "神经连接层"
     };
 
-    // F5 废弃孵化场 — 暗红锈迹 · 被遗忘的温床
+    // F5 废弃孵化场 — 更深 teal 微暗红
     static readonly FloorTheme T_F5 = new FloorTheme {
-        Main = new Color(0.03f, 0.008f, 0.015f),
-        Sec  = new Color(0.20f, 0.03f, 0.08f),
-        Tert = new Color(0.50f, 0.15f, 0.22f),
-        FloorTint = new Color(0.14f, 0.04f, 0.06f, 0.50f),
-        WallTint  = new Color(0.05f, 0.015f, 0.025f, 1.0f),
-        Accent    = new Color(0.80f, 0.28f, 0.38f, 0.30f),
-        Speed = 0.75f, NoiseScale = 12f, ParticleDensity = 45f,
+        Main = new Color(0.012f, 0.03f, 0.032f),
+        Sec  = new Color(0.028f, 0.10f, 0.09f),
+        Tert = new Color(0.08f, 0.24f, 0.20f),
+        FloorTint = new Color(0.035f, 0.09f, 0.08f, 0.50f),
+        WallTint  = new Color(0.012f, 0.028f, 0.028f, 1.0f),
+        Accent    = new Color(0.34f, 0.72f, 0.66f, 0.35f),
+        Speed = 0.75f, NoiseScale = 11f, ParticleDensity = 45f,
         Name = "废弃孵化场"
     };
 
-    // F6 感染核心 — 凝血深红 · 潜伏的心跳
+    // F6 感染核心 — 极深 teal
     static readonly FloorTheme T_F6 = new FloorTheme {
-        Main = new Color(0.04f, 0.006f, 0.01f),
-        Sec  = new Color(0.28f, 0.025f, 0.05f),
-        Tert = new Color(0.56f, 0.12f, 0.15f),
-        FloorTint = new Color(0.17f, 0.03f, 0.04f, 0.50f),
-        WallTint  = new Color(0.06f, 0.01f, 0.02f, 1.0f),
-        Accent    = new Color(0.85f, 0.22f, 0.25f, 0.30f),
-        Speed = 0.82f, NoiseScale = 13f, ParticleDensity = 48f,
+        Main = new Color(0.01f, 0.025f, 0.028f),
+        Sec  = new Color(0.025f, 0.09f, 0.08f),
+        Tert = new Color(0.07f, 0.21f, 0.18f),
+        FloorTint = new Color(0.03f, 0.08f, 0.07f, 0.50f),
+        WallTint  = new Color(0.01f, 0.025f, 0.025f, 1.0f),
+        Accent    = new Color(0.36f, 0.70f, 0.64f, 0.36f),
+        Speed = 0.82f, NoiseScale = 12f, ParticleDensity = 48f,
         Name = "感染核心"
     };
 
-    // F7+ 深渊核心 — 纯黑残息 · 最后的微光
+    // F7+ 深渊核心 — 近黑 teal 最后微光
     static readonly FloorTheme T_F7p = new FloorTheme {
-        Main = new Color(0.05f, 0.00f, 0.005f),
-        Sec  = new Color(0.34f, 0.015f, 0.04f),
-        Tert = new Color(0.65f, 0.08f, 0.10f),
-        FloorTint = new Color(0.20f, 0.03f, 0.03f, 0.50f),
-        WallTint  = new Color(0.07f, 0.005f, 0.01f, 1.0f),
-        Accent    = new Color(0.90f, 0.15f, 0.18f, 0.30f),
-        Speed = 0.90f, NoiseScale = 14f, ParticleDensity = 55f,
+        Main = new Color(0.008f, 0.02f, 0.022f),
+        Sec  = new Color(0.02f, 0.08f, 0.07f),
+        Tert = new Color(0.06f, 0.18f, 0.15f),
+        FloorTint = new Color(0.025f, 0.07f, 0.06f, 0.50f),
+        WallTint  = new Color(0.008f, 0.02f, 0.02f, 1.0f),
+        Accent    = new Color(0.38f, 0.68f, 0.62f, 0.38f),
+        Speed = 0.90f, NoiseScale = 13f, ParticleDensity = 55f,
         Name = "深渊核心"
     };
 
@@ -194,9 +201,10 @@ public class ShaderMaterialManager : SingletonBase<ShaderMaterialManager>
         float viscosity = 0.3f + perturb * 0.3f;
         float parallax = 0.05f + perturb * 0.08f;
 
-        mat.SetColor("_MainColor", theme.Main);
-        mat.SetColor("_SecondaryColor", theme.Sec);
-        mat.SetColor("_TertiaryColor", theme.Tert);
+        // ★ 亮度系数 2.0 → 1.25 — 压低斑块亮度, 避免透过 HUD/日志条形成刺眼亮带
+        mat.SetColor("_MainColor", MultiplyColor(theme.Main, 1.25f));
+        mat.SetColor("_SecondaryColor", MultiplyColor(theme.Sec, 1.25f));
+        mat.SetColor("_TertiaryColor", MultiplyColor(theme.Tert, 1.25f));
         mat.SetFloat("_Speed", speed);
         mat.SetFloat("_NoiseScale", noiseScale);
         mat.SetFloat("_ParticleDensity", particleDensity);
@@ -204,8 +212,15 @@ public class ShaderMaterialManager : SingletonBase<ShaderMaterialManager>
         mat.SetFloat("_ParallaxStrength", parallax);
         mat.SetFloat("_Seed", floorId * 7.31f + perturb * 100f);
 
+        LogHelper.Debug($"[FloorBgMat] floor={floorId} theme={theme.Name} shader={(_bgShader != null ? "OK" : "NULL!")} Main={mat.GetColor("_MainColor")} Sec={mat.GetColor("_SecondaryColor")} Tert={mat.GetColor("_TertiaryColor")}");
+
         _floorBgCache[floorId] = mat;
         return mat;
+    }
+
+    static Color MultiplyColor(Color c, float f)
+    {
+        return new Color(Mathf.Clamp01(c.r * f), Mathf.Clamp01(c.g * f), Mathf.Clamp01(c.b * f), c.a);
     }
 
     /// <summary>按楼层返回地板格子微纹理 Sprite — 每层独特的生物膜质感 pattern.</summary>

@@ -79,7 +79,7 @@ public class AnchorSystem : SingletonBase<AnchorSystem>
 
         UpdateCurrentAnchor();
         SaveAnchors();
-        CompleteGameSystem.Instance.AddCombatLog($"⛓️ 记忆锚定已激活 · F{floor}");
+        CompleteGameSystem.Instance.AddCombatLog($"[链] 记忆锚定已激活 · F{floor}");
     }
 
     public void UseAnchor(int consecutiveDeaths = 0)
@@ -151,17 +151,20 @@ public class AnchorSystem : SingletonBase<AnchorSystem>
 
     public void OnFloorEnter(int floor)
     {
+        // ★ 投放节奏: 锚点系统第 3 轮解锁 (前期不提示、不可激活)
+        if (!CompleteGameSystem.StageGateUnlocked(CompleteGameSystem.StageGates.Anchor)) return;
         // Check for existing altar
         if (SpecialFloorSystem.Instance != null && 
             SpecialFloorSystem.Instance.GetSpecialFloorType(floor) == SpecialFloorSystem.SpecialFloorType.Altar)
         {
-            CompleteGameSystem.Instance.AddCombatLog("⛫ 发现回声祭坛！消耗200EP可激活锚点");
+            CompleteGameSystem.Instance.AddCombatLog("🕯️ 发现回声祭坛！消耗200EP可激活锚点");
             CompleteGameSystem.Instance?.CheckTutorial("anchorHint");
         }
     }
 
     public void TryActivateAltar()
     {
+        if (!CompleteGameSystem.StageGateUnlocked(CompleteGameSystem.StageGates.Anchor)) return;   // ★ 投放节奏: 第 3 轮解锁
         var p = GameManager.Instance.Player;
         int cost = 200;
         
@@ -169,7 +172,7 @@ public class AnchorSystem : SingletonBase<AnchorSystem>
         {
             p.evolutionPoints -= cost;
             ActivateAnchor(GameManager.Instance.CurrentFloor);
-            CompleteGameSystem.Instance.AddCombatLog($"⛓️ 锚点已激活！消耗 {cost}EP");
+            CompleteGameSystem.Instance.AddCombatLog($"[链] 锚点已激活！消耗 {cost}EP");
         }
         else
         {

@@ -22,7 +22,7 @@ public partial class CanvasUIManager
 
     void BuildPollutionSkillOverlay()
     {
-        var content = BuildOverlayScaffold(ref _pollSkillOvl, "PollSkillOvl", "☢ 污染技能", new Color(0.9f, 0.5f, 0.1f), OvlBgDense);
+        var content = BuildOverlayScaffold(ref _pollSkillOvl, "PollSkillOvl", "污染技能", new Color(0.9f, 0.5f, 0.1f), OvlBgDense);
         var listGo = new GameObject("PollSkillList", typeof(RectTransform), typeof(VerticalLayoutGroup));
         listGo.transform.SetParent(content, false);
         var lg = listGo.GetComponent<VerticalLayoutGroup>();
@@ -47,7 +47,7 @@ public partial class CanvasUIManager
         Spacer(_pollSkillList.GetComponent<VerticalLayoutGroup>(), SpaceTiny);
 
         // 主动技能
-        SectionHeader(_pollSkillList.GetComponent<VerticalLayoutGroup>(), "⚡ 主动技能", Gold);
+        SectionHeader(_pollSkillList.GetComponent<VerticalLayoutGroup>(), "主动技能", Gold);
         foreach (var skill in PollutionTierData.Skills)
         {
             bool unlocked = poll >= skill.threshold;
@@ -55,8 +55,8 @@ public partial class CanvasUIManager
             Color textC = unlocked ? Cyan : Dim;
 
             var (card, cvl) = InfoCard(_pollSkillList, cardC, 60);
-            string status = unlocked ? "✓ 已解锁" : $"○ 需要{skill.threshold}%污染";
-            Txt(cvl, $"☢ {skill.name}  [{status}]", 14, textC, 22);
+            string status = unlocked ? "已解锁" : $"需要{skill.threshold}%污染";
+            Txt(cvl, $"{skill.name}  [{status}]", 14, textC, 22);
             Txt(cvl, skill.desc, 11, unlocked ? Bright : Dim, 18);
             Label(cvl, $"解锁条件: 污染≥{skill.threshold}%");
         }
@@ -64,7 +64,7 @@ public partial class CanvasUIManager
         Spacer(_pollSkillList.GetComponent<VerticalLayoutGroup>(), SpaceSmall);
 
         // 被动效果
-        SectionHeader(_pollSkillList.GetComponent<VerticalLayoutGroup>(), "◈ 被动效果", Purp);
+        SectionHeader(_pollSkillList.GetComponent<VerticalLayoutGroup>(), "被动效果", Purp);
         foreach (var passive in PollutionTierData.Passives)
         {
             bool active = poll >= passive.threshold;
@@ -72,8 +72,8 @@ public partial class CanvasUIManager
             Color textC = active ? Purp : Dim;
 
             var (card, cvl) = InfoCard(_pollSkillList, cardC, 50);
-            string status = active ? "✓ 生效中" : $"○ 需要{passive.threshold}%";
-            Txt(cvl, $"◈ {passive.name}  [{status}]", 13, textC, 20);
+            string status = active ? "生效中" : $"需要{passive.threshold}%";
+            Txt(cvl, $"{passive.name}  [{status}]", 13, textC, 20);
             Txt(cvl, passive.desc, 11, active ? Bright : Dim, 16);
         }
 
@@ -81,7 +81,7 @@ public partial class CanvasUIManager
 
         // 污染等级
         var tier = PollutionPassiveSystem.GetPollutionTier(poll);
-        Txt(_pollSkillList, $"污染等级: {tier.label} {tier.icon}", 14, ParasiteTowerColorScheme.GetPollutionColor(poll / 100f), 24);
+        Txt(_pollSkillList, $"污染等级: {tier.label}", 14, ParasiteTowerColorScheme.GetPollutionColor(poll / 100f), 24);
         Txt(_pollSkillList, $"ATK倍率: x{PollutionPassiveSystem.GetPollutionAttackMultiplier(poll):F2}  DEF倍率: x{PollutionPassiveSystem.GetPollutionDefenseMultiplier(poll):F2}", 12, Dim, 18);
     }
 
@@ -99,7 +99,8 @@ public partial class CanvasUIManager
 
     void BuildFormBondOverlay()
     {
-        var content = BuildOverlayScaffold(ref _bondOvl, "BondOvl", "◇ 形态羁绊", Cyan, OvlBgDense);
+        var content = BuildOverlayScaffold(ref _bondOvl, "BondOvl", "形态羁绊", Cyan, OvlBgDense);
+        BuildArchiveTabs(content, "bond", _bondOvl);
         var listGo = new GameObject("BondList", typeof(RectTransform), typeof(VerticalLayoutGroup));
         listGo.transform.SetParent(content, false);
         var lg = listGo.GetComponent<VerticalLayoutGroup>();
@@ -186,11 +187,11 @@ public partial class CanvasUIManager
     {
         switch (level)
         {
-            case 1: return "ATK+5%";
-            case 2: return "ATK+5%, DEF+5%";
-            case 3: return "ATK+10%, DEF+5%, HP+5%";
-            case 4: return "ATK+10%, DEF+10%, HP+10%";
-            case 5: return "ATK+15%, DEF+10%, HP+10%, 附身率+5%";
+            case 1: return "攻击+5%";
+            case 2: return "攻击+5%, 防御+5%";
+            case 3: return "攻击+10%, 防御+5%, HP+5%";
+            case 4: return "攻击+10%, 防御+10%, HP+10%";
+            case 5: return "攻击+15%, 防御+10%, HP+10%, 附身率+5%";
             default: return "";
         }
     }
@@ -256,7 +257,7 @@ public partial class CanvasUIManager
                 if (a.activated && !a.used)
                 {
                     var (card, cvl) = ClickCard(_anchorList, cardC, 55);
-                    Txt(cvl, $"⛓ F{a.floor} · {a.name}  [{status}]", 14, statusC, 22);
+                    Txt(cvl, $" F{a.floor} · {a.name}  [{status}]", 14, statusC, 22);
                     int dist = currentFloor - a.floor;
                     Label(cvl, $"距离当前: {dist}层  建立于: {a.activatedAt:MM/dd HH:mm}");
 
@@ -269,7 +270,7 @@ public partial class CanvasUIManager
                 else
                 {
                     var (card, cvl) = InfoCard(_anchorList, cardC, 55);
-                    Txt(cvl, $"⛓ F{a.floor} · {a.name}  [{status}]", 14, statusC, 22);
+                    Txt(cvl, $" F{a.floor} · {a.name}  [{status}]", 14, statusC, 22);
                 }
             }
         }
@@ -290,8 +291,32 @@ public partial class CanvasUIManager
 
     public void ShowSettingsPanel()
     {
-        if (_setOvl == null) BuildSettingsOverlay();
+        // 设置面板内容较多，每次打开重建确保最新数据
+        if (_setOvl != null) Destroy(_setOvl);
+        BuildSettingsOverlay();
         OpenOverlayAnimated(_setOvl);
+    }
+
+    // ★ 设置页分区标签 — 左对齐 teal 小标 + 细线 (替代通栏分隔条, 轻盈不压内容)
+    void SettingsSection(VerticalLayoutGroup parent, string text)
+    {
+        var row = new GameObject("SetSec", typeof(RectTransform), typeof(HorizontalLayoutGroup), typeof(LayoutElement));
+        row.transform.SetParent(parent.transform, false);
+        row.GetComponent<LayoutElement>().preferredHeight = 18;
+        var hl = row.GetComponent<HorizontalLayoutGroup>();
+        hl.spacing = 10; hl.childAlignment = TextAnchor.MiddleLeft;
+        hl.childForceExpandWidth = false; hl.childForceExpandHeight = true;
+
+        var t = TxtGo(row.transform, text, 11, new Color(0.35f, 0.75f, 0.70f));
+        t.fontStyle = FontStyle.Bold;
+        t.alignment = TextAnchor.MiddleLeft;
+
+        var line = new GameObject("L", typeof(RectTransform), typeof(Image), typeof(LayoutElement));
+        line.transform.SetParent(row.transform, false);
+        line.GetComponent<Image>().color = new Color(0.35f, 0.75f, 0.70f, 0.30f);
+        line.GetComponent<LayoutElement>().flexibleWidth = 1;
+        line.GetComponent<LayoutElement>().preferredHeight = 1;
+        Spacer(parent, 3);
     }
 
     void BuildSettingsOverlay()
@@ -299,15 +324,16 @@ public partial class CanvasUIManager
         var content = BuildOverlayScaffold(ref _setOvl, "SetOvl", LocalizationData.T("终端设置"), Cyan, OvlBg, "bg_settings", "icon_settings");
         var vl = content.GetComponent<VerticalLayoutGroup>();
 
-        Spacer(vl, SpaceSmall);
-
-        // === Audio Section ===
-        SectionDivider(vl, "音量控制", Bright);
         Spacer(vl, SpaceTiny);
+
+        // ════════════════════════════════════════
+        // 1. 音效设置
+        // ════════════════════════════════════════
+        SettingsSection(vl, "音效设置");
 
         float[] volSteps = { 0f, 0.25f, 0.5f, 0.75f, 1f };
 
-        var masterBtn = BtnGo(content, $"{LocalizationData.T("主音量")}: {Mathf.RoundToInt(AudioManager.Instance.GetMasterVolume() * 100)}%", 13, Cyan, 42);
+        var masterBtn = BtnGo(content, $"{LocalizationData.T("主音量")}: {Mathf.RoundToInt(AudioManager.Instance.GetMasterVolume() * 100)}%", 12, Cyan, 36);
         masterBtn.GetComponent<Button>().onClick.AddListener(() => {
             float cur = AudioManager.Instance.GetMasterVolume();
             float next = CycleVolume(cur, volSteps);
@@ -316,7 +342,7 @@ public partial class CanvasUIManager
         });
 
         Spacer(vl, 4);
-        var bgmBtn = BtnGo(content, $"{LocalizationData.T("背景音乐")}: {Mathf.RoundToInt(AudioManager.Instance.GetBGMVolume() * 100)}%", 13, Cyan, 42);
+        var bgmBtn = BtnGo(content, $"{LocalizationData.T("背景音乐")}: {Mathf.RoundToInt(AudioManager.Instance.GetBGMVolume() * 100)}%", 12, Cyan, 36);
         bgmBtn.GetComponent<Button>().onClick.AddListener(() => {
             float cur = AudioManager.Instance.GetBGMVolume();
             float next = CycleVolume(cur, volSteps);
@@ -325,7 +351,7 @@ public partial class CanvasUIManager
         });
 
         Spacer(vl, 4);
-        var sfxBtn = BtnGo(content, $"{LocalizationData.T("音效")}: {Mathf.RoundToInt(AudioManager.Instance.GetSFXVolume() * 100)}%", 13, Cyan, 42);
+        var sfxBtn = BtnGo(content, $"{LocalizationData.T("音效")}: {Mathf.RoundToInt(AudioManager.Instance.GetSFXVolume() * 100)}%", 12, Cyan, 36);
         sfxBtn.GetComponent<Button>().onClick.AddListener(() => {
             float cur = AudioManager.Instance.GetSFXVolume();
             float next = CycleVolume(cur, volSteps);
@@ -333,11 +359,35 @@ public partial class CanvasUIManager
             sfxBtn.GetComponentInChildren<Text>().text = $"{LocalizationData.T("音效")}: {Mathf.RoundToInt(next * 100)}%";
         });
 
-        Spacer(vl, 12);
+        Spacer(vl, SpaceSmall);
 
-        // === Language ===
-        string langLabel = LocalizationData.UseEnglish ? "Language: English  [切换中文]" : "语言: 中文  [Switch to English]";
-        var langBtn = BtnGo(content, langLabel, 13, Cyan, 50);
+        // ════════════════════════════════════════
+        // 2. 操作设置
+        // ════════════════════════════════════════
+        SettingsSection(vl, "操作设置");
+
+        // 震动开关（持久化到 PlayerPrefs，运行时读取）
+        bool vibrationOn = PlayerPrefs.GetInt("pt_setting_vibration", 1) == 1;
+        var vibrationBtn = BtnGo(content, vibrationOn ? " 触控震动：开" : " 触控震动：关", 12, vibrationOn ? Cyan : Dim, 36);
+        vibrationBtn.GetComponent<Button>().onClick.AddListener(() => {
+            vibrationOn = !vibrationOn;
+            PlayerPrefs.SetInt("pt_setting_vibration", vibrationOn ? 1 : 0);
+            PlayerPrefs.Save();
+            vibrationBtn.GetComponentInChildren<Text>().text = vibrationOn ? " 触控震动：开" : " 触控震动：关";
+            vibrationBtn.GetComponentInChildren<Text>().color = vibrationOn ? Cyan : Dim;
+            if (GestureInputManager.Instance != null)
+                GestureInputManager.Instance.enableVibration = vibrationOn;
+        });
+
+        Spacer(vl, SpaceSmall);
+
+        // ════════════════════════════════════════
+        // 3. 语言 & 服务
+        // ════════════════════════════════════════
+        SettingsSection(vl, "语言");
+
+        string langLabel = LocalizationData.UseEnglish ? "Language: English  [Switch to 中文]" : "语言: 中文  [Switch to English]";
+        var langBtn = BtnGo(content, langLabel, 12, Cyan, 36);
         langBtn.GetComponent<Button>().onClick.AddListener(() => {
             LocalizationData.UseEnglish = !LocalizationData.UseEnglish;
             PlayerPrefs.SetInt("PT_UseEnglish", LocalizationData.UseEnglish ? 1 : 0);
@@ -345,28 +395,175 @@ public partial class CanvasUIManager
             RebuildAllForLanguage();
         });
 
-        Spacer(vl, 12);
+        Spacer(vl, SpaceSmall);
 
-        // === Privacy Policy ===
-        var privacyBtn = BtnGo(content, "◆ 隐私政策", 13, Dim, 36);
-        privacyBtn.GetComponent<Button>().onClick.AddListener(() => {
-            ShowPrivacyPolicy();
-        });
+        // ════════════════════════════════════════
+        // 4. 账号管理
+        // ════════════════════════════════════════
+        SettingsSection(vl, "账号管理");
+
+        // 账号信息 — 合并一行, 不再重复展示
+        string playerName = GuestAuthManager.Instance?.Profile?.nickname ?? "未知寄生体";
+        string guestId = GuestAuthManager.Instance?.Profile?.guestId ?? "guest";
+        Txt(content, $"{playerName} · ID {guestId}", 11, Dim, 16);
+        // ★ 注销账号已迁至个人信息弹窗 (账号管理操作归个人信息, 设置页只留只读信息)
 
         Spacer(vl, SpaceSmall);
 
-        // === Info Section (at bottom) ===
-        SectionDivider(vl, "信息", Bright);
-        Spacer(vl, SpaceTiny);
+        // ════════════════════════════════════════
+        // 5. 关于 — 两行小字收尾 (引擎版本/设备型号等工程信息不暴露给玩家)
+        // ════════════════════════════════════════
+        SettingsSection(vl, "关于");
+
         var metaInfo = MetaProgressSystem.Instance;
-        Txt(content, $"{LocalizationData.T("版本")}: v{Application.version}", 11, Dim, 18);
-        if (metaInfo != null)
+        string aboutLine1 = $"版本 v{Application.version}";
+        if (metaInfo != null) aboutLine1 += $"  ·  完成 {metaInfo.GetCompletionPercent()}%";
+        Txt(content, aboutLine1, 11, Dim, 16);
+        string aboutLine2 = $"游戏次数 {metaInfo?.metaData.totalGamesPlayed ?? 0}";
+        Txt(content, aboutLine2, 11, Dim, 16);
+
+        Spacer(vl, 6);
+        var privacyBtn = BtnGo(content, "隐私政策", 11, Dim, 28);
+        privacyBtn.GetComponent<Button>().onClick.AddListener(() => ShowPrivacyPolicy());
+
+        Spacer(vl, 12);
+    }
+
+    /// <summary>通用二次确认弹窗 — 批次 8 双层描边体系 + 居中固定尺寸对话框</summary>
+    void ShowConfirmDialog(string title, string message, Action onConfirm, Action onCancel)
+    {
+        if (_confirmOvl != null) Destroy(_confirmOvl);
+
+        // 全屏遮罩 panel (模态拦截点击)
+        var panel = ModalPanel("ConfirmOvl", ParasiteTowerColorScheme.UiOverlayBgDense);
+        _confirmOvl = panel;
+        var overlayRT = panel.GetComponent<RectTransform>();
+
+        // ★ 批次8: 双层描边 — SlateMid 锐利 + GlowBorder accent 青发光 + Shadow 右下 2px
         {
-            Txt(content, $"{LocalizationData.T("总游戏次数")}: {metaInfo.metaData.totalGamesPlayed}", 11, Dim, 18);
-            Txt(content, $"{LocalizationData.T("完成度")}: {metaInfo.GetCompletionPercent()}%", 11, Dim, 18);
+            var edgeOl = panel.GetComponent<Outline>();
+            edgeOl.effectColor = ParasiteTowerColorScheme.SlateMid;
+            edgeOl.effectDistance = new Vector2(1, 1);
+            var glowOl = panel.AddComponent<Outline>();
+            glowOl.effectColor = ParasiteTowerColorScheme.GlowBorder;
+            glowOl.effectDistance = new Vector2(2, 2);
+            var sh = panel.AddComponent<Shadow>();
+            sh.effectColor = new Color(0, 0, 0, 0.25f);
+            sh.effectDistance = new Vector2(2, -2);
         }
 
-        Spacer(vl, 10);
+        // ★ 居中固定尺寸对话框容器 — 440×320, 屏幕中心
+        const float dlgW = 440f, dlgH = 320f;
+        var dlgGo = new GameObject("DialogBox", typeof(RectTransform), typeof(Image));
+        dlgGo.transform.SetParent(overlayRT, false);
+        var dlgRT = dlgGo.GetComponent<RectTransform>();
+        dlgRT.anchorMin = new Vector2(0.5f, 0.5f);
+        dlgRT.anchorMax = new Vector2(0.5f, 0.5f);
+        dlgRT.pivot = new Vector2(0.5f, 0.5f);
+        dlgRT.sizeDelta = new Vector2(dlgW, dlgH);
+        dlgRT.anchoredPosition = Vector2.zero;
+        var dlgImg = dlgGo.GetComponent<Image>();
+        dlgImg.color = ParasiteTowerColorScheme.SlateMid;
+        var dlgEdge = dlgGo.AddComponent<Outline>();
+        dlgEdge.effectColor = ParasiteTowerColorScheme.SlateMid;
+        dlgEdge.effectDistance = new Vector2(1, 1);
+        var dlgGlow = dlgGo.AddComponent<Outline>();
+        dlgGlow.effectColor = ParasiteTowerColorScheme.GlowBorder;
+        dlgGlow.effectDistance = new Vector2(2, 2);
+        var dlgSh = dlgGo.AddComponent<Shadow>();
+        dlgSh.effectColor = new Color(0, 0, 0, 0.3f);
+        dlgSh.effectDistance = new Vector2(3, -3);
+
+        // 标题 — 对话框顶部, 左右各 24px padding, 高 40px, 顶距 24px
+        const float padding = 24f, titleH = 40f, titleTop = 24f;
+        var titleGo = Txt(dlgRT, title, 18, ParasiteTowerColorScheme.CriticalRed, 28);
+        var titleTxt = titleGo.GetComponent<Text>();
+        var titleRT = titleGo.GetComponent<RectTransform>();
+        titleRT.anchorMin = new Vector2(0, 1);
+        titleRT.anchorMax = new Vector2(1, 1);
+        titleRT.pivot = new Vector2(0.5f, 0.5f);
+        titleRT.anchoredPosition = Vector2.zero;
+        titleRT.sizeDelta = new Vector2(0, titleH);
+        titleRT.offsetMin = new Vector2(padding, -(titleTop + titleH));
+        titleRT.offsetMax = new Vector2(-padding, -titleTop);
+        titleTxt.alignment = TextAnchor.MiddleCenter;
+        titleTxt.fontStyle = FontStyle.Bold;
+        var titleOl = titleGo.AddComponent<Outline>();
+        titleOl.effectColor = ParasiteTowerColorScheme.GlowDanger;
+        titleOl.effectDistance = new Vector2(1.5f, 1.5f);
+
+        // 正文 — 标题下方 16px, 到底部按钮上方 16px, 左右 padding
+        const float msgTop = titleTop + titleH + 16f;   // 80f
+        const float btnBot = 24f, btnH = 48f, msgBot = btnBot + btnH + 16f;  // 88f
+        var msgGo = Txt(dlgRT, message, 13, ParasiteTowerColorScheme.TextSecondary, 22);
+        var msgTxt = msgGo.GetComponent<Text>();
+        var msgRT = msgGo.GetComponent<RectTransform>();
+        msgRT.anchorMin = new Vector2(0, 0);
+        msgRT.anchorMax = new Vector2(1, 1);
+        msgRT.pivot = new Vector2(0.5f, 0.5f);
+        msgRT.anchoredPosition = Vector2.zero;
+        msgRT.sizeDelta = Vector2.zero;
+        msgRT.offsetMin = new Vector2(padding, msgBot);        // 左下: 右 + 上
+        msgRT.offsetMax = new Vector2(-padding, -msgTop);      // 右上: 左 + 下
+        msgTxt.alignment = TextAnchor.UpperCenter;
+        msgTxt.horizontalOverflow = HorizontalWrapMode.Wrap;
+        msgTxt.verticalOverflow = VerticalWrapMode.Truncate;
+
+        // ★ 确认按钮 — 右下角, 宽 180 × 高 48 (btnH/btnBot 已在正文段声明)
+        const float btnW = 180f;
+        var confirmGo = new GameObject("ConfirmBtn", typeof(RectTransform), typeof(Image), typeof(Button));
+        confirmGo.transform.SetParent(dlgRT, false);
+        var confirmRT = confirmGo.GetComponent<RectTransform>();
+        confirmRT.anchorMin = confirmRT.anchorMax = new Vector2(1, 0);
+        confirmRT.pivot = new Vector2(1, 0);
+        confirmRT.anchoredPosition = new Vector2(-16f, btnBot);
+        confirmRT.sizeDelta = new Vector2(btnW, btnH);
+        var confirmImg = confirmGo.GetComponent<Image>();
+        confirmImg.color = new Color(ParasiteTowerColorScheme.CriticalRed.r, ParasiteTowerColorScheme.CriticalRed.g, ParasiteTowerColorScheme.CriticalRed.b, 0.58f);
+        var confirmEdge = confirmGo.AddComponent<Outline>();
+        confirmEdge.effectColor = ParasiteTowerColorScheme.SlateMid;
+        confirmEdge.effectDistance = new Vector2(1, 1);
+        var confirmGlow = confirmGo.AddComponent<Outline>();
+        confirmGlow.effectColor = ParasiteTowerColorScheme.GlowDanger;
+        confirmGlow.effectDistance = new Vector2(2, 2);
+        var confirmTxt = Txt(confirmGo.transform, "确认", 16, ParasiteTowerColorScheme.TextPrimary, 24).GetComponent<Text>();
+        confirmTxt.alignment = TextAnchor.MiddleCenter;
+        confirmTxt.fontStyle = FontStyle.Bold;
+        var confirmBtn = confirmGo.GetComponent<Button>();
+        confirmBtn.targetGraphic = confirmImg;
+        confirmBtn.onClick.AddListener(() => {
+            Destroy(panel);
+            _confirmOvl = null;
+            onConfirm?.Invoke();
+        });
+
+        // ★ 取消按钮 — 左下角, 同尺寸
+        var cancelGo = new GameObject("CancelBtn", typeof(RectTransform), typeof(Image), typeof(Button));
+        cancelGo.transform.SetParent(dlgRT, false);
+        var cancelRT = cancelGo.GetComponent<RectTransform>();
+        cancelRT.anchorMin = cancelRT.anchorMax = new Vector2(0, 0);
+        cancelRT.pivot = new Vector2(0, 0);
+        cancelRT.anchoredPosition = new Vector2(16f, btnBot);
+        cancelRT.sizeDelta = new Vector2(btnW, btnH);
+        var cancelImg = cancelGo.GetComponent<Image>();
+        cancelImg.color = ParasiteTowerColorScheme.SlateMid;
+        var cancelEdge = cancelGo.AddComponent<Outline>();
+        cancelEdge.effectColor = ParasiteTowerColorScheme.SlateMid;
+        cancelEdge.effectDistance = new Vector2(1, 1);
+        var cancelGlow = cancelGo.AddComponent<Outline>();
+        cancelGlow.effectColor = ParasiteTowerColorScheme.GlowBorder;
+        cancelGlow.effectDistance = new Vector2(2, 2);
+        var cancelTxt = Txt(cancelGo.transform, "取消", 16, ParasiteTowerColorScheme.TextPrimary, 24).GetComponent<Text>();
+        cancelTxt.alignment = TextAnchor.MiddleCenter;
+        var cancelBtn = cancelGo.GetComponent<Button>();
+        cancelBtn.targetGraphic = cancelImg;
+        cancelBtn.onClick.AddListener(() => {
+            Destroy(panel);
+            _confirmOvl = null;
+            onCancel?.Invoke();
+        });
+
+        OpenOverlayAnimated(panel);
     }
 
     public void ShowEchoAltarPanel()
@@ -381,10 +578,10 @@ public partial class CanvasUIManager
         Spacer(content.GetComponent<VerticalLayoutGroup>(), SpaceTiny);
 
         string[][] nodes = {
-            new string[] {"hp", "生命强化", "永久最大生命+5", "100", "pt_altar_hp", "5"},
-            new string[] {"atk", "攻击强化", "永久攻击+1", "100", "pt_altar_atk", "3"},
-            new string[] {"evo_rate", "进化加速", "进化点获取+5%", "200", "pt_altar_evo_rate", "5"},
-            new string[] {"form_slot", "形态扩展", "形态上限+1", "400", "pt_altar_form_slot", "2"},
+            new string[] {"hp", "生命强化", "永久最大生命+5", "220", "pt_altar_hp", "5"},
+            new string[] {"atk", "攻击强化", "永久攻击+1", "200", "pt_altar_atk", "3"},
+            new string[] {"evo_rate", "进化加速", "进化点获取+5%", "380", "pt_altar_evo_rate", "5"},
+            new string[] {"form_slot", "形态扩展", "形态上限+1", "660", "pt_altar_form_slot", "2"},
         };
 
         foreach (var node in nodes)
@@ -462,7 +659,7 @@ public partial class CanvasUIManager
         ShopManager.Instance.GenerateShopItems(GameManager.Instance.CurrentFloor);
 
         if (_itemShopOvl != null) Destroy(_itemShopOvl);
-        var content = BuildOverlayScaffold(ref _itemShopOvl, "ItemShopOvl", "💰 神 秘 商 店", Gold, OvlBg);
+        var content = BuildOverlayScaffold(ref _itemShopOvl, "ItemShopOvl", " 神 秘 商 店", Gold, OvlBg);
 
         var vl = content.GetComponent<VerticalLayoutGroup>();
         Spacer(vl, SpaceSmall);
@@ -786,7 +983,7 @@ public partial class CanvasUIManager
                 Color cellColor;
                 if (current && canClaim) cellColor = new Color(0.20f, 0.12f, 0.30f);
                 else if (claimed) cellColor = new Color(0.08f, 0.10f, 0.12f);
-                else cellColor = new Color(0.05f, 0.04f, 0.07f);
+                else cellColor = ParasiteTowerColorScheme.NearBlack;
 
                 var cell = new GameObject($"Day{i + 1}", typeof(RectTransform), typeof(Image), typeof(Outline), typeof(LayoutElement));
                 cell.transform.SetParent(rowGO.transform, false);
@@ -826,7 +1023,7 @@ public partial class CanvasUIManager
                 iconTxt.alignment = TextAnchor.MiddleCenter;
                 iconTxt.gameObject.AddComponent<LayoutElement>().flexibleHeight = 1;
 
-                var rewardTxt = TxtGo(cellVL.transform, $"{rewards[Mathf.Min(i, rewards.Length - 1)]} ✦", claimed || current ? 16 : 14, claimed || current ? Gold : Dim);
+                var rewardTxt = TxtGo(cellVL.transform, $"{rewards[Mathf.Min(i, rewards.Length - 1)]} ATK", claimed || current ? 16 : 14, claimed || current ? Gold : Dim);
                 rewardTxt.alignment = TextAnchor.MiddleCenter;
                 rewardTxt.fontStyle = current ? FontStyle.Bold : FontStyle.Normal;
                 rewardTxt.gameObject.AddComponent<LayoutElement>().preferredHeight = 24;
@@ -924,7 +1121,7 @@ public partial class CanvasUIManager
         vlg.padding = new RectOffset(12, 12, 12, 12);
         vlg.childForceExpandWidth = true;
 
-        var title = TxtGo(content.transform, "◆ 隐私政策", 18, Gold);
+        var title = TxtGo(content.transform, "隐私政策", 18, Gold);
         title.fontStyle = FontStyle.Bold;
 
         var scrollContent = new GameObject("ScrollContent", typeof(RectTransform), typeof(VerticalLayoutGroup));
@@ -1117,9 +1314,11 @@ public partial class CanvasUIManager
         taTxt.color = Cyan;
         taTxt.alignment = TextAnchor.UpperLeft;
         taTxt.text = exportData;
+        taTxt.horizontalOverflow = HorizontalWrapMode.Wrap;
+        taTxt.verticalOverflow = VerticalWrapMode.Truncate;
 
         var taImg = textArea.AddComponent<Image>();
-        taImg.color = new Color(0.04f, 0.03f, 0.06f);
+        taImg.color = ParasiteTowerColorScheme.NearBlack;
 
         var btn = BtnGo(content.transform, "关闭", 13, Dim, 40);
         btn.GetComponent<Button>().onClick.AddListener(() => Destroy(exportOvl));
@@ -1194,7 +1393,7 @@ public partial class CanvasUIManager
         inputRT.sizeDelta = new Vector2(0, 120);
         inputGo.AddComponent<LayoutElement>().preferredHeight = 120;
         var inputImg = inputGo.GetComponent<Image>();
-        inputImg.color = new Color(0.04f, 0.03f, 0.06f);
+        inputImg.color = ParasiteTowerColorScheme.NearBlack;
 
         var inputText = new GameObject("InputText", typeof(RectTransform), typeof(Text));
         inputText.transform.SetParent(inputGo.transform, false);
@@ -1246,14 +1445,19 @@ public partial class CanvasUIManager
 
     void ShowMessage(string msg)
     {
-        var msgGo = new GameObject("Message", typeof(RectTransform), typeof(Image), typeof(Text));
+        // ★ 同一个 GameObject 不能同时挂 Image 和 Text (Graphic 带 DisallowMultipleComponent),
+        //   文字必须放到子节点, 否则 GetComponent<Text>() 为 null
+        var msgGo = new GameObject("Message", typeof(RectTransform), typeof(Image));
         msgGo.transform.SetParent(_root, false);
         var msgRT = msgGo.GetComponent<RectTransform>();
         msgRT.anchorMin = new Vector2(0.3f, 0.45f);
         msgRT.anchorMax = new Vector2(0.7f, 0.55f);
         msgGo.GetComponent<Image>().color = new Color(0.1f, 0.08f, 0.16f);
-        
-        var txt = msgGo.GetComponent<Text>();
+
+        var txtGo = new GameObject("T", typeof(RectTransform));
+        txtGo.transform.SetParent(msgGo.transform, false);
+        Stretch(txtGo);
+        var txt = txtGo.AddComponent<Text>();
         txt.font = F();
         txt.fontSize = 14;
         txt.color = Cyan;
@@ -1320,7 +1524,7 @@ public partial class CanvasUIManager
 
     void ShowResetConfirm(string title, string message, System.Action onConfirm)
     {
-        var bg = Panel("ResetConfirmBG", Mask70);
+        var bg = ModalPanel("ResetConfirmBG", Mask70);
         var box = new GameObject("ResetConfirmBox", typeof(RectTransform), typeof(Image));
         box.transform.SetParent(bg.transform, false);
         var rt = box.GetComponent<RectTransform>();
@@ -1358,33 +1562,9 @@ public partial class CanvasUIManager
 
     void RebuildAllForLanguage()
     {
-        // Destroy all overlay panels so they rebuild with new language
-        if (_setOvl != null) { Destroy(_setOvl); _setOvl = null; }
-        if (_recOvl != null) { Destroy(_recOvl); _recOvl = null; }
-        if (_bestOvl != null) { Destroy(_bestOvl); _bestOvl = null; _bestPanelBuilt = false; }
-        if (_achOvl != null) { Destroy(_achOvl); _achOvl = null; _achPanelBuilt = false; }
-        if (_shopOvl != null) { Destroy(_shopOvl); _shopOvl = null; _shopPanelBuilt = false; }
-        if (_rankOvl != null) { Destroy(_rankOvl); _rankOvl = null; _rankBuilt = false; }
-        if (_pollSkillOvl != null) { Destroy(_pollSkillOvl); _pollSkillOvl = null; _pollSkillBuilt = false; }
-        if (_bondOvl != null) { Destroy(_bondOvl); _bondOvl = null; }
-        if (_anchorOvl != null) { Destroy(_anchorOvl); _anchorOvl = null; }
-        if (_buildOvl != null) { Destroy(_buildOvl); _buildOvl = null; }
-        if (_menuOvl != null) { Destroy(_menuOvl); _menuOvl = null; }
-
-        // Rebuild main menu if on home screen
-        if (_menuPanel != null)
-        {
-            Destroy(_menuPanel);
-            _menuPanel = null;
-            if (_avatarBtn != null) { Destroy(_avatarBtn); _avatarBtn = null; }
-            _menuSyncTime = 0;
-            BuildMenu();
-            SA(_menuPanel, true);
-            if (_avatarBtn) _avatarBtn.transform.SetAsLastSibling();
-        }
-
-        // Reopen settings
-        ShowSettingsPanel();
+        // ★ 语言切换 = 全量重建 (Canvas 销毁 → 下帧 Init 重build → Sync 恢复当前屏)
+        //   旧实现只销毁 overlay 弹窗 + 主菜单, 登录页/探索/战斗/结局页切换后仍旧语言
+        RebuildForLanguage();
     }
 
     void ExitGame()
@@ -1394,7 +1574,7 @@ public partial class CanvasUIManager
 
     void ShowExitConfirmDialog()
     {
-        var bgPanel = Panel("ExitConfirmBG", Mask70);
+        var bgPanel = ModalPanel("ExitConfirmBG", Mask70);
         
         var confirmPanel = new GameObject("ExitConfirmPanel", typeof(RectTransform), typeof(Image));
         confirmPanel.transform.SetParent(bgPanel.transform, false);
@@ -1436,7 +1616,7 @@ public partial class CanvasUIManager
                 SA(_menuOvl, false);
                 CompleteGameSystem.Instance?.ReturnToMenu();
             }
-            catch (System.Exception ex) { Debug.LogError($"[ExitSave] {ex}"); }
+            catch (System.Exception ex) { LogHelper.Error($"[ExitSave] {ex}"); }
         });
 
         var noSaveBtn = BtnGo(btnRow.transform, "不保存", 13, SoftRed, 42);
@@ -1450,7 +1630,7 @@ public partial class CanvasUIManager
                 _menuSyncTime = 0;
                 CompleteGameSystem.Instance?.ReturnToMenu();
             }
-            catch (System.Exception ex) { Debug.LogError($"[ExitNoSave] {ex}"); }
+            catch (System.Exception ex) { LogHelper.Error($"[ExitNoSave] {ex}"); }
         });
         
         var cancelBtn = BtnGo(btnRow.transform, "取消", 13, Dim, 42);
@@ -1463,7 +1643,7 @@ public partial class CanvasUIManager
 
     public void ShowFleeConfirm(int fleeCost)
     {
-        var bgPanel = Panel("FleeConfirmBG", Mask70);
+        var bgPanel = ModalPanel("FleeConfirmBG", Mask70);
 
         var confirmPanel = new GameObject("FleeConfirmPanel", typeof(RectTransform), typeof(Image));
         confirmPanel.transform.SetParent(bgPanel.transform, false);
@@ -1497,7 +1677,7 @@ public partial class CanvasUIManager
         if (willDie)
         {
             Spacer(vl, 5);
-            var warnTxt = Txt(confirmPanel.transform, "⚠ 当前HP不足，逃跑将直接死亡！", 14, LightRed, 22);
+            var warnTxt = Txt(confirmPanel.transform, "当前HP不足，逃跑将直接死亡！", 14, LightRed, 22);
             warnTxt.GetComponent<Text>().fontStyle = FontStyle.Bold;
             warnTxt.GetComponent<Text>().alignment = TextAnchor.MiddleCenter;
         }
@@ -1548,7 +1728,7 @@ public partial class CanvasUIManager
 
     public void ShowFormReplaceDialog(string newFormId, string newFormName, List<string> replaceableForms, List<int> replaceableIndices, Action<int> onSelect)
     {
-        var bgPanel = Panel("FormReplaceBG", new Color(0, 0, 0, 0.85f));
+        var bgPanel = ModalPanel("FormReplaceBG", new Color(0, 0, 0, 0.85f));
         
         var confirmPanel = new GameObject("FormReplacePanel", typeof(RectTransform), typeof(Image));
         confirmPanel.transform.SetParent(bgPanel.transform, false);
@@ -1573,14 +1753,14 @@ public partial class CanvasUIManager
         // 新形态信息
         var newInfo = new GameObject("NewFormInfo", typeof(RectTransform), typeof(Image));
         newInfo.transform.SetParent(vl.transform, false);
-        newInfo.GetComponent<Image>().color = new Color(0.05f, 0.12f, 0.15f);
+        newInfo.GetComponent<Image>().color = ParasiteTowerColorScheme.GlowAccent;
         var niLE = newInfo.AddComponent<LayoutElement>();
         niLE.preferredHeight = 60;
         var niVL = newInfo.AddComponent<VerticalLayoutGroup>();
         niVL.padding = new RectOffset(12, 12, 8, 8);
         niVL.childAlignment = TextAnchor.MiddleCenter;
         
-        Txt(newInfo.transform, $"★ 新形态：{newFormName}", 15, new Color(0f, 1f, 0.816f), 22);
+        Txt(newInfo.transform, $"新形态：{newFormName}", 15, new Color(0f, 1f, 0.816f), 22);
         Txt(newInfo.transform, "选择一个形态槽位进行覆盖", 12, Dim, 18);
         
         // 可替换形态列表
@@ -1607,7 +1787,7 @@ public partial class CanvasUIManager
             cardHL.childAlignment = TextAnchor.MiddleCenter;
             
             // 图标区域
-            var iconGo = Txt(card.transform, "◎", 24, new Color(0.95f, 0.9f, 0.8f), 32);
+            var iconGo = Txt(card.transform, "巨", 24, new Color(0.95f, 0.9f, 0.8f), 32);
             iconGo.GetComponent<RectTransform>().sizeDelta = new Vector2(40, 40);
             
             // 信息区域

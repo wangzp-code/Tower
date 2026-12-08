@@ -1,0 +1,5 @@
+{
+  "endpoint": "",
+  "enabled": true,
+  "_comment": "endpoint 填接收端地址即随包开启上报（如 http://10.0.2.2:8787/analytics 模拟器访问本机）；留空 = 纯本地模式。运行时可用 AnalyticsEndpointConfig.SetEndpoint() 热切换（优先级更高）。"
+}

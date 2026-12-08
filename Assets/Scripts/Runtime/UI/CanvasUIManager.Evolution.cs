@@ -17,7 +17,7 @@ public partial class CanvasUIManager
 
     void BuildEvolutionOverlay()
     {
-        var content = BuildOverlayScaffold(ref _evoOvl, "EvoOvl", "⚡ 进化树", Gold, OvlBg, "bg_evolution");
+        var content = BuildOverlayScaffold(ref _evoOvl, "EvoOvl", "进化树", Gold, OvlBg, "bg_evolution");
         var listGo = new GameObject("EvoList", typeof(RectTransform), typeof(VerticalLayoutGroup));
         listGo.transform.SetParent(content, false);
         var lg = listGo.GetComponent<VerticalLayoutGroup>();
@@ -169,7 +169,7 @@ public partial class CanvasUIManager
         // 底部提示
         if (gs.EvolutionLevel >= tree.Count)
         {
-            Txt(_evoList, "✨ 所有进化已解锁！", 14, new Color(0.9f, 0.7f, 0.3f), 28);
+            Txt(_evoList, "所有进化已解锁！", 14, new Color(0.9f, 0.7f, 0.3f), 28);
         }
         else
         {

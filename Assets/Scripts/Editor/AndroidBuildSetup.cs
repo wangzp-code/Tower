@@ -43,7 +43,7 @@ public class AndroidBuildSetup : EditorWindow
     private void ConfigurePlayerSettings()
     {
         // Set product name
-        PlayerSettings.productName = "你也是我";
+        PlayerSettings.productName = "血肉拼装塔";
 
         // Set bundle identifier
         PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.Android, "com.parasitetower.game");

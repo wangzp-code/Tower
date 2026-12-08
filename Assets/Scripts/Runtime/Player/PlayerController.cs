@@ -26,7 +26,8 @@ public class PlayerController : MonoBehaviour
 
     private void Update()
     {
-        if (GameManager.Instance.IsPlaying())
+        // ★ null 保护 — 场景加载错序时 PlayerController 可能比 GameManager 先跑 Update
+        if (GameManager.Instance?.IsPlaying() == true)
         {
             HandleInput();
             HandleMovement();

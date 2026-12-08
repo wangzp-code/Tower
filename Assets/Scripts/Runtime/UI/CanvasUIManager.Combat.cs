@@ -38,7 +38,7 @@ public partial class CanvasUIManager
         { "hunter", ("猎手", new Color(1f, 0.4f, 0.2f)) },
         { "tank", ("坦克", new Color(0.3f, 0.7f, 0.9f)) },
         { "swift", ("迅捷", new Color(0.3f, 0.9f, 0.3f)) },
-        { "toxic", ("毒系", new Color(0.6f, 0.3f, 0.9f)) },
+        { "toxic", ("毒系", new Color(0.28f, 0.68f, 0.38f)) },
         { "sentinel", ("哨兵", new Color(0.9f, 0.8f, 0.3f)) },
         { "parasite", ("寄生", new Color(0.2f, 0.9f, 0.8f)) },
     };
@@ -155,7 +155,7 @@ public partial class CanvasUIManager
         Color accentCol = Color.HSVToRGB(hueShift, 0.65f, 0.95f);
 
         var cardImg = card.GetComponent<Image>();
-        cardImg.color = new Color(0.04f, 0.03f, 0.08f, 0.95f);
+        cardImg.color = ParasiteTowerColorScheme.UiCardBg;
         cardImg.raycastTarget = false;
 
         var cardOl = card.GetComponent<Outline>();
@@ -263,7 +263,7 @@ public partial class CanvasUIManager
         descText.color = new Color(0.88f, 0.9f, 0.95f);
         descText.alignment = TextAnchor.UpperLeft;
         descText.horizontalOverflow = HorizontalWrapMode.Wrap;
-        descText.verticalOverflow = VerticalWrapMode.Overflow;
+        descText.verticalOverflow = VerticalWrapMode.Truncate;
         descText.lineSpacing = 1.15f;
         descText.raycastTarget = false;
         var descLE = descGo.AddComponent<LayoutElement>();
@@ -332,79 +332,70 @@ public partial class CanvasUIManager
         _combatPanel = Panel("Combat", ParasiteTowerColorScheme.CombatPanelBg);
         var rt = _combatPanel.GetComponent<RectTransform>();
 
+        // ★ 批次8: 双层描边 — SlateMid 锐利 + GlowBorder accent 青发光 + Shadow 右下 2px
+        {
+            var edgeOl = _combatPanel.GetComponent<Outline>();
+            edgeOl.effectColor = ParasiteTowerColorScheme.SlateMid;
+            edgeOl.effectDistance = new Vector2(1, 1);
+            var glowOl = _combatPanel.AddComponent<Outline>();
+            glowOl.effectColor = ParasiteTowerColorScheme.GlowBorder;
+            glowOl.effectDistance = new Vector2(2, 2);
+            var sh = _combatPanel.AddComponent<Shadow>();
+            sh.effectColor = new Color(0, 0, 0, 0.25f);
+            sh.effectDistance = new Vector2(2, -2);
+        }
+
         // ParasiteBackground Shader 动态生物膜背景 (完整替换静态网格)
-        var bgShaderGo = new GameObject("BgShaderOverlay", typeof(RectTransform), typeof(Image));
-        bgShaderGo.transform.SetParent(rt, false);
-        var bgShaderRT = bgShaderGo.GetComponent<RectTransform>();
-        bgShaderRT.anchorMin = Vector2.zero; bgShaderRT.anchorMax = Vector2.one;
-        bgShaderRT.offsetMin = Vector2.zero; bgShaderRT.offsetMax = Vector2.zero;
-        _cBgShaderOverlay = bgShaderGo.GetComponent<Image>();
-        _cBgShaderOverlay.sprite = WhiteSprite;
-        _cBgShaderOverlay.color = new Color(1, 1, 1, 1f);  // Shader 输出完全不透明
+        _cBgShaderOverlay = BuildImg(rt, "BgShaderOverlay", new Color(1, 1, 1, 1f),
+            Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
         _cBgShaderOverlay.raycastTarget = false;
         // Material 延迟到 SyncCombat 里按楼层主题创建
 
-        // 渐变覆盖层 (调低 alpha, 让 Shader 动态背景透出)
-        var gradientGo = new GameObject("Gradient", typeof(RectTransform), typeof(Image));
-        gradientGo.transform.SetParent(rt, false);
-        var gradientRT = gradientGo.GetComponent<RectTransform>();
-        gradientRT.anchorMin = Vector2.zero; gradientRT.anchorMax = Vector2.one;
-        gradientRT.offsetMin = Vector2.zero; gradientRT.offsetMax = Vector2.zero;
-        var gradientImg = gradientGo.GetComponent<Image>();
-        gradientImg.color = new Color(0.02f, 0.015f, 0.045f, 0.30f);  // 更淡, 不遮 Shader 细节
+        // 渐变覆盖层 (暗中性, 让 Shader 动态背景透出)
+        var gradientImg = BuildImg(rt, "Gradient", ParasiteTowerColorScheme.NearBlack,
+            Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
 
-        // 添加角落装饰光效 (增强氛围)
-        AddCornerLight(rt, new Vector2(0, 1), new Color(0.12f, 0.22f, 0.35f), 0.1f);
-        AddCornerLight(rt, new Vector2(1, 1), new Color(0.22f, 0.10f, 0.32f), 0.08f);
+        // ★ 全局氛围层: 电影感径向暗角 — 中心不遮挡, 四周渐暗 (战斗页同步探索页)
+        var combatVig = BuildImg(rt, "Vignette", Color.white,
+            Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
+        combatVig.sprite = VignetteSprite;
+        combatVig.raycastTarget = false;
+
+        // 角落装饰光效 (统一青绿 accent)
+        AddCornerLight(rt, new Vector2(0, 1), new Color(0.10f, 0.78f, 0.62f), 0.08f);
+        AddCornerLight(rt, new Vector2(1, 1), new Color(0.10f, 0.78f, 0.62f), 0.08f);
 
         // 污染渐晕叠层 — 径向渐变（边缘紫色、中心透明）
-        var pollVigGo = new GameObject("PollVignette", typeof(RectTransform), typeof(Image));
-        pollVigGo.transform.SetParent(rt, false);
-        var pollVigRT = pollVigGo.GetComponent<RectTransform>();
-        pollVigRT.anchorMin = Vector2.zero; pollVigRT.anchorMax = Vector2.one;
-        pollVigRT.offsetMin = Vector2.zero; pollVigRT.offsetMax = Vector2.zero;
-        _cPollVignette = pollVigGo.GetComponent<Image>();
+        _cPollVignette = BuildImg(rt, "PollVignette", Color.clear,
+            Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
         _cPollVignette.sprite = CreateRadialGradientSprite(256, 0.35f);
-        _cPollVignette.color = Color.clear;
         _cPollVignette.raycastTarget = false;
 
         // 污染脉冲层 — 径向渐变边缘脉冲
-        var pollPulseGo = new GameObject("PollPulse", typeof(RectTransform), typeof(Image));
-        pollPulseGo.transform.SetParent(rt, false);
-        var pollPulseRT = pollPulseGo.GetComponent<RectTransform>();
-        pollPulseRT.anchorMin = Vector2.zero; pollPulseRT.anchorMax = Vector2.one;
-        pollPulseRT.offsetMin = Vector2.zero; pollPulseRT.offsetMax = Vector2.zero;
-        _cPollPulse = pollPulseGo.GetComponent<Image>();
+        _cPollPulse = BuildImg(rt, "PollPulse", Color.clear,
+            Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
         _cPollPulse.sprite = CreateRadialGradientSprite(256, 0.3f);
-        _cPollPulse.color = Color.clear;
         _cPollPulse.raycastTarget = false;
 
         // 污染干扰线层 — 高污染时的崩坏效果
-        var pollScanGo = new GameObject("PollScanlines", typeof(RectTransform), typeof(Image));
-        pollScanGo.transform.SetParent(rt, false);
-        var pollScanRT = pollScanGo.GetComponent<RectTransform>();
-        pollScanRT.anchorMin = Vector2.zero; pollScanRT.anchorMax = Vector2.one;
-        pollScanRT.offsetMin = Vector2.zero; pollScanRT.offsetMax = Vector2.zero;
-        _cPollScanlines = pollScanGo.GetComponent<Image>();
+        _cPollScanlines = BuildImg(rt, "PollScanlines", Color.clear,
+            Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
         _cPollScanlines.sprite = CreateScanlineSprite();
-        _cPollScanlines.color = Color.clear;
         _cPollScanlines.raycastTarget = false;
 
         // === Top: Enemy name + description (top 6%) ===
-        var topGo = new GameObject("Top", typeof(RectTransform), typeof(Image));
-        topGo.transform.SetParent(rt, false);
-        topGo.GetComponent<Image>().color = new Color(0.10f,0.06f,0.16f,0.95f);
-        var topRT = topGo.GetComponent<RectTransform>();
-        topRT.anchorMin = new Vector2(0, 0.90f);
-        topRT.anchorMax = new Vector2(1, 1);
-        topRT.offsetMin = Vector2.zero; topRT.offsetMax = Vector2.zero;
+        var topGo = BuildImg(rt, "Top", new Color(0.08f, 0.09f, 0.13f, 0.95f),
+            new Vector2(0, 0.90f), new Vector2(1, 1), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
+        var topRT = topGo.rectTransform;
+        // ★ 精品化: 顶部栏渐变底 — 告别平涂色块
+        {
+            var topImg = topGo.GetComponent<Image>();
+            if (PanelSprite != null) { topImg.sprite = PanelSprite; topImg.type = Image.Type.Sliced; }
+        }
 
-        var topSep = new GameObject("TopSep", typeof(RectTransform), typeof(Image));
-        topSep.transform.SetParent(topRT, false);
-        var topSepRT = topSep.GetComponent<RectTransform>();
-        topSepRT.anchorMin = new Vector2(0.05f, 0); topSepRT.anchorMax = new Vector2(0.95f, 0);
-        topSepRT.offsetMin = Vector2.zero; topSepRT.offsetMax = new Vector2(0, 2);
-        topSep.GetComponent<Image>().color = new Color(0f, 1f, 0.816f, 0.18f);
+        BuildImg(topRT, "TopSep", new Color(0.10f, 0.78f, 0.62f, 0.22f),
+            new Vector2(0.05f, 0), new Vector2(0.95f, 0), new Vector2(0.5f, 0),
+            new Vector2(0, 2), Vector2.zero);
 
         _cEnemyTitle = TxtAnchored(topRT, "", 26, Bright, new Vector2(0,0.42f), new Vector2(1,1), 12, 12);
         _cEnemyTitle.alignment = TextAnchor.MiddleCenter;
@@ -412,30 +403,32 @@ public partial class CanvasUIManager
         _cEnemyDesc = TxtAnchored(topRT, "", 14, Dim, new Vector2(0,0), new Vector2(1,0.4f), 15, 15);
         _cEnemyDesc.alignment = TextAnchor.MiddleCenter;
 
-        // === VS Cards area (middle 34%) ===
-        var cardsGo = new GameObject("Cards", typeof(RectTransform), typeof(Image));
-        cardsGo.transform.SetParent(rt, false);
-        cardsGo.GetComponent<Image>().color = new Color(0.07f,0.06f,0.12f,0.6f);
-        var cardsRT = cardsGo.GetComponent<RectTransform>();
-        cardsRT.anchorMin = new Vector2(0, 0.54f);
-        cardsRT.anchorMax = new Vector2(1, 0.90f);
-        cardsRT.offsetMin = new Vector2(8, 4); cardsRT.offsetMax = new Vector2(-8, -4);
+        // === VS Cards area (middle 36.5%) ===
+        var cardsGo = BuildImg(rt, "Cards", ParasiteTowerColorScheme.UiCardBg,
+            new Vector2(0, 0.535f), new Vector2(1, 0.90f), new Vector2(0.5f, 0.5f),
+            new Vector2(-16, -8), Vector2.zero);
+        var cardsRT = cardsGo.rectTransform;
 
-        // -- Player card (left 48%) --
+        // -- Player card (left 48%) -- 暗中性 slate + 青绿 accent
         var pcGo = new GameObject("PCard", typeof(RectTransform), typeof(Image), typeof(Outline));
         pcGo.transform.SetParent(cardsRT, false);
         _cPCardBg = pcGo.GetComponent<Image>();
-        _cPCardBg.color = new Color(0.06f, 0.16f, 0.18f, 0.95f);
+        _cPCardBg.color = ParasiteTowerColorScheme.NearBlack;
         
         var pcOutline = pcGo.GetComponent<Outline>();
-        pcOutline.effectColor = new Color(0f, 0.9f, 0.75f, 0.7f);
-        pcOutline.effectDistance = new Vector2(2, 2);
+        pcOutline.effectColor = new Color(0.10f, 0.78f, 0.62f, 0.28f);
+        pcOutline.effectDistance = new Vector2(1, 1);
         _cPCardOutline = pcOutline;
         
         var pcRT = pcGo.GetComponent<RectTransform>();
         pcRT.anchorMin = new Vector2(0, 0); pcRT.anchorMax = new Vector2(0.46f, 1);
         pcRT.offsetMin = new Vector2(8, 8); pcRT.offsetMax = new Vector2(-4, -8);
-        
+
+        // ★ 精品化: 渐变卡底 (顶部受光) + 羽化投影, 替代平涂+硬描边的廉价感
+        ApplyGradientPanel(_cPCardBg);
+        AddCardShadow(pcGo, 0.45f, -4f, 14f);
+        AddTopSheen(pcGo, 0.09f);
+
         var possessBarGo = new GameObject("PossessBar", typeof(RectTransform), typeof(Image));
         possessBarGo.transform.SetParent(pcRT, false);
         var possessBarRT = possessBarGo.GetComponent<RectTransform>();
@@ -444,11 +437,11 @@ public partial class CanvasUIManager
         possessBarRT.offsetMin = Vector2.zero;
         possessBarRT.offsetMax = Vector2.zero;
         var possessBarImg = possessBarGo.GetComponent<Image>();
-        possessBarImg.color = new Color(0f, 0.4f, 0.35f, 0.9f);
+        possessBarImg.color = new Color(0.10f, 0.78f, 0.62f, 0.28f);
         possessBarImg.raycastTarget = false;
         _cPossessBadge = possessBarGo;
         
-        var possessBarTxt = TxtAnchored(possessBarRT, "🧬 寄主", 11, new Color(0f, 1f, 0.816f), new Vector2(0,0), new Vector2(1,1), 6, 0);
+        var possessBarTxt = TxtAnchored(possessBarRT, "宿主", 11, new Color(0.3f, 0.95f, 0.78f), new Vector2(0,0), new Vector2(1,1), 6, 0);
         possessBarTxt.alignment = TextAnchor.MiddleLeft;
         possessBarTxt.fontStyle = FontStyle.Bold;
         possessBarTxt.raycastTarget = false;
@@ -463,30 +456,37 @@ public partial class CanvasUIManager
         possessRingRT.offsetMin = Vector2.zero;
         possessRingRT.offsetMax = Vector2.zero;
         var possessRingImg = _cPossessRing.GetComponent<Image>();
-        possessRingImg.color = new Color(0f, 1f, 0.816f, 0.4f);
-        possessRingImg.sprite = CreateRadialGradientSprite(128, 0.75f);
+        // ★ 降低 PossessRing alpha — 之前 0.40 太抢眼, 和图标青色叠加变成一片
+        possessRingImg.color = new Color(0.15f, 0.85f, 0.72f, 0.22f);
+        possessRingImg.sprite = CreateRadialGradientSprite(128, 0.72f);
         possessRingImg.raycastTarget = false;
         _cPossessRing.SetActive(false);
         
-        _cPName = TxtAnchored(pcRT, "", 15, Bright, new Vector2(0,0.38f), new Vector2(1,0.5f), 4, 4);
+        _cPName = TxtAnchored(pcRT, "", 17, Bright, new Vector2(0,0.36f), new Vector2(1,0.47f), 4, 4);
         _cPName.alignment = TextAnchor.MiddleCenter;
-        _cPHpFill = BarAnchored(pcRT, new Color(0,0.85f,0.45f), new Vector2(0.08f,0.28f), new Vector2(0.92f,0.38f), out _cPHpTxt);
-        _cPStat = TxtAnchored(pcRT, "", 12, Bright, new Vector2(0,0.18f), new Vector2(1,0.28f), 4, 4);
+        // ★ 加强名字描边 — 宿主名字在 icon+PossessRing 上面, 需要更强对比
+        { var o = _cPName.GetComponent<UnityEngine.UI.Outline>(); if (o != null) { o.effectColor = new Color(0,0,0,1); o.effectDistance = new Vector2(1.5f, -1.5f); } }
+        _cPHpFill = BarAnchored(pcRT, new Color(0.10f, 0.78f, 0.62f), new Vector2(0.08f,0.28f), new Vector2(0.92f,0.38f), out _cPHpTxt);
+        _cPStat = TxtAnchored(pcRT, "", 16, Bright, new Vector2(0,0.18f), new Vector2(1,0.28f), 4, 4);
         _cPStat.alignment = TextAnchor.MiddleCenter;
+        // ★ 细描边 (1px) 比粗描边锐利 — 四向 1.5px 描边在小字号上是发虚主因
+        { var o = _cPStat.GetComponent<UnityEngine.UI.Outline>(); o.effectColor = new Color(0,0,0,1); o.effectDistance = new Vector2(1, -1); }
+        _cPStat.resizeTextForBestFit = false;
         _cPTypeTags = TxtAnchored(pcRT, "", 10, Bright, new Vector2(0,0.12f), new Vector2(1,0.18f), 4, 4);
         _cPTypeTags.alignment = TextAnchor.MiddleCenter;
         _cPTypeTags.supportRichText = true;
         
-        var pTraitBtnGo = new GameObject("PTraitBtn", typeof(RectTransform), typeof(Image), typeof(Button), typeof(Outline));
+        var pTraitBtnGo = new GameObject("PTraitBtn", typeof(RectTransform), typeof(Image));
         pTraitBtnGo.transform.SetParent(pcRT, false);
+        pTraitBtnGo.AddComponent<Button>();
         var pTraitBtnRT = pTraitBtnGo.GetComponent<RectTransform>();
         pTraitBtnRT.anchorMin = new Vector2(0, 0);
         pTraitBtnRT.anchorMax = new Vector2(1, 0.12f);
         pTraitBtnRT.offsetMin = new Vector2(4, 2);
         pTraitBtnRT.offsetMax = new Vector2(-4, -2);
-        pTraitBtnGo.GetComponent<Image>().color = new Color(0.1f, 0.2f, 0.22f, 0.85f);
-        var pTraitOL = pTraitBtnGo.GetComponent<Outline>();
-        pTraitOL.effectColor = new Color(0f, 1f, 0.816f, 0.35f);
+        pTraitBtnGo.GetComponent<Image>().color = new Color(0.10f, 0.12f, 0.18f, 0.85f);
+        var pTraitOL = pTraitBtnGo.AddComponent<Outline>();
+        pTraitOL.effectColor = new Color(0.10f, 0.78f, 0.62f, 0.35f);
         pTraitOL.effectDistance = new Vector2(1, 1);
         pTraitBtnGo.GetComponent<Button>().targetGraphic = pTraitBtnGo.GetComponent<Image>();
         pTraitBtnGo.GetComponent<Button>().onClick.AddListener(() => ShowHostTraitInfo());
@@ -507,18 +507,18 @@ public partial class CanvasUIManager
         vsRT.anchorMin = new Vector2(0.47f, 0.45f); vsRT.anchorMax = new Vector2(0.53f, 0.55f);
         vsRT.offsetMin = Vector2.zero; vsRT.offsetMax = Vector2.zero;
         
-        // VS背景
+        // VS背景 — 暗中性 slate, 无独立颜色派系
         var vsImg = vsGo.GetComponent<Image>();
-        vsImg.color = new Color(0.12f, 0.06f, 0.18f, 0.75f);
+        vsImg.color = new Color(0.09f, 0.10f, 0.16f, 0.75f);
         
         // VS阴影
         var vsShadow = vsGo.GetComponent<Shadow>();
-        vsShadow.effectColor = new Color(0, 0, 0, 0.3f);
+        vsShadow.effectColor = new Color(0, 0, 0, 0.35f);
         vsShadow.effectDistance = new Vector2(2, -2);
         
-        // VS边框发光效果
+        // VS边框发光 — 用 accent 青 (不是红!)
         var vsOutline = vsGo.GetComponent<Outline>();
-        vsOutline.effectColor = new Color(0.8f, 0.3f, 0.2f, 0.4f);
+        vsOutline.effectColor = new Color(0.10f, 0.78f, 0.62f, 0.45f);
         vsOutline.effectDistance = new Vector2(2, 2);
         
         // VS文字
@@ -528,56 +528,66 @@ public partial class CanvasUIManager
         vsTxtRT.anchorMin = Vector2.zero; vsTxtRT.anchorMax = Vector2.one;
         vsTxtRT.offsetMin = Vector2.zero; vsTxtRT.offsetMax = Vector2.zero;
         var vsT = vsTxt.GetComponent<Text>();
-        vsT.font = F(); vsT.text = "VS"; vsT.fontSize = 26; vsT.color = new Color(0.9f, 0.5f, 0.4f);
+        vsT.font = F(); vsT.text = "V"; vsT.fontSize = 32; vsT.color = new Color(0.10f, 0.78f, 0.62f);
         vsT.alignment = TextAnchor.MiddleCenter;
         vsT.fontStyle = FontStyle.Bold;
         vsT.raycastTarget = false;
         
         // VS文字发光 (更清晰的描边)
         var vsTxtOutline = vsTxt.GetComponent<Outline>();
-        vsTxtOutline.effectColor = new Color(0.8f, 0.2f, 0.15f, 0.9f);
-        vsTxtOutline.effectDistance = new Vector2(1.5f, 1.5f);
+        vsTxtOutline.effectColor = new Color(0.10f, 0.78f, 0.62f, 0.5f);
+        vsTxtOutline.effectDistance = new Vector2(1, 1);
         
         // 添加Shadow增加立体感
         var vsTxtShadow = vsTxt.AddComponent<Shadow>();
         vsTxtShadow.effectColor = Mask80;
         vsTxtShadow.effectDistance = new Vector2(1, -1);
 
-        // -- Enemy card (right 48%) --
+        // -- Enemy card (right 48%) -- 暗中性 slate + 红橙警告 accent (语义区分)
         var ecGo = new GameObject("ECard", typeof(RectTransform), typeof(Image), typeof(Outline), typeof(Shadow));
         ecGo.transform.SetParent(cardsRT, false);
-        ecGo.GetComponent<Image>().color = new Color(0.14f, 0.05f, 0.10f, 0.95f);
+        ecGo.GetComponent<Image>().color = ParasiteTowerColorScheme.NearBlack;
         
         var ecOutline = ecGo.GetComponent<Outline>();
-        ecOutline.effectColor = new Color(1f, 0.3f, 0.5f, 0.8f);
-        ecOutline.effectDistance = new Vector2(2, 2);
+        ecOutline.effectColor = new Color(0.88f, 0.18f, 0.22f, 0.28f);
+        ecOutline.effectDistance = new Vector2(1, 1);
         _cECardOutline = ecOutline;
         
         var ecRT = ecGo.GetComponent<RectTransform>();
         ecRT.anchorMin = new Vector2(0.54f, 0); ecRT.anchorMax = new Vector2(1, 1);
         ecRT.offsetMin = new Vector2(4, 8); ecRT.offsetMax = new Vector2(-8, -8);
 
-        TxtAnchored(ecRT, "👹 怪物", 11, new Color(0.95f, 0.25f, 0.45f), new Vector2(0,0.88f), new Vector2(1,1), 6, 0);
+        // ★ 精品化: 同宿主侧 — 渐变卡底 + 羽化投影 + 顶部受光
+        ApplyGradientPanel(ecGo.GetComponent<Image>());
+        AddCardShadow(ecGo, 0.45f, -4f, 14f);
+        AddTopSheen(ecGo, 0.09f);
+
+        TxtAnchored(ecRT, "怪物", 11, new Color(0.85f, 0.25f, 0.35f), new Vector2(0,0.88f), new Vector2(1,1), 6, 0);
         _cEIcon = ImgAnchored(ecRT, new Vector2(0.15f,0.5f), new Vector2(0.85f,0.88f));
         _cEName = TxtAnchored(ecRT, "", 15, Gold, new Vector2(0,0.38f), new Vector2(1,0.5f), 4, 4);
         _cEName.alignment = TextAnchor.MiddleCenter;
-        _cEHpFill = BarAnchored(ecRT, new Color(0.9f,0.15f,0.15f), new Vector2(0.08f,0.28f), new Vector2(0.92f,0.38f), out _cEHpTxt, enemy: true);
-        _cEStat = TxtAnchored(ecRT, "", 12, new Color(1,0.6f,0.6f), new Vector2(0,0.18f), new Vector2(1,0.28f), 4, 4);
+        _cEHpFill = BarAnchored(ecRT, new Color(0.88f, 0.18f, 0.22f), new Vector2(0.08f,0.28f), new Vector2(0.92f,0.38f), out _cEHpTxt, enemy: true);
+        _cEStat = TxtAnchored(ecRT, "", 16, new Color(1,0.6f,0.6f), new Vector2(0,0.18f), new Vector2(1,0.28f), 4, 4);
+        // ★ 细描边 (1px) — 同宿主侧
+        { var o = _cEStat.GetComponent<UnityEngine.UI.Outline>(); o.effectColor = new Color(0,0,0,1); o.effectDistance = new Vector2(1, -1); }
+        _cEStat.resizeTextForBestFit = false;
         _cEStat.alignment = TextAnchor.MiddleCenter;
         _cETypeTags = TxtAnchored(ecRT, "", 10, Bright, new Vector2(0,0.12f), new Vector2(1,0.18f), 4, 4);
         _cETypeTags.alignment = TextAnchor.MiddleCenter;
         _cETypeTags.supportRichText = true;
         
-        var traitBtnGo = new GameObject("TraitBtn", typeof(RectTransform), typeof(Image), typeof(Button), typeof(Outline));
+        var traitBtnGo = new GameObject("TraitBtn", typeof(RectTransform), typeof(Image));
         traitBtnGo.transform.SetParent(ecRT, false);
+        traitBtnGo.AddComponent<Button>();
+        traitBtnGo.AddComponent<Outline>();
         var traitBtnRT = traitBtnGo.GetComponent<RectTransform>();
         traitBtnRT.anchorMin = new Vector2(0, 0);
         traitBtnRT.anchorMax = new Vector2(1, 0.12f);
         traitBtnRT.offsetMin = new Vector2(4, 2);
         traitBtnRT.offsetMax = new Vector2(-4, -2);
-        traitBtnGo.GetComponent<Image>().color = new Color(0.25f, 0.15f, 0.32f, 0.85f);
+        traitBtnGo.GetComponent<Image>().color = new Color(0.10f, 0.12f, 0.18f, 0.85f);
         var traitOL = traitBtnGo.GetComponent<Outline>();
-        traitOL.effectColor = new Color(0.95f, 0.3f, 0.6f, 0.35f);
+        traitOL.effectColor = new Color(0.85f, 0.25f, 0.35f, 0.35f);
         traitOL.effectDistance = new Vector2(1, 1);
         var traitBtn = traitBtnGo.GetComponent<Button>();
 
@@ -591,7 +601,7 @@ public partial class CanvasUIManager
 
         var btnImage = traitBtnGo.GetComponent<Image>();
         Color normalColor = btnImage.color;
-        Color hoverColor = new Color(0.3f, 0.18f, 0.45f, 0.95f);
+        Color hoverColor = new Color(0.14f, 0.16f, 0.24f, 0.95f);
         var eventTrigger = traitBtnGo.AddComponent<EventTrigger>();
 
         var enterEvent = new EventTrigger.Entry();
@@ -611,23 +621,23 @@ public partial class CanvasUIManager
         var cardsSep = new GameObject("CardsSep", typeof(RectTransform), typeof(Image));
         cardsSep.transform.SetParent(rt, false);
         var cardsSepRT = cardsSep.GetComponent<RectTransform>();
-        cardsSepRT.anchorMin = new Vector2(0.03f, 0.489f); cardsSepRT.anchorMax = new Vector2(0.97f, 0.491f);
+        cardsSepRT.anchorMin = new Vector2(0.03f, 0.533f); cardsSepRT.anchorMax = new Vector2(0.97f, 0.535f);
         cardsSepRT.offsetMin = Vector2.zero; cardsSepRT.offsetMax = Vector2.zero;
-        cardsSep.GetComponent<Image>().color = new Color(0f, 1f, 0.816f, 0.12f);
+        cardsSep.GetComponent<Image>().color = new Color(0.10f, 0.78f, 0.62f, 0.12f);
 
         var possGo = new GameObject("PossBar", typeof(RectTransform), typeof(Image), typeof(Outline));
         possGo.transform.SetParent(rt, false);
-        possGo.GetComponent<Image>().color = new Color(0.08f,0.06f,0.15f,0.92f);
-        possGo.GetComponent<Outline>().effectColor = new Color(0.5f,0.25f,0.8f,0.2f);
+        possGo.GetComponent<Image>().color = new Color(0.08f, 0.09f, 0.13f, 0.92f);
+        possGo.GetComponent<Outline>().effectColor = new Color(0.10f, 0.78f, 0.62f, 0.25f);
         possGo.GetComponent<Outline>().effectDistance = new Vector2(1,1);
         var possRT = possGo.GetComponent<RectTransform>();
-        possRT.anchorMin = new Vector2(0, 0.485f);
-        possRT.anchorMax = new Vector2(1, 0.545f);
+        possRT.anchorMin = new Vector2(0, 0.475f);
+        possRT.anchorMax = new Vector2(1, 0.535f);
         possRT.offsetMin = new Vector2(12, 3); possRT.offsetMax = new Vector2(-12, -3);
 
-        _cRate = TxtAnchored(possRT, "", 22, Purp, new Vector2(0,0), new Vector2(0.14f,1), 4, 0);
+        _cRate = TxtAnchored(possRT, "", 22, Bright, new Vector2(0,0), new Vector2(0.14f,1), 4, 0);
         _cRate.alignment = TextAnchor.MiddleCenter;
-        _cPossLabel = TxtAnchored(possRT, "附身成功率", 14, Dim, new Vector2(0.14f,0), new Vector2(0.32f,1), 0, 4);
+        _cPossLabel = TxtAnchored(possRT, "附身成功率", 14, new Color(0.75f, 0.8f, 0.9f), new Vector2(0.14f,0), new Vector2(0.32f,1), 0, 4);
         _cPossLabel.alignment = TextAnchor.MiddleLeft;
         
         var possBgGo = new GameObject("PossBarBg", typeof(RectTransform), typeof(Image));
@@ -646,7 +656,7 @@ public partial class CanvasUIManager
         possFillRT.offsetMin = new Vector2(2, 2);
         possFillRT.offsetMax = new Vector2(-2, -2);
         _cPossFill = possFillGo.GetComponent<Image>();
-        _cPossFill.color = new Color(0.7f, 0.3f, 1f);
+        _cPossFill.color = new Color(0.10f, 0.78f, 0.62f);
         _cPossFill.type = Image.Type.Filled;
         _cPossFill.fillMethod = Image.FillMethod.Horizontal;
         _cPossFill.fillOrigin = (int)Image.OriginHorizontal.Left;
@@ -657,13 +667,14 @@ public partial class CanvasUIManager
         var logGo = new GameObject("Log", typeof(RectTransform), typeof(Image), typeof(Outline));
         logGo.transform.SetParent(rt, false);
         _cLogPanel = logGo.GetComponent<Image>();
-        _cLogPanel.color = new Color(0.05f, 0.04f, 0.09f, 0.85f);
+        _cLogPanel.color = ParasiteTowerColorScheme.CombatPanelBg;
         var logOL = logGo.GetComponent<Outline>();
-        logOL.effectColor = new Color(0.85f, 0.65f, 0.2f, 0.22f);
+        logOL.effectColor = new Color(0.10f, 0.78f, 0.62f, 0.22f);
         logOL.effectDistance = new Vector2(1, 1);
         var logRT = logGo.GetComponent<RectTransform>();
-        logRT.anchorMin = new Vector2(0, 0.34f);
-        logRT.anchorMax = new Vector2(1, 0.485f);
+        // 下移底部腾出空间给 SkillBar + BtmHud + 按钮行 + 身体槽
+        logRT.anchorMin = new Vector2(0, 0.287f);
+        logRT.anchorMax = new Vector2(1, 0.475f);
         logRT.offsetMin = new Vector2(8, 4); logRT.offsetMax = new Vector2(-8, -4);
 
         var logAccent = new GameObject("LogAccent", typeof(RectTransform), typeof(Image));
@@ -671,9 +682,9 @@ public partial class CanvasUIManager
         var laRT = logAccent.GetComponent<RectTransform>();
         laRT.anchorMin = Vector2.zero; laRT.anchorMax = new Vector2(0, 1);
         laRT.offsetMin = Vector2.zero; laRT.offsetMax = new Vector2(4, 0);
-        logAccent.GetComponent<Image>().color = new Color(0.85f, 0.65f, 0.2f, 0.4f);
+        logAccent.GetComponent<Image>().color = new Color(0.10f, 0.78f, 0.62f, 0.45f);
 
-        var logHeader = TxtAnchored(logRT, "◈ 战斗记录", 10, new Color(0.85f, 0.65f, 0.2f, 0.75f),
+        var logHeader = TxtAnchored(logRT, "战斗记录", 10, new Color(0.10f, 0.78f, 0.62f, 0.85f),
             new Vector2(0, 0.92f), new Vector2(1, 1), 8, 6);
         logHeader.alignment = TextAnchor.MiddleLeft;
         logHeader.fontStyle = FontStyle.Bold;
@@ -722,24 +733,26 @@ public partial class CanvasUIManager
         textRT.offsetMax = Vector2.zero;
 
         _cMsg = textGO.GetComponent<Text>();
-        _cMsg.font = F(); _cMsg.fontSize = 14; _cMsg.color = new Color(0.8f, 0.75f, 0.9f);
+        _cMsg.font = F(); _cMsg.fontSize = 14; _cMsg.color = new Color(0.88f, 0.90f, 0.95f);
         _cMsg.alignment = TextAnchor.UpperLeft;
         _cMsg.fontStyle = FontStyle.Normal;
         _cMsg.lineSpacing = 1.5f;
         _cMsg.raycastTarget = false;
-        _cMsg.verticalOverflow = VerticalWrapMode.Overflow;
+        _cMsg.supportRichText = true;   // ★ 战斗反馈富文本: 暴击红字/闪避蓝字/吸血绿字 (套装效果可视化)
+        _cMsg.verticalOverflow = VerticalWrapMode.Truncate;
         _cMsg.horizontalOverflow = HorizontalWrapMode.Wrap;
         var logShadow = textGO.GetComponent<Shadow>();
         logShadow.effectColor = new Color(0, 0, 0, 0.45f);
         logShadow.effectDistance = new Vector2(1, -1);
 
-        // === Bottom HUD bar (3%) ===
+        // === Bottom HUD bar (just below SkillBar, just above Log Panel) ===
         _cBtmHudGo = new GameObject("BtmHud", typeof(RectTransform), typeof(Image));
         _cBtmHudGo.transform.SetParent(rt, false);
-        _cBtmHudGo.GetComponent<Image>().color = new Color(0.05f,0.05f,0.08f,0.92f);
+        _cBtmHudGo.GetComponent<Image>().color = new Color(0.10f, 0.10f, 0.18f, 0.40f);
         var hudRT = _cBtmHudGo.GetComponent<RectTransform>();
-        hudRT.anchorMin = new Vector2(0, 0.28f);
-        hudRT.anchorMax = new Vector2(1, 0.31f);
+        // 紧接 Log Panel 底部 (0.287), 紧贴 SkillBar 顶部 (0.267)
+        hudRT.anchorMin = new Vector2(0, 0.267f);
+        hudRT.anchorMax = new Vector2(1, 0.287f);
         hudRT.offsetMin = Vector2.zero; hudRT.offsetMax = Vector2.zero;
 
         var hudSepLine = new GameObject("HudSep", typeof(RectTransform), typeof(Image));
@@ -752,12 +765,13 @@ public partial class CanvasUIManager
         _cBtmHud = TxtAnchored(hudRT, "", 10, Bright, new Vector2(0,0), new Vector2(1,1), 10, 10);
         _cBtmHud.alignment = TextAnchor.MiddleLeft;
 
-        // === Active skill bar (3%) ===
+        // === Active skill bar (below BtmHud, above action buttons) ===
         var skillBar = new GameObject("SkillBar", typeof(RectTransform), typeof(HorizontalLayoutGroup));
         skillBar.transform.SetParent(rt, false);
         var sbRT = skillBar.GetComponent<RectTransform>();
-        sbRT.anchorMin = new Vector2(0, 0.31f);
-        sbRT.anchorMax = new Vector2(1, 0.34f);
+        // 紧接 BtmHud 底部 (0.267), 紧贴按钮区顶部 (0.25)
+        sbRT.anchorMin = new Vector2(0, 0.25f);
+        sbRT.anchorMax = new Vector2(1, 0.267f);
         sbRT.offsetMin = new Vector2(6, 0);
         sbRT.offsetMax = new Vector2(-6, 0);
         var sbHL = skillBar.GetComponent<HorizontalLayoutGroup>();
@@ -770,8 +784,8 @@ public partial class CanvasUIManager
             var sb = BtnGo(skillBar.transform, "", 10, ParasiteTowerColorScheme.TextPrimary, 0);
             var sbBtnRT = sb.GetComponent<RectTransform>();
             sbBtnRT.sizeDelta = new Vector2(0, 0);
-            sb.GetComponent<Image>().color = new Color(0.06f, 0.10f, 0.14f, 0.92f);
-            sb.AddComponent<Outline>().effectColor = new Color(0f, 1f, 0.816f, 0.3f);
+            sb.GetComponent<Image>().color = ParasiteTowerColorScheme.NearBlack;
+            sb.AddComponent<Outline>().effectColor = new Color(0.10f, 0.78f, 0.62f, 0.3f);
             _skillBarBtns[si] = sb.GetComponent<Button>();
             _skillBarBtns[si].onClick.AddListener(() => CompleteGameSystem.Instance?.UseActiveSkill(idx));
             var sbVL = AddVL(sb, 1, 1);
@@ -785,33 +799,36 @@ public partial class CanvasUIManager
 
         // Corruption skill quick-access button
         {
-            var csb = BtnGo(skillBar.transform, "☢ 污染技能", 10, new Color(0.85f, 0.55f, 0.2f), 0);
+            var csb = BtnGo(skillBar.transform, "污染技能", 10, new Color(0.85f, 0.25f, 0.35f), 0);
             var csbRT = csb.GetComponent<RectTransform>();
             csbRT.sizeDelta = new Vector2(0, 0);
-            csb.GetComponent<Image>().color = new Color(0.10f, 0.07f, 0.05f, 0.92f);
-            csb.AddComponent<Outline>().effectColor = new Color(0.85f, 0.45f, 0.15f, 0.3f);
+            csb.GetComponent<Image>().color = new Color(0.10f, 0.07f, 0.10f, 0.92f);
+            csb.AddComponent<Outline>().effectColor = new Color(0.85f, 0.25f, 0.35f, 0.3f);
             csb.GetComponent<Button>().onClick.AddListener(() => ShowCorruptionSkillSelector());
         }
 
-        // === Action area (22%) ===
-        // Separator: HUD → Actions
+        // === Action area — 5 按钮一行, 在 HUD 上方 ===
+        // Separator: HUD 和按钮之间的分隔线
         var combatActSep = new GameObject("CombatActSep", typeof(RectTransform), typeof(Image));
         combatActSep.transform.SetParent(rt, false);
         var combatActSepRT = combatActSep.GetComponent<RectTransform>();
-        combatActSepRT.anchorMin = new Vector2(0.03f, 0.298f); combatActSepRT.anchorMax = new Vector2(0.97f, 0.30f);
+        // HUD anchoredY=42, totalH=136 → HUD 顶=178 from canvas bottom
+        // separator 紧贴 HUD 顶之上: 178~184
+        combatActSepRT.anchorMin = new Vector2(0.03f, 0.185f); combatActSepRT.anchorMax = new Vector2(0.97f, 0.191f);
         combatActSepRT.offsetMin = Vector2.zero; combatActSepRT.offsetMax = Vector2.zero;
-        combatActSep.GetComponent<Image>().color = new Color(0f, 1f, 0.816f, 0.08f);
+        combatActSep.GetComponent<Image>().color = new Color(0.10f, 0.78f, 0.62f, 0.12f);
 
         var actGo = new GameObject("Actions", typeof(RectTransform), typeof(Image), typeof(Outline));
         actGo.transform.SetParent(rt, false);
-        actGo.GetComponent<Image>().color = new Color(0.05f,0.04f,0.09f,0.96f);
+        actGo.GetComponent<Image>().color = new Color(0.10f, 0.10f, 0.18f, 0.42f);
         actGo.GetComponent<Image>().raycastTarget = false;
         var actOL = actGo.GetComponent<Outline>();
-        actOL.effectColor = new Color(0f, 1f, 0.816f, 0.12f);
+        actOL.effectColor = new Color(0.10f, 0.78f, 0.62f, 0.12f);
         actOL.effectDistance = new Vector2(1, 1);
         var actRT = actGo.GetComponent<RectTransform>();
-        actRT.anchorMin = new Vector2(0, 0.08f);
-        actRT.anchorMax = new Vector2(1, 0.30f);
+        // 按钮区在 HUD 上方 6px gap: 底=184 → 0.192; 顶保持 0.25=240 (skillBar 不动)
+        actRT.anchorMin = new Vector2(0, 0.192f);
+        actRT.anchorMax = new Vector2(1, 0.25f);
         actRT.offsetMin = Vector2.zero;
         actRT.offsetMax = Vector2.zero;
 
@@ -822,7 +839,7 @@ public partial class CanvasUIManager
         tiBGRoot.anchorMin = Vector2.zero; tiBGRoot.anchorMax = Vector2.one;
         tiBGRoot.offsetMin = Vector2.zero; tiBGRoot.offsetMax = Vector2.zero;
         var tiBGImg = _traitInfoOvl.GetComponent<Image>();
-        tiBGImg.color = new Color(0.01f, 0.01f, 0.02f, 0.92f);
+        tiBGImg.color = ParasiteTowerColorScheme.UiOverlayBgDense;
         tiBGImg.raycastTarget = true;
         var tiCG = _traitInfoOvl.GetComponent<CanvasGroup>();
         tiCG.alpha = 0f;
@@ -830,18 +847,18 @@ public partial class CanvasUIManager
         _traitInfoCG = tiCG;
         _traitInfoOvl.SetActive(false);
 
-        // Panel container
+        // Panel container — 从顶部往下展开, 半屏足够展示 1-5 张 trait 卡片
         var tiPanel = new GameObject("TraitPanel", typeof(RectTransform), typeof(Image), typeof(Outline), typeof(Shadow));
         tiPanel.transform.SetParent(_root, false);
         var tiPRT = tiPanel.GetComponent<RectTransform>();
-        tiPRT.anchorMin = new Vector2(0.06f, 0.08f);
-        tiPRT.anchorMax = new Vector2(0.94f, 0.92f);
+        tiPRT.anchorMin = new Vector2(0.18f, 0.52f);
+        tiPRT.anchorMax = new Vector2(0.82f, 0.92f);
         tiPRT.offsetMin = Vector2.zero; tiPRT.offsetMax = Vector2.zero;
         var tiPanelImg = tiPanel.GetComponent<Image>();
-        tiPanelImg.color = new Color(0.025f, 0.02f, 0.06f, 0.985f);
+        tiPanelImg.color = ParasiteTowerColorScheme.NearBlack;
         tiPanelImg.raycastTarget = false;
         var tiOl = tiPanel.GetComponent<Outline>();
-        tiOl.effectColor = new Color(0f, 1f, 0.816f, 0.55f);
+        tiOl.effectColor = new Color(0.10f, 0.78f, 0.62f, 0.55f);
         tiOl.effectDistance = new Vector2(3, 4);
         var tiShadow = tiPanel.GetComponent<Shadow>();
         tiShadow.effectColor = new Color(0, 0, 0, 0.8f);
@@ -880,7 +897,7 @@ public partial class CanvasUIManager
         tiTopGradRT.offsetMax = new Vector2(-8, -3);
         var tiTopGradImg = tiTopGrad.GetComponent<Image>();
         tiTopGradImg.sprite = CreateRadialGradientSprite(128, 0.05f);
-        tiTopGradImg.color = new Color(0f, 1f, 0.816f, 0.18f);
+        tiTopGradImg.color = new Color(0.10f, 0.78f, 0.62f, 0.18f);
         tiTopGradImg.raycastTarget = false;
 
         // Inner border
@@ -892,7 +909,7 @@ public partial class CanvasUIManager
         tiInner.GetComponent<Image>().color = new Color(0, 0, 0, 0);
         tiInner.GetComponent<Image>().raycastTarget = false;
         var tiInnerOl = tiInner.GetComponent<Outline>();
-        tiInnerOl.effectColor = new Color(0f, 1f, 0.816f, 0.18f);
+        tiInnerOl.effectColor = new Color(0.10f, 0.78f, 0.62f, 0.18f);
         tiInnerOl.effectDistance = new Vector2(1, 1);
 
         var tiPanelCG = tiPanel.AddComponent<CanvasGroup>();
@@ -912,7 +929,7 @@ public partial class CanvasUIManager
         var tiTopBar = new GameObject("TopBar", typeof(RectTransform), typeof(Image));
         tiTopBar.transform.SetParent(tiVL.transform, false);
         var tiTopBarImg = tiTopBar.GetComponent<Image>();
-        tiTopBarImg.color = new Color(0f, 1f, 0.816f, 0.85f);
+        tiTopBarImg.color = new Color(0.10f, 0.78f, 0.62f, 0.85f);
         tiTopBarImg.raycastTarget = false;
         tiTopBar.AddComponent<LayoutElement>().preferredHeight = 4;
 
@@ -938,7 +955,7 @@ public partial class CanvasUIManager
         tiUnderRT.pivot = new Vector2(0.5f, 1);
         tiUnderRT.offsetMin = new Vector2(0, -1);
         tiUnderRT.offsetMax = new Vector2(0, -1);
-        tiUnderline.GetComponent<Image>().color = new Color(0f, 1f, 0.816f, 0.35f);
+        tiUnderline.GetComponent<Image>().color = new Color(0.10f, 0.78f, 0.62f, 0.35f);
         tiUnderline.GetComponent<Image>().raycastTarget = false;
         tiUnderline.AddComponent<LayoutElement>().preferredHeight = 2;
 
@@ -952,7 +969,7 @@ public partial class CanvasUIManager
         tiCCRT.anchorMax = new Vector2(1, 1);
         tiCCRT.offsetMin = Vector2.zero; tiCCRT.offsetMax = Vector2.zero;
         var tiCCLE = _traitCardContainer.AddComponent<LayoutElement>();
-        tiCCLE.flexibleHeight = 1;
+        tiCCLE.flexibleHeight = 0.2f;
         tiCCLE.minHeight = 0;
 
         Spacer(tiVL, 16);
@@ -976,10 +993,15 @@ public partial class CanvasUIManager
 
         _traitInfoOvl.SetActive(false);
 
-        // Action buttons layout - using anchor-based positioning
-        // Attack | Possess | Ultimate (top row), Defend | Flee (bottom row)
-        
-        _cAtkBtn = CreateCombatButton(actGo.transform, "攻击", ParasiteTowerColorScheme.CriticalRed, 0.03f, 0.52f, 0.33f, 0.92f);
+        // Action buttons — 5 按钮一行等分 (按钮容器 anchor 0.14→0.27, 内部垂直方向 15%→95%)
+        // 水平 5 等分: padding=0.015, 每格宽=(1-2*0.015)/5=0.194
+        const float btnPad = 0.015f;
+        const float btnW = (1f - 2f * btnPad) / 5f;  // ≈0.194
+        const float btnTop = 0.08f;    // 按钮顶部留出间距
+        const float btnBot = 0.88f;    // 按钮底部留出间距
+
+        _cAtkBtn = CreateCombatButton(actGo.transform, "攻击", ParasiteTowerColorScheme.CriticalRed,
+            btnPad + 0 * btnW, btnTop, btnPad + 1 * btnW, btnBot);
         var atkLabel = _cAtkBtn.GetComponentInChildren<Text>();
         var atkHold = _cAtkBtn.gameObject.AddComponent<HoldButton>();
         atkHold.onTrigger = () => CompleteGameSystem.Instance?.PlayerAttack();
@@ -988,21 +1010,25 @@ public partial class CanvasUIManager
         atkHold.onStart = () => { atkLabel.text = "自动攻击"; };
         atkHold.onEnd = () => { atkLabel.text = "攻击"; };
 
-        _cPossBtn = CreateCombatButton(actGo.transform, "附身", ParasiteTowerColorScheme.AbyssPurple, 0.35f, 0.52f, 0.62f, 0.92f, () => ShowPossessPanel());
+        _cPossBtn = CreateCombatButton(actGo.transform, "附身", ParasiteTowerColorScheme.HealthGreen,
+            btnPad + 1 * btnW, btnTop, btnPad + 2 * btnW, btnBot, () => ShowPossessPanel());
 
-        _cUltBtn = CreateCombatButton(actGo.transform, "终极技", ParasiteTowerColorScheme.AccentGold, 0.68f, 0.52f, 0.97f, 0.92f, () => CompleteGameSystem.Instance?.UseUltimate());
+        _cUltBtn = CreateCombatButton(actGo.transform, "终极技", ParasiteTowerColorScheme.MidGray,
+            btnPad + 2 * btnW, btnTop, btnPad + 3 * btnW, btnBot, () => CompleteGameSystem.Instance?.UseUltimate());
         _cUltLabel = _cUltBtn.GetComponentInChildren<Text>();
 
-        _cDefBtn = CreateCombatButton(actGo.transform, "防御", ParasiteTowerColorScheme.InfoBlue, 0.03f, 0.15f, 0.33f, 0.48f, () => CompleteGameSystem.Instance?.PlayerDefend());
+        _cDefBtn = CreateCombatButton(actGo.transform, "防御", ParasiteTowerColorScheme.MidGray,
+            btnPad + 3 * btnW, btnTop, btnPad + 4 * btnW, btnBot, () => CompleteGameSystem.Instance?.PlayerDefend());
 
-        _cFleeBtn = CreateCombatButton(actGo.transform, "逃跑", ParasiteTowerColorScheme.TextSecondary, 0.35f, 0.15f, 0.62f, 0.48f, () => CompleteGameSystem.Instance?.PlayerFlee());
+        _cFleeBtn = CreateCombatButton(actGo.transform, "逃跑", ParasiteTowerColorScheme.MidGray,
+            btnPad + 4 * btnW, btnTop, btnPad + 5 * btnW, btnBot, () => CompleteGameSystem.Instance?.PlayerFlee());
 
-        // Form switch row at very bottom
+        // Form switch row at very bottom (让出空间给身体槽, 缩小到 4.2%)
         var fr = new GameObject("Forms", typeof(RectTransform), typeof(HorizontalLayoutGroup));
         fr.transform.SetParent(rt, false);
         var frRT = fr.GetComponent<RectTransform>();
         frRT.anchorMin = new Vector2(0, 0);
-        frRT.anchorMax = new Vector2(1, 0.05f);
+        frRT.anchorMax = new Vector2(1, 0.042f);
         frRT.offsetMin = new Vector2(8, 0);
         frRT.offsetMax = new Vector2(-8, 0);
         var frHL = fr.GetComponent<HorizontalLayoutGroup>();
@@ -1016,9 +1042,9 @@ public partial class CanvasUIManager
         _cHostBar = new GameObject("HostBar", typeof(RectTransform), typeof(Image), typeof(Outline));
         _cHostBar.transform.SetParent(rt, false);
         _cHostBar.GetComponent<Image>().color = new Color(0.08f, 0.10f, 0.14f, 0.95f);
+        // ★ 关掉 Outline — 渲染抖动导致文字模糊 (和 NavBar 问题一样)
         var hostOL = _cHostBar.GetComponent<Outline>();
-        hostOL.effectColor = new Color(0f, 1f, 0.816f, 0.35f);
-        hostOL.effectDistance = new Vector2(1, 1);
+        hostOL.enabled = false;
         var hostRT = _cHostBar.GetComponent<RectTransform>();
         hostRT.anchorMin = new Vector2(0, 0.86f);
         hostRT.anchorMax = new Vector2(1, 0.90f);
@@ -1031,8 +1057,9 @@ public partial class CanvasUIManager
         _cHostTraits = TxtAnchored(hostRT, "", 11, new Color(0.85f, 0.75f, 1f), new Vector2(0.38f, 0), new Vector2(0.84f, 1), 4, 0);
         _cHostTraits.alignment = TextAnchor.MiddleLeft;
 
-        var hostInfoBtn = new GameObject("HostInfoBtn", typeof(RectTransform), typeof(Image), typeof(Button));
+        var hostInfoBtn = new GameObject("HostInfoBtn", typeof(RectTransform), typeof(Image));
         hostInfoBtn.transform.SetParent(hostRT, false);
+        hostInfoBtn.AddComponent<Button>();
         var hiBtnRT = hostInfoBtn.GetComponent<RectTransform>();
         hiBtnRT.anchorMin = new Vector2(0.85f, 0.1f);
         hiBtnRT.anchorMax = new Vector2(0.99f, 0.9f);
@@ -1050,6 +1077,40 @@ public partial class CanvasUIManager
 
     IEnumerator AnimateCombatEntrance()
     {
+        // 整个战斗面板 alpha 0→1 + scale 0.92→1.00, 0.35s ease-out
+        var canvasGroup = _combatPanel.GetComponent<CanvasGroup>();
+        bool addedCG = false;
+        if (canvasGroup == null)
+        {
+            canvasGroup = _combatPanel.AddComponent<CanvasGroup>();
+            addedCG = true;
+        }
+        var rt = _combatPanel.GetComponent<RectTransform>();
+        canvasGroup.alpha = 0f;
+        rt.localScale = new Vector3(0.92f, 0.92f, 1f);
+
+        float dur = 0.35f;
+        float t = 0;
+        while (t < dur)
+        {
+            t += Time.unscaledDeltaTime;
+            float p = t / dur;
+            // ease-out cubic
+            float e = 1f - Mathf.Pow(1f - p, 3f);
+            canvasGroup.alpha = Mathf.Lerp(0f, 1f, e);
+            rt.localScale = new Vector3(
+                Mathf.Lerp(0.92f, 1.0f, e),
+                Mathf.Lerp(0.92f, 1.0f, e),
+                1f);
+            yield return null;
+        }
+        canvasGroup.alpha = 1f;
+        rt.localScale = Vector3.one;
+        // 保留 CanvasGroup (后续可能还有 fade 需求), 但不让它拦截 raycast
+        canvasGroup.blocksRaycasts = true;
+        canvasGroup.interactable = true;
+
+        // VS 标志 pulse (原逻辑保留)
         if (_cVsRT != null)
             yield return UIAnimationSystem.ScalePulse(_cVsRT, 1.15f, 0.35f);
     }
@@ -1058,6 +1119,32 @@ public partial class CanvasUIManager
     {
         if (_cLogPanel != null)
             StartCoroutine(UIAnimationSystem.Flash(_cLogPanel, new Color(0.85f, 0.65f, 0.2f, 0.35f), 0.18f));
+        // 战斗日志文字青绿发光脉冲 — 让玩家注意到新条目
+        if (_cMsg != null)
+            StartCoroutine(LogTextGlowPulse());
+    }
+
+    System.Collections.IEnumerator LogTextGlowPulse()
+    {
+        var shadow = _cMsg.GetComponent<UnityEngine.UI.Shadow>();
+        if (shadow == null) yield break;
+        Color orig = shadow.effectColor;
+        Color glow = ParasiteTowerColorScheme.TextBrightGlow;  // accent 青
+        float dur = 0.35f;
+        float t = 0;
+        while (t < dur)
+        {
+            t += Time.deltaTime;
+            float p = t / dur;
+            // sin 半波 0→1→0
+            float impulse = Mathf.Sin(p * Mathf.PI);
+            var c = Color.Lerp(orig, glow, impulse * 0.8f);
+            shadow.effectColor = c;
+            shadow.effectDistance = Vector2.Lerp(new Vector2(1, -1), new Vector2(2.5f, 2.5f), impulse);
+            yield return null;
+        }
+        shadow.effectColor = orig;
+        shadow.effectDistance = new Vector2(1, -1);
     }
 
     Sprite CreateSimpleSprite(Color color, int width, int height)

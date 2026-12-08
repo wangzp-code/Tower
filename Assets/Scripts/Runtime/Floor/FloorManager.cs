@@ -148,7 +148,7 @@ public class FloorManager : SingletonBase<FloorManager>
         var player = GameManager.Instance.Player;
         int damage = Mathf.RoundToInt(player.maxHp * 0.1f);
         player.hp = Mathf.Max(1, player.hp - damage);
-        player.pollution = Mathf.Min(100f, player.pollution + 5f);
+        PollutionSystem.Instance?.GainPollution(5f);
         EventBus.Emit(EventTypes.EventTriggered, $"触发了陷阱！受到 {damage} 点伤害！");
         EventBus.Emit(EventTypes.PlayerStatsChanged);
     }
@@ -175,7 +175,7 @@ public class FloorManager : SingletonBase<FloorManager>
                 EventBus.Emit(EventTypes.EventTriggered, $"神秘力量治愈了你！恢复了 {healAmount} 点生命值！");
                 break;
             case 1:
-                player.pollution = Mathf.Min(100f, player.pollution + 8f);
+                PollutionSystem.Instance?.GainPollution(8f);
                 player.evolutionPoints += 15;
                 EventBus.Emit(EventTypes.EventTriggered, "神秘力量污染了你！污染增加并获得 EP。 ");
                 break;

@@ -58,7 +58,7 @@ public class BuildSettingsConfig : EditorWindow
 
     private void SetPlayerSettings()
     {
-        PlayerSettings.productName = "你也是我";
+        PlayerSettings.productName = "血肉拼装塔";
         PlayerSettings.companyName = "GameDev Studio";
         PlayerSettings.applicationIdentifier = "com.parasitetower.game";
 

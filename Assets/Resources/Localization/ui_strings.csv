@@ -1,0 +1,3675 @@
+# zh,en
+"
+ 通关额外+100残响","
+ +100 Echoes for clearing the run"
+  无激活共鸣 (切换形态触发),  No active Resonance (switch Forms to trigger)
+  无遗产 (替换形态后获得),  No Legacy (gained after replacing Form)
+  连续使用同一形态3回合提升,  Increases after using the same Form for 3 turns in a row
+ (我), (Me)
+" <b>培养舱档案</b>
+"," <b>Incubation Pod File</b>
+"
+" <b>声波记录片段</b>
+"," <b>Sonic Recording Fragment</b>
+"
+" <b>感染日志 #47-D</b>
+"," <b>Infection Log #47-D</b>
+"
+" <b>掉落的 ID 卡</b>
+"," <b>Dropped ID Card</b>
+"
+" <b>无人机内部存储器</b>
+"," <b>Drone Internal Storage</b>
+"
+" <b>脱落的皮肤里夹着纸条</b>
+"," <b>A Note Wrapped in Shed Skin</b>
+"
+" <b>蛛网包裹物</b>
+"," <b>Web-Wrapped Object</b>
+"
+" <b>蜂毒注射日志</b>
+"," <b>Venom Injection Log</b>
+"
+ <color=#ff006e>你离失控更近了一步，但力量也更接近极限！</color>, <color=#ff006e>You are one step closer to losing control — and closer to the limit of power!</color>
+ <color=#ff6666>力量正在失控边缘爆发！</color>, <color=#ff6666>Your power is erupting at the edge of control!</color>
+ <color=#ffaa00>污染正在侵蚀你，也在强化你...</color>, <color=#ffaa00>Pollution is eroding you — and empowering you...</color>
+ Legacy 已献祭, Legacy sacrificed
+ [遗产共鸣!], [Legacy Resonance!]
+ · 深层, · Deep Layer
+ · 终域, · Final Domain
+ · 裂变, · Fission
+ 下次攻击伤害x2!, Next attack deals x2 damage!
+ 临时护盾! 3回合受伤-50%, Temp Shield! Damage taken -50% for 3 turns
+ 发现物品, Item discovered
+ 回滚至锚点, Roll back to Anchor
+ 完全闪避! 2回合免疫伤害, Perfect Dodge! Immune to damage for 2 turns
+ 完美格挡! 下次受击反弹100%, Perfect Block! Reflect 100% of the next hit taken
+ 审判: 从弱到强击杀可获得额外EP!, Judgment: Kill from weakest to strongest for bonus EP!
+ 审判签名, Judgment Signature
+ 宿主未解锁, Host not unlocked
+ 已吞噬, Devoured
+ 已耗尽!, Depleted!
+ 幻影召唤! 分身承受下1次伤害, Phantom Call! A clone absorbs the next hit
+ 形态卡组构筑, Form Deck Building
+ 形态已献祭, Form sacrificed
+ 心灵震慑! 敌攻击-30%, Mind Shock! Enemy ATK -30%
+ 必杀之心! 下次攻击必定暴击x2, Killer Instinct! Next attack is a guaranteed x2 crit
+ 未解锁, Not unlocked
+ 死亡拒绝! 本场死亡时复活, Death Refusal! Revive upon death this run
+ 毒素释放! 敌人每回合-8%HP, Toxin Release! Enemy loses 8% HP per turn
+ 永久激活!, Permanently activated!
+ 污染爆发, Pollution Burst
+ 猎杀令, Bounty Hunt
+ 献祭 Legacy, Sacrifice Legacy
+ 献祭 Legacy → 污染-30%, Sacrifice Legacy → Pollution -30%
+ 献祭当前形态, Sacrifice current Form
+ 献祭锚点, Sacrifice Anchor
+ 玩法定位, Playstyle
+ 生命汲取! 回复, Life Drain! Restore 
+ 电弧释放! , Arc Discharge! 
+ 碎片已满，自动分解 +15EP," Fragments full, auto-decomposed +15 EP"
+ 神 秘 商 店, M Y S T E R Y   S H O P
+" 第一次来？从这里开始
+核心玩法：附身→拼装组件→污染平衡"," First time? Start here
+Core loop: Possess → Assemble parts → Balance Pollution"
+ 紧急修复! 回复, Emergency Repair! Restore 
+ 背景故事, Background Story
+ 自爆协议! 造成, Self-Destruct Protocol! Deals 
+ 致命撕裂! 敌每回合-10%HP, Deadly Rend! Enemy loses 10% HP per turn
+ 获得 , Gained 
+ 解锁条件, Unlock condition
+ 触控震动：关, Touch Vibration: Off
+ 触控震动：开, Touch Vibration: On
+ 记忆已读取, Memory read
+ 记忆已释放, Memory released
+ 资源掠夺! EP+50, Resource Plunder! EP +50
+ 转义, Escape
+" 释放记忆 → 形态移除, EP+100, 污染-15%"," Release Memory → Form removed, EP +100, Pollution -15%"
+ 锚点已献祭, Anchor sacrificed
+"""...你好, 我是陈博士。如果你看到这个 —""
+","""...Hello, this is Dr. Chen. If you're seeing this —""
+"
+"""...终焉...""
+","""...The End...""
+"
+"""不, 那不是回声。那是信号。""
+","""No, that wasn't an echo. That was a signal.""
+"
+"""他们仍在轮回，
+而我终于自由——
+以不存在的形式。""","""They are still trapped in the loop,
+but I am finally free —
+in a form that does not exist."""
+"""但她也再也不会说话了。""
+","""But she will never speak again.""
+"
+"""但如果你是我, 你会做同样的选择。""","""But if you were me, you would make the same choice."""
+"""你叫我恶魔。你叫我诅咒。""
+","""You called me a demon. You called me a curse.""
+"
+"""你我都是他的实验品。但... 你有选择。""","""You and I are both his experiments. But... you have a choice."""
+"""她再也不会疼了。""
+","""She will never feel pain again.""
+"
+"""如果你读到这个, 说明我已经变成了一只蟑螂。""
+","""If you're reading this, I have already become a cockroach.""
+"
+"""实验体 S-09: 不稳定, 但适应性极强.""
+","""Subject S-09: Unstable, but highly adaptive.""
+"
+"""寄生虫抹掉了名字, 只留下形状。""","""The parasite erased the name, leaving only the shape."""
+"""寄生虫选择了我。或者, 我选择了寄生虫。""
+","""The parasite chose me. Or maybe, I chose the parasite.""
+"
+"""当肉体不再是限制，
+你便不再是囚徒。""","""When flesh is no longer a limit,
+you are no longer a prisoner."""
+"""感谢游玩。
+你的选择数据将用于改进下一个迭代。""","""Thank you for playing.
+Your choice data will be used to improve the next iteration."""
+"""我们不是铠甲。我们是棺木。""
+","""We are not armor. We are coffins.""
+"
+"""我即是我们，
+我们即是塔，
+每一次死亡都是繁殖。""","""I am we,
+we are the Tower,
+every death is reproduction."""
+"""我属于我自己。""
+","""I belong to myself.""
+"
+"""我现在也是它的一部分了。""","""Now I am part of it too."""
+"""我用了三个月才发现自己不再需要心脏。""
+","""It took me three months to realize I no longer needed a heart.""
+"
+"""我让你更强了。""
+","""I made you stronger.""
+"
+"""我让你活过了那些你本该死的时刻。""
+","""I kept you alive through the moments you should have died.""
+"
+"""旧我已经走了, 寄生虫替我付了葬礼费。""
+","""My old self is gone; the parasite paid for my funeral.""
+"
+"""替我活下去吧, 但别像我那样 — 忘记了自己的名字。""","""Live on for me, but don't end up like me — forgetting your own name."""
+"""替我看看... 那些实验室的门后面, 到底是什么。""","""See for me... what lies behind those laboratory doors."""
+"""最初是... 不, 我们不确定它原本是什么人。""
+","""At first... no, we're not sure what it used to be.""
+"
+"""有些存在太过沉重，
+连崩塌都是奢侈。""","""Some beings are too heavy —
+even collapse is a luxury."""
+"""每一滴血都是永恒的承诺，
+每一次心跳都是我的脉搏。""","""Every drop of blood is an eternal vow,
+every heartbeat is my pulse."""
+"""每次死亡都让你更强...""
+亡者的记忆融入了你的意识。","""Every death makes you stronger...""
+The memories of the dead merged into your consciousness."
+"""污染不是毒药...它在帮助你""
+一股温暖的能量从污染核心流出。","""Pollution is not poison... it is helping you""
+Warm energy flowed out of the pollution core."
+"""独行的意志赋予了你力量""
+你感受到一股孤独而强大的能量。","""The will to walk alone grants you power""
+You felt a lonely yet mighty energy."
+"""第 0 层, 不是结束。是开始。""
+","""Floor 0 is not the end. It is the beginning.""
+"
+"""第 7 层, 第 12 通道... 他们在下面做什么?""
+","""Floor 7, Corridor 12... What are they doing down there?""
+"
+"""编号 W-03: 实验成功。""
+","""Specimen W-03: Experiment successful.""
+"
+"""警告: 已覆盖所有安全协议。""
+","""Warning: All safety protocols overridden.""
+"
+"""警告: 检测到非标准生物信号。""
+","""Warning: Non-standard biological signal detected.""
+"
+#FleshAssemblyTower #血肉拼装塔 #,#FleshAssemblyTower
+#FleshAssemblyTower #血肉拼装塔 #成就,#FleshAssemblyTower #Achievements
+%伤害,% DMG
+"+10污染, 攻击+5","+10 Pollution, ATK +5"
++25%污染，获得一个稀有腐蚀遗产,"+25% Pollution, gain a rare Corrosion Legacy"
++2碎片,+2 Fragments
+-15%污染,-15% Pollution
+-15污染,-15 Pollution
+-20污染,-20 Pollution
+"...听到回声...
+","...You hear an echo...
+"
+...继续前进,...Keep moving forward
+// 宿主死亡 //,// Host Death //
+10% 闪避率 — 灵巧走位,10% Dodge — nimble footwork
+"100%成功
+污染+25 (需60%+污染)","100% success
+Pollution +25 (requires 60%+ Pollution)"
+10000残响,10000 Echoes
+10000残响 + 传说形态 + 限定称号 + 专属头像框。,10000 Echoes + Legendary Form + Exclusive Title + Avatar Frame.
+1000残响,1000 Echoes
+100残响,100 Echoes
+12层速攻完成，你能更快吗？,Cleared 12 floors speedrun — can you go faster?
+"2+ 机械部件 — 攻击+3, 防御+2","2+ Mech parts — ATK +3, DEF +2"
+"2+ 种不同生物类型 — 攻击+4, HP+8, 被动触发额外 combo","2+ different bio types — ATK +4, HP +8, passives trigger extra Combo"
+2000残响,2000 Echoes
+2000残响 + 形态扩展槽 + 进化加速剂。快速成长。,2000 Echoes + Form Slot + Evolution Booster. Rapid growth.
+2回合完全闪避,Perfect dodge for 2 turns
+"3+ 虫类部件 — 攻击+7, 毒素+3","3+ Insect parts — ATK +7, Poison +3"
+30% 先攻,30% First Strike
+3000残响,3000 Echoes
+300残响,300 Echoes
+3回合受伤-50%,Damage taken -50% for 3 turns
+5 个宿主槽：头/躯干/左臂/右臂/腿,5 Host slots: Head/Torso/Left Arm/Right Arm/Legs
+5 个宿主槽：选好器官装进去,5 Host slots: pick organs and install them
+"5 槽装满 + Boss 器官 — 攻击+10, HP+20, 每回合随机触发 combo","All 5 slots filled + Boss organ — ATK +10, HP +20, random Combo each turn"
+50 层，每一层都在筛选。活到顶的，才配知道自己是什么。,"50 floors, each one a filter. Only those who reach the top deserve to know what they are."
+5000残响,5000 Echoes
+5000残响 + 限定皮肤 + 专属称号。超值特惠。,5000 Echoes + Limited Skin + Exclusive Title. Great value.
+500残响,500 Echoes
+500残响 + 职业解锁券 + 皮肤体验卡。新手必备。,500 Echoes + Class Unlock Voucher + Skin Trial Card. Newbie essential.
+50层全通，这座塔已被征服。,All 50 floors cleared. The Tower has been conquered.
+800残响,800 Echoes
+"<b>1. 数据收集</b>
+仅在你完成游戏并选择上传成绩时，本游戏会向服务器发送：你设置的昵称、设备生成的随机ID（不含真实身份信息）、以及该局成绩数据（分数、层数、用时等）。如未设置昵称，则不会上传任何数据。","<b>1. Data Collection</b>
+Only when you finish a run and choose to upload your result will the game send to the server: your nickname, a device-generated random ID (no real identity info), and that run's result data (score, floors, time, etc.). If no nickname is set, no data is uploaded."
+"<b>2. 本地存储</b>
+游戏进度保存在设备本地存储中，卸载应用将清除存档。你可通过""记录管理→导出存档""备份数据。","<b>2. Local Storage</b>
+Game progress is stored locally on your device. Uninstalling the app clears the save. You can back up data via ""Record Manager → Export Save""."
+"<b>3. 网络使用</b>
+仅用于排行榜上传与查询；如关闭网络可正常游玩，仅本地排行榜可用。","<b>3. Network Usage</b>
+Used only for leaderboard upload and queries. The game works fine offline, with local-only leaderboards."
+"<b>4. 第三方服务</b>
+本游戏不集成任何第三方SDK、广告或分析服务。","<b>4. Third-Party Services</b>
+This game integrates no third-party SDKs, ads, or analytics services."
+"<b>5. 儿童隐私</b>
+本游戏不针对儿童收集任何信息。","<b>5. Children's Privacy</b>
+This game does not collect any information from children."
+"<b>6. 联系方式</b>
+如有疑问，请通过应用商店页面联系开发者。","<b>6. Contact</b>
+For any questions, contact the developer via the app store page."
+"<b>7. 数据删除</b>
+你可以联系开发者删除你在服务器上的全部排行榜记录。","<b>7. Data Deletion</b>
+You may contact the developer to delete all your leaderboard records on the server."
+"<b>你已不再是人类...</b>
+","<b>You are no longer human...</b>
+"
+"<b>你的细胞在低语...</b>
+","<b>Your cells are whispering...</b>
+"
+"<b>现实开始松动...</b>
+","<b>Reality is starting to loosen...</b>
+"
+<color=#00ccff>◈ 形态共鸣觉醒！切换形态时触发了共鸣效果！</color>,<color=#00ccff>◈ Form Resonance awakened! Switching Forms triggered a Resonance effect!</color>
+<color=#00ccff>共鸣 = 不同形态组合的被动效果。多切换形态提升熟练度！</color>,<color=#00ccff>Resonance = passive effects from different Form combos. Switch Forms often to raise proficiency!</color>
+<color=#00ffd0><b>★ Boss击败！HP完全恢复！</b></color>,<color=#00ffd0><b>★ Boss defeated! HP fully restored!</b></color>
+<color=#00ffd0>★ 神经连接完美！觉醒成功！</color>,<color=#00ffd0>★ Neural link perfect! Awakening successful!</color>
+<color=#00ffd0>意识抽离中...</color>,<color=#00ffd0>Consciousness withdrawing...</color>
+<color=#0f8>你已获得新形态！继续向上爬塔吧！</color>,<color=#0f8>You gained a new Form! Keep climbing the Tower!</color>
+<color=#66cc88>[生] 污染吸收 -1%</color>,<color=#66cc88>[Bio] Pollution Absorb -1%</color>
+<color=#66ffcc>[生] 先攻！器官让敌人首回合跳过，你抢占先机！</color>,<color=#66ffcc>[Bio] First Strike! The organ makes the enemy skip turn one — seize the initiative!</color>
+<color=#66ffff>[生] AOE 横扫！</color>,<color=#66ffff>[Bio] AOE Sweep!</color>
+<color=#888888>最后更新：2026年5月8日</color>,"<color=#888888>Last updated: May 8, 2026</color>"
+<color=#88ccff>[生] 相位躲避！完全无伤！</color>,<color=#88ccff>[Bio] Phase Dodge! No damage taken!</color>
+<color=#88ff88>DEF 休息可恢复HP，合理利用休息站管理血量</color>,<color=#88ff88>DEF Resting restores HP — use rest stops to manage your health</color>
+<color=#a040f0>★ 遗产发动：死亡拯救！恢复10%HP</color>,<color=#a040f0>★ Legacy activated: Death Save! Restore 10% HP</color>
+<color=#aaaaaa>   击败新宿主可获得替代形态</color>,<color=#aaaaaa>   Defeat a new Host to gain a replacement Form</color>
+<color=#aaaaff>   遗产是旧形态留下的被动能力，选一个装备</color>,<color=#aaaaff>   Legacies are passive abilities left by old Forms — equip one</color>
+<color=#aaaaff>DEF 形态切换: 1回合护盾</color>,<color=#aaaaff>DEF Form Switch: 1-turn Shield</color>
+<color=#aaddff>DEF 幽灵精通: 附身免污染</color>,<color=#aaddff>DEF Ghost Mastery: Possession costs no Pollution</color>
+<color=#cc4444>♦血怒</color>,<color=#cc4444>♦Bloodrage</color>
+<color=#cc66ff>[生] 恐惧！敌人下回合跳过！</color>,<color=#cc66ff>[Bio] Terror! Enemy skips next turn!</color>
+<color=#cc99ff>[生] 蛛网眩晕！敌人下回合跳过！</color>,<color=#cc99ff>[Bio] Web Stun! Enemy skips next turn!</color>
+<color=#ff006e>// 宿主死亡 //</color>,<color=#ff006e>// Host Death //</color>
+<color=#ff006e><b>// 宿主死亡 //</b></color>,<color=#ff006e><b>// Host Death //</b></color>
+<color=#ff006e>[快攻] 共生形态阵亡...</color>,<color=#ff006e>[Rush] Symbiotic Form has fallen...</color>
+<color=#ff006e>[突袭]</color>,<color=#ff006e>[Ambush]</color>
+<color=#ff006e>【伏击！】敌人突袭 — 第1回合你无法反击！</color>,<color=#ff006e>【Ambush!】Enemy strikes first — you cannot counterattack on turn 1!</color>
+"<color=#ff006e>无可用记忆锚点</color>
+","<color=#ff006e>No available Memory Anchor</color>
+"
+<color=#ff006e>爆 连接断裂！意识被敌人反噬！附身失败！</color>,<color=#ff006e>Break Link failed! Consciousness struck back — Possession failed!</color>
+<color=#ff006e>闪 第15层：Boss前的最终抉择...</color>,<color=#ff006e>Dodge Floor 15: The final choice before the Boss...</color>
+<color=#ff0>看门犬已被削弱！尝试附身它！</color>,<color=#ff0>The Watchdog has been weakened! Try to Possess it!</color>
+<color=#ff4444> 挑战词条：禁止逃跑！</color>,<color=#ff4444> Challenge Modifier: No Fleeing!</color>
+<color=#ff4444> 狂暴！</color>,<color=#ff4444> Enrage!</color>
+<color=#ff6600>辐 污染觉醒(30%+)：ATK×1.1 / DEF×1.0。污染越高攻击越强、防御越脆！</color>,<color=#ff6600>Rad Pollution Awakening (30%+): ATK x1.1 / DEF x1.0. Higher Pollution means stronger attacks and weaker defense!</color>
+<color=#ff6666>[生] 流血触发！</color>,<color=#ff6666>[Bio] Bleed triggered!</color>
+<color=#ff8c00>⚠ 楼梯守卫仍在坚守！</color>,<color=#ff8c00>⚠ The Stair Guard still holds!</color>
+<color=#ff8c00>⚠ 看门犬不会倒下！使用附身按钮 (威压/交易/共鸣/加入) 吧</color>,<color=#ff8c00>⚠ The Watchdog won't fall! Use the Possess button (Intimidate/Trade/Resonate/Join)</color>
+<color=#ff8c00>⚠ 请先攻击前方的虚弱实验鼠，了解战斗基础操作</color>,<color=#ff8c00>⚠ Attack the weakened lab rat first to learn basic combat</color>
+<color=#ff8c00>⚠ 请去附身看门犬，学习核心附身机制</color>,<color=#ff8c00>⚠ Go Possess the Watchdog to learn the core Possession mechanic</color>
+<color=#ff8c00>➤ 先在本层完成一次战斗再下楼</color>,<color=#ff8c00>➤ Win a fight on this floor before descending</color>
+<color=#ffaa00><b>// 闯塔时间耗尽 //</b></color>,<color=#ffaa00><b>// Run Time Exhausted //</b></color>
+"<color=#ffaa00>⚠ 意识连接有噪点... 附身成功, 但觉醒缺失</color>","<color=#ffaa00>⚠ Noisy consciousness link... Possession succeeded, but Awakening was imperfect</color>"
+<color=#ffcc00>◆ 击败楼梯守卫才能进入下一层</color>,<color=#ffcc00>◆ Defeat the Stair Guard to enter the next floor</color>
+<color=#ffcc00>◆ 商店消耗EP购买道具和强化，注意管理EP花销！</color>,<color=#ffcc00>◆ Shop: spend EP on items and upgrades — manage your EP!</color>
+<color=#ffcc00>◆ 旧形态留下了遗产！选择一个强化自己！</color>,<color=#ffcc00>◆ Your old Form left a Legacy! Pick one to empower yourself!</color>
+<color=#ffcc00>◆ 祭坛抉择：两个选项各有利弊，选择影响本局走向</color>,<color=#ffcc00>◆ Altar Choice: both options have trade-offs; your pick shapes the run</color>
+<color=#ffcc00>◆ 附身策略：威压(高风险满血) / 交易(高率+污染) / 共鸣(稳健+EP)</color>,"<color=#ffcc00>◆ Possession strategy: Intimidate (high risk, full HP) / Trade (high rate + Pollution) / Resonate (safe + EP)</color>"
+<color=#ffcc00>★ 进化点已足够！打开菜单→进化 解锁新能力</color>,<color=#ffcc00>★ Enough EP! Open Menu → Evolve to unlock new abilities</color>
+<color=#ffcc00>★暴击</color>,<color=#ffcc00>★Crit</color>
+<color=#ffcc00>怒 共鸣暴击！</color>,<color=#ffcc00>Rage Resonance crit!</color>
+<color=#ffcc00>闪 寄生记忆觉醒！从当前形态中感知到遗产...</color>,<color=#ffcc00>Dodge Parasitic Memory awakened! Sense a Legacy within the current Form...</color>
+<color=#ffcc00>闪 第8层：你面临一个关键抉择...</color>,<color=#ffcc00>Dodge Floor 8: You face a critical choice...</color>
+<color=#ffd700>◆◆◆ 暗塔共鸣触发！ ◆◆◆</color>,<color=#ffd700>◆◆◆ Dark Tower Resonance triggered! ◆◆◆</color>
+<color=#ffd700>【首次附身】</color>,<color=#ffd700>【First Possession】</color>
+<color=#ffd>你可以选择继续战斗或寻找新宿主</color>,<color=#ffd>You may keep fighting or find a new Host</color>
+<color=#ffff00>【不死】复活！恢复30%HP</color>,<color=#ffff00>【Undying】Revived! Restored 30% HP</color>
+"=== 游戏诊断报告 ===
+","=== Game Diagnostics Report ===
+"
+========== 开始游戏冒烟测试 ==========,========== Game Smoke Test ==========
+"========== 测试摘要 ==========
+","========== Test Summary ==========
+"
+>未上榜</color>,>Not ranked</color>
+AOE 攻击,AOE Attack
+ATK BOSS 战 · 献祭时刻,ATK BOSS Fight · Sacrifice Moment
+ATK 全力一搏,ATK All-Out Gamble
+ATK 净化仪式,ATK Purification Ritual
+ATK 波次挑战,ATK Wave Challenge
+ATK 波次挑战！连续战斗即将开始！,ATK Wave Challenge! Consecutive battles incoming!
+ATK 神秘馈赠！+100EP,ATK Mystery Gift! +100 EP
+ATKx50%伤害+眩晕1回合,ATK x50% damage + 1-turn Stun
+"Animal 头 + 2+ 敏捷部件 — 闪避+25%, 反击+50%","Animal head + 2+ agility parts — Dodge +25%, Counter +50%"
+A级 · 新手首选,A-Tier · Beginner's Pick
+A级 · 狂战之王,A-Tier · King of Berserkers
+A级 · 狙击首选,A-Tier · Sniper's Pick
+BOSS 战,BOSS Fight
+Blood 血族,Blood
+Boss出现！做好战斗准备，注意它的特性,Boss appeared! Prepare for battle and watch its Traits
+Boss前奏 — 资源紧张,Boss Prelude — Resources Tight
+Boss战无法逃跑！,Cannot flee from Boss fights!
+Boss警告,Boss Warning
+B级 · 反伤专家,B-Tier · Reflect Expert
+CanvasUIManager.Instance 为 null,CanvasUIManager.Instance is null
+"DEF <b>甲壳刻文</b>
+","DEF <b>Carapace Inscription</b>
+"
+DEF 休息室,DEF Rest Room
+DEF 坦克,DEF Tank
+DEF 宝藏室,DEF Treasure Room
+DEF 异质免疫! 污染 -10%,DEF Alien Immunity! Pollution -10%
+DEF 碎片,DEF Fragment
+DEF 碎片掉落在附近！走过去拾取,DEF Fragment dropped nearby! Walk over to pick it up
+DEF 稳健通关,DEF Steady Clear
+DEF 认知冲击,DEF Cognitive Shock
+"DEF归零, 暴击伤害+25%","DEF zeroed, Crit damage +25%"
+ECHO · 残响,ECHO
+"EP+高 速度+高
+数量即力量","High EP, High Speed
+Numbers are power"
+"EP×0.5, 防御+3","EP x0.5, DEF +3"
+EP×3，但怪物HP×2 ATK×1.5,"EP x3, but monster HP x2 ATK x1.5"
+EP奖励×2.5，但怪物全面强化×1.3,"EP reward x2.5, but monsters fully empowered x1.3"
+EP或金币,EP or Gold
+EP获取+10%,EP gain +10%
+EP获取+15%,EP gain +15%
+F1 入口通道,F1 Entrance Corridor
+GameDiagnostics 未初始化，跳过性能测试,"GameDiagnostics not initialized, skipping performance test"
+GameManager.Instance 为 null,GameManager.Instance is null
+Ghost 幽灵,Ghost
+HP 形态破裂，无法寄生,"HP Form shattered, cannot infest"
+HP 攻击时恢复,HP Restore on attack
+HP 每回合恢复,HP Restore per turn
+HP 每回合恢复5%HP,HP Restore 5% HP per turn
+HP 记忆回声：生命上限+20 HP+10,"HP Memory Echo: Max HP +20, HP +10"
+"HP+高 防御+高
+坚如磐石","High HP, High DEF
+Rock solid"
+HP<30%时DEF×2,DEF x2 when HP < 30%
+HP<50%时ATK+50%,ATK +50% when HP < 50%
+HP×1.5 攻击+15 防御+15，持续10回合,"HP x1.5, ATK +15, DEF +15 for 10 turns"
+HP低于30%时攻击+50%,ATK +50% when HP below 30%
+Language: English  [Switch to 中文],Language: English  [Switch to 中文]
+Mech 机械,Mech
+QB_菜单,QB_Menu
+QB_菜单底座,QB_MenuBase
+QTE 配置,QTE Config
+Resources测试资源不存在（这是正常的），跳过加载测试,"Resources test asset missing (this is normal), skipping load test"
+S1 适应期,S1 Adaptation
+S2 稳定成长 — 首次污染,S2 Steady Growth — First Pollution
+S3 污染成为主角,S3 Pollution Takes Center Stage
+S4 系统反转 — 净化祭坛,S4 System Inversion — Purification Altar
+S5 高压验证,S5 High-Pressure Trial
+S6 持续高潮 — 崩坏冲顶,S6 Sustained Climax — Collapse Rush to the Top
+SaveSystem.Instance 为 null,SaveSystem.Instance is null
+Side_挑战模式,Side_Challenge Mode
+Side_暗塔排行,Side_Leaderboard
+Side_残响圣坛,Side_Sanctuary
+Side_每日登录,Side_Daily Login
+Side_记录管理,Side_Record Manager
+Side_记忆档案,Side_Archives
+Swarm 虫群,Swarm
+S级 · 速通神器,S-Tier · Speedrun Powerhouse
+Titan 泰坦,Titan
+UI/菜单背景图,UI/Menu Background
+UI根节点为 null,UI root node is null
+UI系统创建,UI system creation
+[!] BOSS层！,[!] BOSS Floor!
+[!] 陷阱,[!] Trap
+[BioAssemblyHUD BuildHUD 校验],[BioAssemblyHUD BuildHUD Check]
+[BioAssemblyHUD] GetFontRobust 所有 5 层兜底全部失败!,[BioAssemblyHUD] GetFontRobust all 5 fallbacks failed!
+[CompleteGameSystem.Start] 动态创建 BioAssemblySystem,[CompleteGameSystem.Start] dynamically created BioAssemblySystem
+[CompleteGameSystem.Start] 动态创建 OrganSelectPanel,[CompleteGameSystem.Start] dynamically created OrganSelectPanel
+[FragmentSystem] Debug: 显示碎片选择界面 (主动+被动混合),[FragmentSystem] Debug: showing fragment selection UI (active+passive mixed)
+[GuestAuthManager.Logout] save_0.json 仍然存在! 可能被其他进程锁定,[GuestAuthManager.Logout] save_0.json still exists! Possibly locked by another process
+"[GuestAuthManager.Logout] 目录删不掉, 改用强制覆盖清空","[GuestAuthManager.Logout] directory deletion failed, falling back to forced overwrite"
+[GuestAuthManager.Logout] 验证: save_0.json 不存在 ✓,[GuestAuthManager.Logout] verified: save_0.json does not exist ✓
+"[LoadAchievements] checksum mismatch — achievements.json 被篡改, 忽略","[LoadAchievements] checksum mismatch — achievements.json tampered, ignored"
+[LoadAnchorData] anchor arrays length mismatch — 数据损坏,[LoadAnchorData] anchor arrays length mismatch — data corrupted
+"[LoadAnchorData] checksum mismatch — anchors.json 被篡改, 忽略","[LoadAnchorData] checksum mismatch — anchors.json tampered, ignored"
+"[LoadMetaProgress] checksum mismatch — meta_progress.json 被篡改, 忽略","[LoadMetaProgress] checksum mismatch — meta_progress.json tampered, ignored"
+"[LoadTutorialCompleted] hash mismatch — tutorial.dat 被篡改, 重置为未完成","[LoadTutorialCompleted] hash mismatch — tutorial.dat tampered, reset to incomplete"
+[PlayerAttackCo] 协程异常退出！强制清锁,[PlayerAttackCo] coroutine exited abnormally! Force clearing lock
+"[PlayerAttack]  _isCombatActionBusy=true, 跳过","[PlayerAttack] _isCombatActionBusy=true, skipped"
+[PlayerDefendCo] 协程异常退出！强制清锁,[PlayerDefendCo] coroutine exited abnormally! Force clearing lock
+"[PlayerDefend]  _isCombatActionBusy=true, 跳过","[PlayerDefend] _isCombatActionBusy=true, skipped"
+"[PlayerFlee]  _isCombatActionBusy=true, 跳过","[PlayerFlee] _isCombatActionBusy=true, skipped"
+"[SaveSystem.ClearAll] Saves 目录不存在, 无需清理","[SaveSystem.ClearAll] Saves directory missing, nothing to clean"
+[SaveSystem.ClearAll] Saves 目录已删除 ✓,[SaveSystem.ClearAll] Saves directory deleted ✓
+[SaveSystem.ClearAll] ⚠ save_0.json 或 .bak 仍然存在! 强制删除,[SaveSystem.ClearAll] ⚠ save_0.json or .bak still exists! Force deleting
+[Tutorial] 所有必需步骤已持久化 → SkipTutorial,[Tutorial] all required steps persisted → SkipTutorial
+[UseUltimateCo] 协程异常退出！强制清锁,[UseUltimateCo] coroutine exited abnormally! Force clearing lock
+"[UseUltimate]  _isCombatActionBusy=true, 跳过","[UseUltimate] _isCombatActionBusy=true, skipped"
+[吞噬记忆] ATK +10,[Devour Memory] ATK +10
+"[吞噬记忆] ATK +5, DEF +5","[Devour Memory] ATK +5, DEF +5"
+[吞噬记忆] DEF +15,[Devour Memory] DEF +15
+[吞噬记忆] DEF +18,[Devour Memory] DEF +18
+[吞噬记忆] DEF +5,[Devour Memory] DEF +5
+[吞噬记忆] DEF +8,[Devour Memory] DEF +8
+[吞噬记忆] HP +15,[Devour Memory] HP +15
+"[吞噬记忆] HP +20, DEF +5","[Devour Memory] HP +20, DEF +5"
+"[吞噬记忆] HP +25, ATK +5","[Devour Memory] HP +25, ATK +5"
+[吞噬记忆] HP +30,[Devour Memory] HP +30
+[吞噬记忆] 全属性 +3,[Devour Memory] All stats +3
+[吞噬记忆] 永久 ATK +8,[Devour Memory] Permanent ATK +8
+[吞噬记忆] 永久攻击+10,[Devour Memory] Permanent ATK +10
+[吞噬记忆] 速度 +15% (先攻概率提升),[Devour Memory] Speed +15% (higher First Strike chance)
+[吞噬记忆] 速度 +20% (先攻概率提升),[Devour Memory] Speed +20% (higher First Strike chance)
+[吸血],[Lifesteal]
+[吸血] 临界点,[Lifesteal] Threshold
+[吸血] 吸血,[Lifesteal] Lifesteal
+[吸血] 完全蜕变,[Lifesteal] Full Metamorphosis
+"[吸血] 蜕变: 污染清零, DEF -30%","[Lifesteal] Metamorphosis: Pollution zeroed, DEF -30%"
+"[图] <b>地下地图残片</b>
+","[Map] <b>Underground Map Fragment</b>
+"
+[完全蜕变] 污染清零 防御-30%,"[Full Metamorphosis] Pollution zeroed, DEF -30%"
+[崩溃]    HP归零 EP+200,"[Collapse]    HP zeroed, EP +200"
+[快攻],[Rush]
+[快攻] FINAL FORM,[Rush] FINAL FORM
+"[快攻] 崩溃, EP+200","[Rush] Collapse, EP +200"
+"[快攻] 崩溃: HP→0, EP +200","[Rush] Collapse: HP → 0, EP +200"
+[快攻] 快攻,[Rush] Rush
+[快攻] 阵亡,[Rush] Fallen
+[抵抗]    污染-15% 残响+1,"[Resist]    Pollution -15%, Echo +1"
+[接受变异] 攻击+20% 附身率-5%,"[Accept Mutation] ATK +20%, Possess rate -5%"
+[查看],[View]
+[械] 自动战斗关闭,[Mech] Auto-battle off
+[械] 自动战斗开启,[Mech] Auto-battle on
+[植],[Plant]
+"[植] <b>树干切面</b>
+","[Plant] <b>Trunk Cross-Section</b>
+"
+[混乱] 混乱,[Confusion] Confused
+[生],[Bio]
+"[生] <b>寄生体视角</b>
+","[Bio] <b>Parasite's Perspective</b>
+"
+[生] BioAssembly Stats:,[Bio] BioAssembly Stats:
+"[生] EP（进化点）+50%
+行动速度 +30%
+生命 基准
+攻击 基准","[Bio] EP +50%
+Action speed +30%
+HP baseline
+ATK baseline"
+[生] 变异: ATK +10 (永久),[Bio] Mutation: ATK +10 (permanent)
+"[生] 构筑流 / 速通流
+快速进化，滚雪球压制
+后期成型后威力恐怖","[Bio] Build / Speedrun
+Evolve fast, snowball your lead
+Terrifying power once fully built"
+[生] 核心3玩法全开,[Bio] All 3 core mechanics unlocked
+[生] 获得变异 Trait: 狂暴,[Bio] Gained Mutation Trait: Enrage
+[确认出战],[Deploy]
+[虚],[Void]
+[虫],[Insect]
+[读取记忆] 对实验室类敌人 +30% 闪避,[Read Memory] +30% Dodge against lab-type enemies
+[读取记忆] 获得 '共鸣' Trait (附身成功率 +15%),[Read Memory] Gained 'Resonance' Trait (Possession success +15%)
+[读取记忆] 获得 '分裂' Trait (濒死时分裂成两个),[Read Memory] Gained 'Split' Trait (splits into two when near death)
+[读取记忆] 获得 '守护誓约' Trait (防御时 HP -10% 以下自动反弹),[Read Memory] Gained 'Guardian Oath' Trait (auto-reflects when defending with HP below 10%)
+[读取记忆] 获得 '断尾重生' Trait (濒死恢复 30% HP),[Read Memory] Gained 'Tail Regrowth' Trait (restores 30% HP when near death)
+[读取记忆] 获得 '根须束缚' Trait (有概率让敌人跳过一回合),[Read Memory] Gained 'Root Bind' Trait (chance to make the enemy skip a turn)
+[读取记忆] 获得 '深渊之眼' Trait (Boss 血量可见),[Read Memory] Gained 'Abyss Eye' Trait (Boss HP visible)
+[读取记忆] 获得 '狂暴化' Trait (HP<50% ATK ×1.4),[Read Memory] Gained 'Berserk' Trait (ATK x1.4 when HP<50%)
+[读取记忆] 获得 '电击过载' Trait (对机甲类 +40% 伤害),[Read Memory] Gained 'Shock Overload' Trait (+40% damage vs. Mech type)
+[读取记忆] 获得 '痛觉钝化' Trait (免疫污染伤害),[Read Memory] Gained 'Pain Numbing' Trait (immune to Pollution damage)
+[读取记忆] 获得 '织网' Trait (可封锁敌人一次攻击),[Read Memory] Gained 'Web Weave' Trait (can block one enemy attack)
+[读取记忆] 获得 '超声定位' Trait (开局先手攻击),[Read Memory] Gained 'Echolocation' Trait (strikes first at battle start)
+[读取记忆] 获得 '铁壁' Trait (受到致命伤害时保留 1 HP),[Read Memory] Gained 'Iron Wall' Trait (survives fatal damage with 1 HP)
+[读取记忆] 获得 Trait: 忠诚 (对研究员类敌人伤害 +50%),[Read Memory] Gained Trait: Loyalty (+50% damage vs. researcher-type enemies)
+[读取记忆] 解锁 '暗视' Trait (探索时提前显示怪物),[Read Memory] Unlocked 'Dark Sight' Trait (reveals monsters early while exploring)
+[跳过],[Skip]
+[辐] 寄生共鸣：生命上限+25 HP+10,"[Rad] Parasitic Resonance: Max HP +25, HP +10"
+[辐] 神秘腐蚀！污染+15%,[Rad] Mystic Corrosion! Pollution +15%
+[辐] 认知裂变：防御+2,[Rad] Cognitive Fission: DEF +2
+"[释放记忆] 形态消失, EP +200","[Release Memory] Form removed, EP +200"
+"[释放记忆] 形态消失, HP 全回满","[Release Memory] Form removed, HP fully restored"
+"[释放记忆] 形态消失, 下一场战斗必出 Fragment","[Release Memory] Form removed, next battle guarantees a Fragment"
+"[释放记忆] 形态消失, 下一层 Boss HP -25%","[Release Memory] Form removed, next floor Boss HP -25%"
+"[释放记忆] 形态消失, 污染 -15%","[Release Memory] Form removed, Pollution -15%"
+"[释放记忆] 形态消失, 污染 -20%","[Release Memory] Form removed, Pollution -20%"
+"[释放记忆] 形态消失, 污染 -25%, EP +150","[Release Memory] Form removed, Pollution -25%, EP +150"
+"[释放记忆] 形态消失, 污染 -30%, EP +100","[Release Memory] Form removed, Pollution -30%, EP +100"
+"[释放记忆] 形态消失, 污染减半","[Release Memory] Form removed, Pollution halved"
+"[释放记忆] 形态消失, 污染归零","[Release Memory] Form removed, Pollution zeroed"
+"[释放记忆] 形态消失, 解锁 Legacy '救赎'","[Release Memory] Form removed, unlocked Legacy 'Redemption'"
+"[释放记忆] 形态消失, 解锁 Legacy '断世者'","[Release Memory] Form removed, unlocked Legacy 'World Breaker'"
+"[释放记忆] 形态消失, 解锁 Legacy '星群'","[Release Memory] Form removed, unlocked Legacy 'Star Cluster'"
+[锚定意志] 下次附身必成功,[Anchored Will] Next Possession guaranteed to succeed
+baseAttack 无效,baseAttack invalid
+baseDefense 无效,baseDefense invalid
+hp 无效,hp invalid
+maxHp 无效,maxHp invalid
+v1.1.0: 模拟热更新测试,v1.1.0: simulated hot-update test
+zone 匹配,zone match
+» 身体拼装完成！,» Body Assembly complete!
+Ω-身体,Ω-Body
+— 游客登录 —,— Guest Login —
+— 祭坛抉择 —,— Altar Choice —
+† 你发现了一家神秘的商店,† You found a mysterious shop
+† 商店,† Shop
+† 威压成功！额外+50EP,† Intimidate succeeded! Bonus +50 EP
+← 返回主页,← Back to Home
+↑ 导出存档,↑ Export Save
+↓ 导入存档,↓ Import Save
+⊕ 锚点管理,⊕ Anchor Manager
+⊞ 构筑回顾,⊞ Build Recap
+⊞ 构筑总览,⊞ Build Overview
+"║  LeaderboardAPI.PROD_BASE 还是占位域名!                    ║
+","║  LeaderboardAPI.PROD_BASE is still a placeholder domain!                  ║
+"
+"║  ★★★ 紧急警告 ★★★                                        ║
+","║  ★★★ URGENT WARNING ★★★                                        ║
+"
+"║  上线前必须替换成真实生产 API 地址, 否则所有排行榜/昵称     ║
+","║  Replace with the real production API address before release, or all leaderboard/nickname ║
+"
+"║  文件位置: Assets/Scripts/Runtime/Core/LeaderboardAPI.cs   ║
+","║  File location: Assets/Scripts/Runtime/Core/LeaderboardAPI.cs              ║
+"
+"║  校验/Run 提交都会失败。                                   ║
+","║  verification/run submissions will fail.                                  ║
+"
+□ 形态槽已满，获得200EP,"□ Form slots full, gained 200 EP"
+□ 死者遗物：形态槽+1,□ Relic of the Dead: Form slot +1
+▶  开始实验,▶ Start Experiment
+▶  继续寄生,▶ Continue Parasitism
+▶ 主动,▶ Active
+▶ 暗影（新手首选）,▶ Shadow (beginner's pick)
+► EP足够进化！菜单→进化解锁更强能力,► Enough EP to Evolve! Menu → Evolve unlocks stronger abilities
+► HP过低，考虑使用休息或净化道具,► HP too low — consider resting or purification items
+► 已经3层没附身了，尝试附身获取更强形态,► 3 floors without Possessing — try Possessing for a stronger Form
+► 本命形态无法被覆盖,► The starting Form cannot be overwritten
+◆ 剧情事件,◆ Story Event
+◆ 古老的笔记,◆ Ancient Notes
+◆ 意识锚定强化：获得1次崩溃抵抗,◆ Consciousness Anchor Boost: gain 1 Collapse Resist
+◆ 远征,◆ Expedition
+◉ 预知残像,◉ Foresight Afterimage
+◉ 预知残像：攻击+2 防御+2,"◉ Foresight Afterimage: ATK +2, DEF +2"
+○ 真相之门,○ Gate of Truth
+● 宿命,● Destiny
+★ <b>新 Combo 激活!</b>,★ <b>New Combo activated!</b>
+★ Boss击败！HP完全恢复！,★ Boss defeated! HP fully restored!
+★ Boss击败！HP完全恢复！毒+15,★ Boss defeated! HP fully restored! Pollution +15
+★ Combo 触发！相同标签器官凑一起有加成,★ Combo triggered! Matching-tag organs stack bonuses
+★ Combo 触发！相同标签有加成,★ Combo triggered! Matching tags grant bonuses
+★ 全玩法全开,★ All mechanics unlocked
+★ 关间奖励继承,★ Cross-stage reward inheritance
+★ 可以进化了！,★ Ready to Evolve!
+★ 墙壁暗格：+50EP,★ Wall Nook: +50 EP
+★ 墙壁暗格：回复20%HP,★ Wall Nook: restore 20% HP
+★ 墙壁暗格：回复30%HP 污染-5%,"★ Wall Nook: restore 30% HP, Pollution -5%"
+★ 墙壁暗格：攻击+1 防御+1,"★ Wall Nook: ATK +1, DEF +1"
+★ 寄生乐园 — 污染+20,★ Parasite Paradise — Pollution +20
+★ 寄生本能觉醒：攻击+3,★ Parasitic Instinct awakened: ATK +3
+★ 意识松动！倾向匹配+15%,★ Consciousness loosened! Disposition match +15%
+★ 新手,★ Beginner
+★ 神经觉醒！+50EP 污染-5%,"★ Neural Awakening! +50 EP, Pollution -5%"
+★ 终极技能,★ Ultimate Skill
+★ 记忆融合,★ Memory Fusion
+★ 记忆融合：攻击+8 防御+5,"★ Memory Fusion: ATK +8, DEF +5"
+★ 起源之地,★ Origin Land
+⚔ 初始属性加成,⚔ Starting Stat Bonus
+⛫ 发现回声祭坛！消耗200EP可激活锚点,⛫ Echo Altar discovered! Spend 200 EP to activate an Anchor
+⛫ 回声祭坛,⛫ Echo Altar
+⛫ 回声祭坛散发着神秘的光芒,⛫ The Echo Altar radiates a mysterious glow
+⛯ 祭坛,⛯ Altar
+⛯ 祭坛事件,⛯ Altar Event
+"✓ EP获取+50%, 进化比别人快一倍
+✓ 速度+30%, 先手权永远在你
+✓ 终极技能爆发极强, 滚雪球迅速成型","✓ EP gain +50%, Evolve twice as fast as others
+Speed +30%, first strike is always yours
+Ultimate burst is extremely strong, snowball fast"
+✓ 优点,✓ Advantages
+✓ 可用,✓ Available
+"✓ 吸血+25%, 越打血越多, 续航无解
+✓ 暴击+20%, 爆发伤害随机惊喜
+✓ 终极技能回血不触发治疗减半","✓ Lifesteal +25%, heal as you fight, unmatched sustain
+Crit +20%, burst damage with random surprises
+Ultimate healing does not trigger heal reduction"
+✓ 已解锁,✓ Unlocked
+✓ 成长完成 — 全系统已开放,✓ Growth complete — all systems open
+✓ 战术完成 — 全系统已开放,✓ Tactics complete — all systems open
+"✓ 拼装完成 — 警惕污染, 进化强化","✓ Assembly complete — beware Pollution, evolve to strengthen"
+✓ 拼装完成 — 警惕污染，进化强化,"✓ Assembly complete — beware Pollution, evolve to strengthen"
+"✓ 攻击+35%, 伤害天花板
+✓ 视野+50%, 敌人还没靠近你就看见了
+✓ 终极技能穿透护甲, 无视任何减伤","✓ ATK +35%, damage ceiling
+Vision +50%, spot enemies before they approach
+Ultimate pierces armor, ignores any damage reduction"
+✓ 新手引导完成！,✓ Tutorial complete!
+✓ 确认选择此英雄,✓ Confirm this hero
+✓ 觉醒完成 — 尝试附身获取新身体蓝图,✓ Awakening complete — try Possessing for new body blueprints
+"✓ 超高生命与防御, 站场无敌
+✓ 终极技能每层可用一次, 容错率拉满
+✓ 新手零门槛, 无需复杂构筑","✓ Super high HP and DEF, unkillable in the field
+Ultimate usable once per floor, max fault tolerance
+Zero learning curve for beginners, no complex builds needed"
+"✓ 防御+35% + 自动护盾, 最硬身板
+✓ 反伤+20%, 敌人越强你越狠
+✓ 终极技能反弹一次全部伤害, 完美counter Boss","✓ DEF +35% + auto shield, toughest body
+Reflect +20%, the stronger the enemy, the harder you hit
+Ultimate reflects all damage once — perfect counter to Boss"
+✓ 附身完成 — 拆器官装宿主槽,✓ Possession complete — dismantle organs into Host slots
+✓ 附身完成 — 拆器官装身体槽 + 触发 Combo,✓ Possession complete — dismantle organs into body slots + trigger Combos
+✕ 关闭,✕ Close
+✕ 取消,✕ Cancel
+✕ 没有可用的锚点,✕ No available Anchors
+✕ 退出游戏,✕ Quit Game
+✕ 需要200EP来固化记忆,✕ Requires 200 EP to Solidify Memory
+"✗ 攻击偏低, 清怪效率一般
+✗ 速度慢, 容易错过关键回合
+✗ 缺乏爆发手段, 只能稳扎稳打","✗ Low ATK, average clear speed
+Slow, easy to miss key turns
+Lacks burst, must play it safe"
+"✗ 最贵的解锁价格 200 echoes
+✗ 攻击基准, 输出全靠反伤
+✗ 被沉默或缴械时彻底废柴","✗ Most expensive unlock at 200 echoes
+ATK baseline, output relies entirely on reflect
+Useless when silenced or disarmed"
+"✗ 生命和防御都是基准, 身板脆如纸
+✗ 前期弱, 没进化前就是炮灰
+✗ 污染度容易失控, 一不小心暴毙","✗ HP and DEF both baseline, fragile as paper
+Weak early on, cannon fodder before evolving
+Pollution easily spirals — one slip and you drop dead"
+✗ 缺点,✗ Disadvantages
+✗ 连接断裂,✗ Link broken
+"✗ 防御基准, 被摸到就是残血
+✗ 需要精准走位和时机判断
+✗ 手残党容易暴毙, 容错率低","✗ DEF baseline, one touch leaves you at low HP
+Requires precise movement and timing
+Clumsy players drop dead easily, low fault tolerance"
+"✗ 需要商店购买解锁
+✗ 防御基准, 纯靠吸血保命
+✗ 面对无血可吸的敌人陷入绝境","✗ Needs shop purchase to unlock
+DEF baseline, survives purely on lifesteal
+Helpless against enemies with no blood to drain"
+✧ 选择初始宿主 ✧,✧ Choose Your Starting Host
+✨ 获得构建轴点数！,✨ Gained Build Pivot Points!
+❓ 神秘房间,❓ Mysterious Room
+⟐ 污染保护: 免除战后污染增长,⟐ Pollution Guard: no post-battle Pollution gain
+。下一次呢？,What comes next?
+「你每夺走一个身体，就离自己更远一步。」,Every body you take takes you further from yourself.
+「防御」可减半本回合受到的伤害,Defense halves the damage you take this turn
+"【岩层共鸣】
+每层限一次使用。
+生命上限 +50%，立即回复 HP20
+攻击 +15，防御 +15","Rock Resonance
+Once per floor.
+Max HP +50%, instantly restore 20 HP
+ATK +15, DEF +15"
+"【暗影穿刺】
+本次攻击 +20 伤害
+完全穿透目标护甲
+无视格挡和减伤","Shadow Pierce
+This attack deals +20 damage
+Fully pierces the target's armor
+Ignores blocks and damage reduction"
+【最终真相】一切都清晰了...,The Final Truth — everything is clear now...
+"【种群爆发】
+立即获得 EP +30
+自动解锁下一段进化链
+无需消耗任何资源","Population Burst
+Instantly gain EP +30
+Auto-unlocks the next evolution chain
+Costs no resources"
+"【血气喷涌】
+攻击 +8，立即回血 HP10
+（此回血为吸血类型，不触发治疗减半）
+持续 3 回合","Blood Surge
+ATK +8, instantly restore 10 HP
+(This heal is lifesteal-type, not affected by heal reduction)
+Lasts 3 turns"
+【认知冲击】污染+10%,Cognitive Shock: Pollution +10%
+【记忆恢复】意识碎片涌入...,Memory Recovery: consciousness fragments rush in...
+"【过载装甲】
+防御 +8（持续 4 回合）
+反弹受到的全部伤害 1 次
+反弹伤害不受减伤影响","Overload Armor
+DEF +8 (lasts 4 turns)
+Reflects all damage taken once
+Reflected damage ignores damage reduction"
+一个闪闪发光的宝箱出现在你面前！,A glittering treasure chest appears before you!
+一位神秘的商人出现在你面前，他的货物看起来很特别...,"A mysterious merchant appears, and his goods look special..."
+"一张泛黄的羊皮纸躺在地上。上面写着：
+
+""这座塔不是监狱，而是孵化器。我们都是实验体，等待着觉醒的那一天。""
+
+角落里画着一个诡异的符号——像是某种寄生生物的图腾。","A yellowed parchment lies on the ground. It reads:
+
+""This Tower is not a prison, but an incubator. We are all test subjects, waiting for the day of awakening.""
+
+A strange symbol is drawn in the corner — like the totem of some parasite."
+"一扇巨大的金属门挡住了去路。门上刻着古老的符文：
+
+""只有接受真相的人才能通过。""
+
+你触摸符文的瞬间，一股能量涌入体内。","A giant metal door blocks the way. Ancient runes are carved on it:
+
+""Only those who accept the truth may pass.""
+
+The moment you touch the runes, energy pours into your body."
+"一滴孢子即是一方王国。
+分裂、繁衍、进化——每一次决策都改写种群的命运。
+当虫群苏醒，塔内再无净土。","A single spore is a kingdom.
+Split, breed, evolve — every decision rewrites the swarm's fate.
+When the Swarm awakens, no clean land remains in the Tower."
+"一道耀眼的光芒笼罩了你。
+
+""你的进化之路已经开启。选择一条道路，成为真正的存在。""
+
+你感到力量在体内沸腾，等待着释放。","A dazzling light envelops you.
+
+""Your path of evolution has begun. Choose a road and become a true being.""
+
+You feel power boiling inside you, waiting to be released."
+"下一刻，要么蜕变，要么崩溃。
+","The next moment: metamorphose, or collapse.
+"
+下回合将释放重击,A heavy strike will be released next turn
+下次受击反弹100%,Reflect 100% of the next hit taken
+下次攻击伤害x1.8 先手,"Next attack deals x1.8 damage, strikes first"
+下次攻击伤害x2,Next attack deals x2 damage
+下次攻击必定暴击x2,Next attack is a guaranteed x2 crit
+下次死亡保留当前形态,Keep current Form on next death
+下次污染≥100时自动清醒,Auto-sober when Pollution ≥ 100
+"不再被定义。
+以不存在的形式获得自由。","No longer defined.
+Freedom in a form that does not exist."
+不可移动的永恒,The Immovable Eternal
+不同路线将影响本层规则,Different routes affect this floor's rules
+不存在的自由,Freedom of Non-Existence
+不屈,Unyielding
+不死,Undying
+不死亡通关25层,Clear 25 floors without dying
+不死传说,Undying Legend
+不死复活!,Undying Revival!
+不死碎片,Undying Fragment
+不死血王,Undying Blood King
+不让寄生虫吞掉他最后的记忆。,Don't let the parasite swallow his last memory.
+不需要这些碎片？,Don't need these fragments?
+专属头像框,Exclusive Avatar Frame
+专注,Focus
+个 人 信 息,个 P E R S O N A L   I N F O
+中场休息 — 补给与遗产,Halftime — Supplies & Legacy
+中层锚点,Mid-layer Anchor
+中枢控制,Central Control
+中毒 — 攻击+4 3 DOT。代价 防御-2,"Poison — ATK +4, 3-turn DOT. Cost: DEF -2"
+中毒 — 攻击+8 6 DOT。代价 HP-3,"Poison — ATK +8, 6-turn DOT. Cost: HP -3"
+中途觉醒,Mid-run Awakening
+临时护盾,Temp Shield
+临界,Critical
+主动,Active
+主塔,Main Tower
+主管脑,Supervisor Brain
+主管靴,Supervisor Boots
+主线,Main Story
+主线剧情,Main Storyline
+主蛇头,Main Snake Head
+"也许, 它们也在寻找那些被寄生前的人。",Perhaps they too are searching for the people they once possessed.
+"也许, 是曾经被附身前的自己。",Perhaps it was the self from before possession.
+事,Event
+事件总线,Event Bus
+事件总线未正确触发事件,Event bus failed to trigger events
+事件配置丢失,Event config missing
+亡者记忆,Dead One's Memory
+产卵器,Ovipositor
+人类,Human
+亿万虫群的意志。数量即是力量。,The will of billions of insects. Numbers are power.
+今 日 挑 战,今 T O D A Y ' S   C H A L L E N G E
+今日 Modifier,Today's Modifier
+今日变异词已加载。塔今早心情不好——规则变了。,Today's Mutation Modifiers loaded. The Tower woke up grumpy this morning — the rules have changed.
+今日已领取,Already claimed today
+"从刚附身的怪物身上
+选择 1-2 个组件装入宿主槽","From the monster you just possessed,
+pick 1-2 components to install into Host slots"
+从怪物身上拆 1-2 个器官,Dismantle 1-2 organs from the monster
+从虚空裂缝中渗出的未知生物。身体结构不符合已知生物学。,An unknown creature seeping from a void rift. Its anatomy defies known biology.
+"他的名字用马克笔划掉了, 但还能辨认:
+","His name was crossed out with a marker, but is still legible:
+"
+代谢加速,Metabolic Acceleration
+"以敌之血为己之粮。
+每一次收割都延长自己的腐朽生命。
+血裔从不疲倦，因为敌人的痛苦就是它的食粮。","Feed on the enemy's blood.
+Every harvest extends your own decaying life.
+The Bloodkin never tire — the enemy's agony is its sustenance."
+伏击,Ambush
+伏击 — 攻击+8 35% 先攻。代价 HP-4,"Ambush — ATK +8, 35% First Strike. Cost: HP -4"
+伏击碎片,Ambush Fragment
+休息室,Rest Room
+传统无尽模式，挑战更高楼层,Classic endless mode — push for higher floors
+传说,Legendary
+传说中虚空深处的至高存在。仅仅是它的气息就能扭曲现实。,The supreme being deep in the void. Its mere presence distorts reality.
+"传说塔顶藏着""本源""——一切血肉的起点。也有人说过：那是所有寄生体的墓。","Legend says the Tower's top hides the ""Origin"" — the starting point of all flesh. Others say: it is the grave of every parasite."
+传说形态,Legendary Form
+传说皮肤,Legendary Skin
+传说礼包,Legendary Bundle
+传说称号,Legendary Title
+伤害,Damage
+伤害+眩晕1回合,Damage + 1-turn Stun
+伤害×2，防御可完美格挡,Damage x2; defense can block it perfectly
+伤害减免+10%,Damage reduction +10%
+"但, 寄生虫说, 主人已经变成了你这样。",But the parasite says the master has become something like you.
+"但里面的纸条字迹仍然清晰:
+","But the note inside is still clearly legible:
+"
+低血量警告,Low HP Warning
+体内携带着能改写基因的病毒。靠近它的生物都会开始变异。,It carries a virus that rewrites genes. Creatures near it begin to mutate.
+体质强化,Constitution Boost
+体质碎片,Constitution Fragment
+你,You
+"你不再是一个意识。
+你是无数碎片，遍布每一层。
+
+每一次死亡都是繁殖，
+每一次附身都是扩张。
+塔不再困住你——
+因为你已经是塔的每一个角落。
+
+不是逃出牢笼，
+而是成为牢笼本身的
+每一根栏杆。","You are no longer one consciousness.
+You are countless fragments, spread across every floor.
+
+Every death is reproduction,
+every possession is expansion.
+The Tower no longer traps you —
+because you are already every corner of the Tower.
+
+Not escaping the cage,
+but becoming every bar
+of the cage itself."
+"你不再试图逃离。
+你成为了塔本身。
+
+每一面墙壁都是你的骨骼，
+每一层楼都是你的记忆，
+每一个进入的灵魂
+都将成为你永恒的一部分。
+
+你终于理解了——
+保护，就是囚禁。
+囚禁，就是保护。
+而你，选择了两者。","You no longer try to escape.
+You became the Tower itself.
+
+Every wall is your skeleton,
+every floor your memory,
+every soul that enters
+becomes an eternal part of you.
+
+You finally understand —
+protection is imprisonment.
+Imprisonment is protection.
+And you chose both."
+你又醒了。这不是第一次——塔把你抛进了更深的循环。,You wake again. This is not the first time — the Tower has thrown you into a deeper loop.
+"你发现了一个未完成的房间。
+墙上有潦草的笔记：
+
+""如果你看到这个，
+说明有人在测试。
+这个「游戏」本身也是
+某个更大系统的一个实验...
+
+也许我们都是被观察的。""
+
+屏幕闪烁了一下。
+你看到了代码。
+你看到了数字。
+你看到了...自己在玩游戏。","You found an unfinished room.
+Scrawled notes cover the wall:
+
+""If you're seeing this,
+someone was testing.
+This 'game' itself is
+an experiment of some larger system...
+
+Maybe we are all being watched.""
+
+The screen flickered.
+You saw code.
+You saw numbers.
+You saw... yourself playing the game."
+你发现了一座古老的祭坛，散发着诡异的光芒...,You found an ancient altar radiating an eerie glow...
+你在高污染状态下缺少生存遗产，试试携带吸血或恢复类遗产,Your build lacks survival Legacies for high Pollution — try Lifesteal or healing Legacies
+你安全绕开了,You safely avoided it
+你已倒下,You have fallen
+"你已经不需要宿主了。
+你的血管延伸至整座塔的每一层。
+
+每一个生物的心跳
+都是你的养分来源。
+你已分不清自己是寄生体
+还是这座塔的血液循环本身。
+
+饥渴从未消退，
+但你不再需要进食——
+因为一切活物都是你的一部分。","You no longer need a Host.
+Your vessels extend through every floor of the Tower.
+
+The heartbeat of every creature
+is your source of nourishment.
+You can no longer tell whether you are the parasite
+or the Tower's circulating blood itself.
+
+The hunger never faded,
+but you no longer need to feed —
+for every living thing is part of you."
+你征服了暗塔，但塔已占据你的灵魂。,"You conquered the Dark Tower, but the Tower has claimed your soul."
+"你成为了塔本身。
+保护，就是囚禁。囚禁，就是保护。","You became the Tower itself.
+Protection is imprisonment. Imprisonment is protection."
+"你找到了真正的出口。
+不是向上，而是""之间""。
+
+你消散在虚实的边界——
+不再是塔，不再是囚徒，
+不再是任何可以被定义的东西。
+
+你成为了永恒的观察者，
+看着一个又一个""你""
+在同一座塔里寻找出口。","You found the true exit.
+Not upward, but ""in between"".
+
+You dissolved at the boundary of reality and illusion —
+no longer the Tower, no longer a prisoner,
+no longer anything that can be defined.
+
+You became the eternal observer,
+watching one ""you"" after another
+search for an exit in the same Tower."
+你拥有多个形态但未触发共鸣，战斗中尝试切换形态获得增益,You have multiple Forms but no Resonance triggered — try switching Forms in battle for buffs
+"你撞到墙壁时，发现了一个隐藏暗格！
+里面有前人留下的物资。","When you bumped into the wall, you found a hidden nook!
+It holds supplies left by someone before you."
+你敢征服暗塔吗？,Dare to conquer the Dark Tower?
+"你有 5 个宿主槽：
+头 / 躯干 / 左臂 / 右臂 / 腿
+每个槽装一个组件","You have 5 Host slots:
+Head / Torso / Left Arm / Right Arm / Legs
+Install one component per slot"
+你有足够的进化点！考虑强化能力,You have enough Evolution Points! Consider upgrading abilities
+你献出了部分生命力，获得了强大的力量！,You sacrificed part of your life force and gained great power!
+你的技能已经准备好了！,Your skill is ready!
+你的构筑偏重攻击缺少生存，建议搭配防御类遗产,Your build leans toward attack and lacks survival — pair it with defensive Legacies
+你的构筑偏重防御缺少输出，建议搭配攻击类遗产,Your build leans toward defense and lacks damage — pair it with offensive Legacies
+"你的脚步声在走廊中产生了奇怪的共鸣...
+墙壁震动，露出一个暗格！","Your footsteps echoed strangely through the corridor...
+The wall trembled, revealing a hidden nook!"
+你的血量很低！尝试防御回复或寻找回复道具,Your HP is low! Try defending to recover or find healing items
+你离开了,You left
+"你站在了塔的边缘。
+
+下方是无尽的深渊，上方是刺眼的光芒。你终于理解了这座塔的真相——它不是一个地方，而是一个循环。
+
+""突破循环，成为新的存在。""
+
+这是最后的考验。","You stand at the edge of the Tower.
+
+Below is a bottomless abyss, above is a blinding light. You finally understand the Tower's truth — it is not a place, but a loop.
+
+""Break the loop. Become something new.""
+
+This is the final trial."
+"你终于到达了塔顶。
+
+这里什么都没有——只有一面镜子。镜子里的你看着你，眼神中充满了期待。
+
+""你已经走了很远的路。现在，做出你的选择吧。""
+
+镜中的你伸出了手。","You finally reached the Tower's top.
+
+There is nothing here — only a mirror. Your reflection stares back, eyes full of expectation.
+
+""You have come a long way. Now, make your choice.""
+
+The reflection reaches out a hand."
+"你能听见敌人的记忆。
+","You can hear the enemy's memories.
+"
+你能打出什么评级？,What rating can you achieve?
+你能登顶吗？,Can you reach the top?
+你觉得这可能是陷阱...,You suspect this might be a trap...
+你谨慎地离开了祭坛...,You cautiously left the altar...
+你购买了一张力量卷轴,You bought a Power Scroll
+你购买了一瓶净化药剂,You bought a Purification Potion
+你进入防御姿态,You entered a defensive stance
+你选择了离开,You chose to leave
+你醒了。记不起自己是谁，只清楚一件事——你在塔里。,You wake up. You can't remember who you are — you only know one thing: you are in the Tower.
+使用,Use
+使用方向键移动探索,Use arrow keys to move and explore
+侵蚀,Erosion
+保命,Survival
+保存到相册,Save to Album
+保存失败,Save failed
+保存海报失败: ,Failed to save poster: 
+保护友方单位,Protect allied units
+保持连击可获得伤害加成！,Keep the combo for damage bonus!
+修 改 昵 称,修 E D I T   N I C K N A M E
+修改昵称,Change Nickname
+俯冲 — 攻击+2 HP+3 20% 先攻,"Dive — ATK +2, HP +3, 20% First Strike"
+倾听深渊,Listen to the Abyss
+偏移阴影,Offset Shadow
+元素符文印记,Elemental Rune Sigil
+充满未知...,Full of unknowns...
+先击败一只怪物再下楼 — 熟悉战斗,Defeat a monster first before descending — get familiar with combat
+先去攻击那只虚弱实验鼠！了解战斗基础操作,Attack that weakened lab rat first! Learn the basics of combat
+先手攻击伤害+50%,First Strike damage +50%
+先手率+10%,First Strike rate +10%
+先手率+15%,First Strike rate +15%
+先攻,First Strike
+先攻 — 攻击+3 HP+5 30% 先攻,"First Strike — ATK +3, HP +5, 30% First Strike"
+先攻 — 攻击+5 HP+8 防御+3 40% 先攻,"First Strike — ATK +5, HP +8, DEF +3, 40% First Strike"
+先知之眼,Prophet's Eye
+先知碎片,Prophet Fragment
+光合 — HP+22 防御+2 回 2HP/回合。代价 攻击-2,"Photosynthesis — HP +22, DEF +2, regen 2 HP/turn. Cost: ATK -2"
+光合共生,Photosynthetic Symbiosis
+光学头,Optical Head
+克苏鲁不会敲门，它从内部生长。更深，更暗。,"Cthulhu doesn't knock — it grows from within. Deeper, darker."
+入口通道,Entrance Corridor
+全功能,Full-featured
+全攻击100%吸血，每回合-5HP，持续8回合,"All attacks lifesteal 100%, -5 HP per turn, lasts 8 turns"
+全皮肤,All Skins
+全职业,All Classes
+全职业解锁包,All-Class Unlock Pack
+全解锁后图鉴/成就不见,Bestiary/Achievements missing after full unlock
+全词条叠加：狂暴+反伤+再生+迷雾，EP×3,"All modifiers stacked: Enrage + Reflect + Regen + Fog, EP x3"
+全部5款皮肤。打造独一无二的形态。,All 5 skins. Build a one-of-a-kind Form.
+全部功能道具一次性解锁。畅玩无限制。,All functional items unlocked at once. Play without limits.
+全部放弃，获得 +50EP,"Abandon everything, gain +50 EP"
+全面战争,Total War
+共鸣反噬,Resonance Backlash
+共鸣持续+1回合,Resonance duration +1 turn
+共鸣效果,Resonance Effect
+共鸣效果x1.5,Resonance effect x1.5
+关 闭,关 C L O S E
+关于,About
+关闭（先完成一次闯塔）,Locked (finish one run first)
+兽,Beast
+兽 动物,兽 Animal
+兽性套装,Beast Suit
+再开一局,Start a new run
+再来一次,Try Again
+再生,Regeneration
+再生 — HP+18 防御+1 回 1HP/回合,"Regen — HP +18, DEF +1, regen 1 HP/turn"
+再生 — HP+28 防御+1 回 1HP/回合,"Regen — HP +28, DEF +1, regen 1 HP/turn"
+再生 — HP+32 防御+1 回 2HP/回合。代价 攻击-2,"Regen — HP +32, DEF +1, regen 2 HP/turn. Cost: ATK -2"
+再生 — HP+32 防御+3 回 3HP/回合。代价 攻击-2,"Regen — HP +32, DEF +3, regen 3 HP/turn. Cost: ATK -2"
+再生 — HP+42 防御+3 回 2HP/回合。代价 攻击-2,"Regen — HP +42, DEF +3, regen 2 HP/turn. Cost: ATK -2"
+再生 — HP+52 防御+3 回 1HP/回合,"Regen — HP +52, DEF +3, regen 1 HP/turn"
+再生 — HP+65 防御+5 回 5HP/回合。代价 攻击-3,"Regen — HP +65, DEF +5, regen 5 HP/turn. Cost: ATK -3"
+再生 — HP+75 防御+4 回 4HP/回合。代价 攻击-2,"Regen — HP +75, DEF +4, regen 4 HP/turn. Cost: ATK -2"
+再生+,Regen+
+再生军团,Regeneration Legion
+再生碎片,Regen Fragment
+再生袍 — HP+38 防御+3 回 3HP/回合,"Regen Robe — HP +38, DEF +3, regen 3 HP/turn"
+冠,Crown
+冷却中,On Cooldown
+冷血猎手,Cold-Blooded Hunter
+净化,Purification
+净化/诅咒/祝福,Purify/Curse/Bless
+净化: 花费800EP清除污染,Purify: spend 800 EP to clear Pollution
+净化之路,Path of Purification
+净化体质,Purified Constitution
+净化回血: 每回合+2%HP,Purify heal: +2% HP per turn
+准备下载...,Preparing download...
+准备中...,Preparing...
+凋零,Wither
+减速并降低伤害,Slows and reduces damage
+凝胶体,Gel Body
+凝胶再生 — HP+12 每回合回 1HP,"Gel Regen — HP +12, regen 1 HP/turn"
+凸出来,Bulging out
+击杀 ,Kill 
+击杀EP+20%,Kill EP +20%
+击杀后EP+50,EP +50 after a kill
+击杀后获得额外50%金币,Extra 50% gold after kills
+击杀回复HP+5%,Restore HP +5% on kill
+击杀第一只怪物,Kill the first monster
+击杀获得额外20%进化点,Extra 20% Evolution Points on kill
+击败后额外伤害,Extra damage after defeating
+击败守护者，选择战利品,"Defeat the Guardian, choose your loot"
+击败敌人时获得额外进化点数。,Gain extra Evolution Points when defeating enemies.
+"击败虚弱怪物可附身
+目标 HP<50% 时出现意识裂隙","Defeat weakened monsters to Possess them
+A consciousness rift appears when target HP < 50%"
+刃,Blade
+分享,Share
+分享失败: ,Share failed: 
+分享已启动,Share started
+分享海报,Share Poster
+分数,Score
+切割 — 攻击+4 15% 流血。代价 防御-1,"Slash — ATK +4, 15% Bleed. Cost: DEF -1"
+切换,Switch
+切换护盾,Shield Swap
+刚刚,Just now
+初始感染,Initial Infection
+初猎,First Hunt
+利刃 — 攻击+8 15% 暴击。代价 HP-3,"Sharp Blade — ATK +8, 15% Crit. Cost: HP -3"
+到达10层即可购买。加速你的进化之路。,Reach floor 10 to purchase. Speeds up your evolution.
+到达25层即可购买。解锁高级进化能力。,Reach floor 25 to purchase. Unlocks advanced evolution.
+到达50层即可购买。终极进化奖励。,Reach floor 50 to purchase. The ultimate evolution reward.
+到达层数,Floors reached
+到达第10层,Reach floor 10
+到达第25层,Reach floor 25
+到达第50层,Reach floor 50
+刺,Thorn
+"刺客流 / 狙击流
+远程高伤，一击必杀
+适合喜欢精准打击的玩家","Assassin / Sniper
+High ranged damage, one-hit kills
+For players who love precision strikes"
+前3回合防御翻倍,Defense doubled for the first 3 turns
+前厅,Antechamber
+前肢,Forelimbs
+前肢进化为锋利刃臂的捕食者。一击必杀是它的狩猎哲学。,A predator whose forelimbs evolved into sharp blade-arms. One-hit kills are its hunting philosophy.
+前角,Front Horn
+剧毒,Deadly Venom
+剧毒蜘蛛女王,Venomous Spider Queen
+剧毒释放,Venom Burst
+功能,Features
+功能尊享包,Features Premium Pack
+"加入: 获得形态, +20污染","Join: gain the Form, +20 Pollution"
+加载中…,Loading…
+勇气,Courage
+包含: ,Includes: 
+单场战斗切换形态3次,Switch Forms 3 times in one battle
+单场战斗防御10次,Defend 10 times in one battle
+"卡片背面: <b>已感染, 待命</b>","Card back: <b>Infected, standby</b>"
+危急时使用终极技能,Use the Ultimate when in danger
+即将自爆！逃跑可完全回避,About to self-destruct! Fleeing avoids it completely
+卷,Scroll
+厄运,Doom
+压力测试 — 组合怪群,Stress Test — Mixed Monster Pack
+厚甲 — HP+45 防御+5。代价 攻击-5（太重了）,"Heavy Armor — HP +45, DEF +5. Cost: ATK -5 (very heavy)"
+厚皮,Thick Hide
+厚皮碎片,Thick Hide Fragment
+厚重击 — 攻击+5。代价 防御-2（反震）,Heavy Strike — ATK +5. Cost: DEF -2 (recoil)
+原初 — HP+140 防御+10 回 6HP/回合。代价 攻击-5,"Primeval — HP +140, DEF +10, regen 6 HP/turn. Cost: ATK -5"
+原初寄生体,Primeval Parasite
+原初意识,Primeval Consciousness
+原初触手A,Primeval Tentacle A
+原初触手B,Primeval Tentacle B
+原初躯,Primeval Torso
+原初躯体,Primeval Body
+原型人类攻击+5 / 防御+3,Prototype human ATK +5 / DEF +3
+原型强化,Prototype Boost
+去附身那只看门犬！学习核心机制,Go Possess that Watchdog! Learn the core mechanic
+参与次数 + 通关次数,Participations + clears
+双方伤害×2，治疗×0.5,"Both sides' damage x2, healing x0.5"
+反伤30%+怪物再生，但ATK×0.8，EP×2,"Reflect 30% + monster regen, but ATK x0.8, EP x2"
+"反伤流 / 龟壳流
+以彼之道，还施彼身
+敌人越强，你越狠","Reflect / Turtle Shell
+Return what you receive
+The stronger the enemy, the harder you hit"
+反击,Counter
+反击 — HP+55 防御+6 40% 反击。代价 攻击-3,"Counter — HP +55, DEF +6, 40% Counter. Cost: ATK -3"
+反击 — 攻击+4 防御+2 35% 反击,"Counter — ATK +4, DEF +2, 35% Counter"
+反击 — 攻击+8 45% 概率反击。代价 HP-3,"Counter — ATK +8, 45% Counter chance. Cost: HP -3"
+反击 — 攻击+8 防御+2 30% 反击。代价 HP-3,"Counter — ATK +8, DEF +2, 30% Counter. Cost: HP -3"
+反击手,Counter Attacker
+反击碎片,Counter Fragment
+反击被动,Counter Passive
+反射,Reflection
+反应,Reaction
+反弹,Reflect
+发现稀有物品！记得收集,Rare item found! Remember to collect it
+发现精英怪物！击败它可获得丰厚奖励,Elite monster spotted! Defeat it for rich rewards
+受击30%概率反弹50%伤害,30% chance to reflect 50% damage when hit
+受击时反弹50%伤害,Reflects 50% damage when hit
+受到,Taken
+受到伤害+20%,Damage taken +20%
+受到伤害-10%,Damage taken -10%
+受到攻击后自动反击，造成自身攻击力50%的伤害。,"Auto-counters after being attacked, dealing 50% of own ATK as damage."
+受到攻击时反弹20%伤害,Reflects 20% damage when attacked
+受到攻击时有20%几率反弹30%伤害。,20% chance to reflect 30% damage when attacked.
+受到攻击有20%概率减免50%伤害,20% chance to reduce 50% of damage taken when attacked
+受到的物理伤害降低30%。,Physical damage taken reduced by 30%.
+受到致命伤害时有20%几率存活,20% chance to survive fatal damage
+受到致命攻击时有25%几率保留1点HP存活。,25% chance to survive a lethal attack with 1 HP.
+变异培养舱,Mutation Incubator
+变异的低语,Whispers of Mutation
+变异老鼠王,Mutant Rat King
+变异黄蜂,Mutant Wasp
+变异鼠的领地,Territory of the Mutant Rats
+"变异鼠群留下的爪印通向更深层.
+","Claw marks left by the mutant rat pack lead deeper.
+"
+变成更强,Become Stronger
+古老的祭坛散发着诡异的光芒,An ancient altar radiates an eerie glow
+只能在战斗中使用技能!,Skills can only be used in battle!
+召唤,Summon
+召唤!,Summon!
+召唤分身承受1次伤害,Summon a clone to absorb one hit
+召唤碎片,Summon Fragment
+可以在这里恢复,You can recover here
+可以看到下一层地图,You can see the next floor's map
+可携带形态+1,Carryable Forms +1
+可用,Available
+可能呼叫援军,May call reinforcements
+可装,Installable
+史诗,Epic
+史诗礼包,Epic Bundle
+史诗称号,Epic Title
+右下技能球：危急时使用,Skill orb at bottom-right: use when in danger
+右臂,Right Arm
+叶,Leaf
+合成!,Synthesize!
+合成技能: ,Synth Skill: 
+合集,Collection
+同,Same
+同样的塔，不一样的獠牙。试试手气吧。,"Same Tower, different fangs. Try your luck."
+同步,Sync
+同色共鸣! ATK +30%,Same-Color Resonance! ATK +30%
+吞噬，还是锚定？,"Devour, or Anchor?"
+吸取,Drain
+吸取 — 攻击+3 15% 吸血。代价 防御-2,"Drain — ATK +3, 15% Lifesteal. Cost: DEF -2"
+吸取 — 攻击+6 40% 吸血。代价 HP-2 防御-1,"Drain — ATK +6, 40% Lifesteal. Cost: HP -2, DEF -1"
+吸取 — 攻击+7 35% 吸血。代价 HP-3 防御-1,"Drain — ATK +7, 35% Lifesteal. Cost: HP -3, DEF -1"
+吸取 — 攻击+8 35% 吸血。代价 HP-3 防御-1,"Drain — ATK +8, 35% Lifesteal. Cost: HP -3, DEF -1"
+吸取手,Drainer
+吸取碎片,Drain Fragment
+吸取触,Drain Tentacle
+吸血,Lifesteal
+吸血 — 攻击+3 20% 吸血。代价 防御-2,"Lifesteal — ATK +3, 20% Lifesteal. Cost: DEF -2"
+吸血剑 — 攻击+10 25% 吸血。代价 HP-4,"Lifesteal Blade — ATK +10, 25% Lifesteal. Cost: HP -4"
+"吸血流 / 狂战流
+越战越勇，续航拉满
+越打血越多，死不掉的怪物","Lifesteal / Berserker
+Fiercer with every fight, max sustain
+The more you fight, the more you heal — an unkillable monster"
+吸血碎片,Lifesteal Fragment
+周围友方攻击+10%,Nearby allies ATK +10%
+哨兵,Sentinel
+商,Merchant
+商人在此等候,A merchant waits here
+商人消失在迷雾中...,The merchant vanishes into the mist...
+"商人盯着你看了很久：
+""你身上有太多灵魂的气息...""
+他从柜台下取出一个发光的碎片。","The merchant stares at you for a long time:
+""There is too much of a soul's scent about you...""
+He takes a glowing fragment from under the counter."
+商店价格+50%,Shop prices +50%
+商店折扣+20%,Shop discount +20%
+嗜血,Bloodthirst
+嗜血之力,Power of Bloodthirst
+嗜血本能,Bloodthirst Instinct
+嗥叫 — 攻击+4 20% 流血。代价 HP-2,"Howl — ATK +4, 20% Bleed. Cost: HP -2"
+器官拿到了但形态槽满,Organ obtained but Form slots full
+噩梦凝结 — HP+38 防御+2,"Nightmare Coagulation — HP +38, DEF +2"
+噩梦协议,Nightmare Protocol
+回声,Echo
+回声祭坛,Echo Altar
+回声走廊,Echo Corridor
+回声走廊：攻击+2 防御+2 生命上限+15,"Echo Corridor: ATK +2, DEF +2, Max HP +15"
+回复,Recover
+"回复30HP, +5污染","Restore 30 HP, +5 Pollution"
+回复50%HP，污染→30%，防御+50%,"Restore 50% HP, Pollution → 30%, DEF +50%"
+回归,Return
+回归：一切回归原点，但有些东西已经改变。,"Return: everything returns to the origin, but some things have changed."
+回收样本,Recycle Sample
+因果律崩坏区域自然诞生的混沌实体。行为完全无法预测。,A chaotic entity born of a causality-collapse zone. Its behavior is entirely unpredictable.
+围城之战,Siege Battle
+"图片分享失败, 已改为文本分享","Image share failed, switched to text share"
+图鉴,Bestiary
+图鉴补全,Bestiary Completion
+圣坛,Sanctuary
+在回声祭坛消耗EP可激活锚点,Spend EP at the Echo Altar to activate Anchors
+"在它的梦里, 你看到了一个名字:
+","In its dream, you saw a name:
+"
+在废弃通风管道中繁殖的变异蛛类。丝线具有微弱的神经毒性。,A mutant spider breeding in abandoned vents. Its silk carries mild neurotoxin.
+地图扫描,Map Scan
+地狱迷雾,Hell Fog
+坚硬外皮,Hard Shell
+坚韧,Tenacity
+坦克,Tank
+"坦克流 / 新手友好
+适合扛住群伤、稳扎稳打
+推荐给刚接触游戏的玩家","Tank / Beginner-friendly
+Soaks group damage, steady and safe
+Recommended for first-time players"
+培育主管,Cultivation Supervisor
+培育服,Cultivation Suit
+培育狼,Cultivation Wolf
+培育狼的嚎叫,Howl of the Cultivation Wolf
+培育脑,Cultivation Brain
+基,Gene
+基因改造后的爬行类，毒腺经过人工强化，毒液可侵蚀金属。,A genetically modified reptile with artificially enhanced venom glands; its venom corrodes metal.
+基因锚定,Gene Anchor
+基底,Base
+基础形态,Base Form
+基础形态(人类),Base Form (Human)
+塔会把你变成什么？,What will the Tower turn you into?
+塔内,Inside the Tower
+塔已登顶,Tower Conquered
+塔顶的最终存在。它就是血肉拼装塔本身的意志。,The final being at the Tower's top. It is the will of the Flesh Assembly Tower itself.
+"墙上用血写着四个字, 然后是无数爪痕:
+","Four characters written in blood on the wall, followed by countless claw marks:
+"
+"墙壁上浮现出模糊的影像。你看到了另一个自己——或者说是，另一个宿主。
+
+""每一次死亡都是蜕变，每一次寄生都是进化。""
+
+声音在你耳边低语，像是来自深渊的呼唤。","Blurry images surface on the wall. You see another self — or rather, another Host.
+
+""Every death is metamorphosis; every parasitism is evolution.""
+
+A voice whispers in your ear, like a call from the abyss."
+墙壁暗格,Wall Nook
+增强同区域其他怪物的属性。,Boosts the stats of other monsters in the same zone.
+增强回复和增益效果,Boosts recovery and buffs
+增强探索和资源获取,Boosts exploration and resource gain
+增殖的混沌,Proliferating Chaos
+增益持续时间+1回合,Buff duration +1 turn
+壁虎变体,Gecko Variant
+壁虎变体的遗书,Last Notes of the Gecko Variant
+壁虎脑,Gecko Brain
+壳,Shell
+复刻,Replica
+复刻开始,Replica Started
+复活时回复50%HP,Restore 50% HP on revival
+外边缘,Outer Edge
+外骨骼加固,Exoskeleton Reinforcement
+多头 — 攻击+5 额外1次。代价 HP-2,"Multi-Head — ATK +5, 1 extra attack. Cost: HP -2"
+多头蛇怪,Multi-Headed Serpent
+多重攻,Multi-Strike
+多重攻击,Multi Attack
+多重攻击 — 攻击+10。代价 HP-5,Multi Attack — ATK +10. Cost: HP -5
+多重攻击 — 攻击+11。代价 HP-4,Multi Attack — ATK +11. Cost: HP -4
+多重攻击 — 攻击+11。代价 HP-5,Multi Attack — ATK +11. Cost: HP -5
+多重攻击 — 攻击+16 额外1次 (BOSS)。代价 HP-5,"Multi Attack — ATK +16, 1 extra attack (BOSS). Cost: HP -5"
+多重攻击 — 攻击+6 额外1次。代价 HP-4,"Multi Attack — ATK +6, 1 extra attack. Cost: HP -4"
+多重攻击 — 攻击+7。代价 HP-3,Multi Attack — ATK +7. Cost: HP -3
+多重攻击 — 攻击+8 额外1次。代价 HP-3,"Multi Attack — ATK +8, 1 extra attack. Cost: HP -3"
+多重攻击 — 攻击+9。代价 HP-4,Multi Attack — ATK +9. Cost: HP -4
+多重攻击×2,Multi Attack x2
+多重碎片,Multi Fragment
+夜,Night
+大剑,Greatsword
+失控警卫,Rampant Guard
+失控警卫的遗言,Last Words of the Rampant Guard
+失控阈值配置,Rampage Threshold Config
+失败,Failed
+失败体-α,Failure Specimen-α
+失败实验体残留的意识碎片。被怨念驱使着在走廊中游荡。,"Consciousness fragments left by a failed experiment. Driven by resentment, it wanders the corridors."
+头,Head
+头盔,Helmet
+夺取,Seize
+奇点凝视,Singularity Gaze
+威慑,Deterrence
+威慑光环,Deterrence Aura
+威慑碎片,Deterrence Fragment
+威胁,Threaten
+威胁敌人，成功率+5%，失败会激怒对方,Threaten the enemy: success rate +5%; failure enrages it
+存档,Save
+存档已导入，重启游戏生效,Save imported. Restart the game to take effect.
+存档已损坏，已创建新存档,Save corrupted; a new save was created
+存档系统,Save System
+孤独探索者,Lone Explorer
+学识,Erudition
+"它从深处爬上来, 只告诉了你这一个词.
+","It crawled up from the depths and told you only this word.
+"
+"它们似乎知道我们不知道的东西...
+","They seem to know what we do not...
+"
+"它保护着身体里的那个旧我,
+","It protects the old self inside its body,
+"
+"它原本是基地守卫犬, 编号 D-47.
+","It was originally the base guard dog, ID D-47.
+"
+"它在呼叫着什么人...
+","It is calling out to someone...
+"
+"它的年轮里刻着三个日期:
+","Three dates are carved in its growth rings:
+"
+"它的眼睛里还残留着对前主人的忠诚...
+","Loyalty to its former master still lingers in its eyes...
+"
+"它的背甲上刻着一行虫纹:
+","A line of insect-script is carved into its back armor:
+"
+宇,Cosmos
+守卫,Guard
+守卫者,Guardian
+守望杖,Watchman Staff
+守望甲,Watchman Armor
+完全异变,Total Mutation
+完全融合,Full Fusion
+完成,Done
+完成一次即可,Complete it once
+完成一次短局即可上榜,Finish one Short Run to be ranked
+完成首次闯塔后解锁（不管胜负）,Unlocks after your first run (win or lose)
+完成首次闯塔解锁,Unlocks after your first run
+完美反击,Perfect Counter
+完美格挡,Perfect Block
+宝箱中装满了进化点！,The chest is full of Evolution Points!
+宝藏室,Treasure Room
+实用,Practical
+实验主管,Experiment Supervisor
+实验体-Ω,Subject-Ω
+实验区域的守护者。由多个试验体融合而成的畸形巨兽。,Guardian of the experiment zone. A monstrous behemoth fused from multiple test bodies.
+实验室逃逸的初代试验体。神经系统被基因改造剂腐蚀，行动反常迅捷。,"A first-generation test subject escaped from the lab. Its nervous system, corroded by gene modifiers, moves with unnatural speed."
+实验管,Test Tube
+实验袍,Lab Coat
+实验记录,Experiment Log
+实验鼠,Lab Rat
+容器体,Vessel Body
+宿主卡槽,Host Card Slot
+宿主槽,Host Slot
+宿主死亡,Host Death
+宿主适应,Host Adaptation
+宿命终止报告,Destiny Run Terminated Report
+宿命通关报告,Destiny Clear Report
+宿命锚点,Destiny Anchor
+寄主技能,Host Skills
+寄生,Parasitism
+寄生不是夺取，是你在延续。,"Parasitism is not theft — it is you, continuing."
+寄生体液,Parasitic Fluid
+寄生共鸣,Parasitic Resonance
+寄生共鸣：与寄生体产生共鸣，获得超越凡人的力量。,Parasitic Resonance: resonate with the parasite to gain power beyond mortals.
+寄生再生核,Parasitic Regen Core
+寄生吸取,Parasitic Drain
+寄生强,Parasitic Strong
+寄生强 — 攻击+6 30% 吸血。代价 HP-4,"Parasitic Strong — ATK +6, 30% Lifesteal. Cost: HP -4"
+寄生强化,Parasitic Enhancement
+寄生搏动,Parasitic Pulse
+寄生碎片,Parasitism Fragment
+"寄生虫在它脑子里, 但那个名字, 是它自己的。","The parasite is in its brain, but that name is its own."
+"寄生虫开始显现它的意志。
+","The parasite's will begins to manifest.
+"
+寄生虫的独白,The Parasite's Monologue
+"寄生虫钻进它的爪子后, 它成了它的保护者.
+","After the parasite entered its claws, it became its protector.
+"
+寄生蠕虫,Parasitic Worm
+寄生被动,Parasitism Passive
+寄生觉醒,Parasitic Awakening
+对敌造成30%生命上限伤害,Deals 30% of the enemy's Max HP as damage
+寻宝猎人,Treasure Hunter
+导入失败：存档格式无效,Import failed: invalid save format
+导出失败: ,Export failed: 
+尊享月卡,Premium Monthly Card
+小型化,Miniaturization
+小心！,Careful!
+尖刺 — 攻击+2 25% 眩晕。代价 防御-1,"Spike — ATK +2, 25% Stun. Cost: DEF -1"
+尖刺藤,Thorn Vine
+尚未建档,Not yet recorded
+尝试「附身」获取怪物能力！,Try 「Possess」 to gain monster abilities!
+尝试切换形态来应对不同敌人,Try switching Forms to counter different enemies
+尽快附身敌人获取更强形态，不要一直使用本命战斗,Possess enemies quickly for stronger Forms — don't stick with your starting Form
+尾根,Tail Root
+尾部,Tail
+尾针,Tail Needle
+尾针注射的不是毒液，而是一种能改写神经信号的纳米机器。,"The tail needle injects not venom, but nanomachines that rewrite nerve signals."
+层,Floor
+巡逻,Patrol
+左臂,Left Arm
+巨,Giant
+巨 BOSS层,巨 Giant BOSS Floor
+巨 BOSS层！准备战斗！,巨 Giant BOSS Floor! Prepare for battle!
+巨 [join] 强行附身成功！(100%),巨 Giant [join] Forced Possession succeeded! (100%)
+巨 固化(需200EP),巨 Giant Solidify (requires 200 EP)
+巨 固化记忆 (200EP),巨 Giant Solidify Memory (200 EP)
+巨 孤独探索者：攻击+4,巨 Giant Lone Explorer: ATK +4
+巨 形态熟练度,巨 Giant Form Proficiency
+巨 深渊回响,巨 Giant Abyss Echo
+巨 猎杀令完成！+500EP,巨 Giant Bounty Hunt complete! +500 EP
+巨 递归觉醒,巨 Giant Recursive Awakening
+巨 递归觉醒：生命上限+50，HP回满,"巨 Giant Recursive Awakening: Max HP +50, HP fully restored"
+巨人化,Gigantify
+巨人来袭,Giant Attack
+巨像核,Colossus Core
+巨像甲,Colossus Armor
+巨力,Giant Strength
+巨型装甲 — HP+90 防御+10。代价 攻击-6,"Giant Armor — HP +90, DEF +10. Cost: ATK -6"
+巨神攻城,Titan Siege
+已使用,Used
+已保存,Saved
+已是最新版本,Already the latest version
+已显示,Displayed
+已满级,Max level
+已装配的部位,Equipped parts
+已购买,Purchased
+已达最高进化,Max evolution reached
+带,Belt
+幸运,Luck
+幻影召唤,Phantom Call
+幽影,Phantom
+幽灵尾,Ghost Tail
+幽灵形态,Ghost Form
+幽灵犬,Ghost Hound
+幽灵结局,Ghost Ending
+底边,Bottom Edge
+店,Shop
+废土朋克的终焉美学。齿轮与骨刺。,Wasteland-punk terminal aesthetics. Gears and bone spikes.
+废弃孵化场,Abandoned Hatchery
+开 始 旅 程,开 S T A R T   J O U R N E Y
+开发者模式,Developer Mode
+开启宿命,Begin Destiny
+开启新一轮,Start a new round
+开启远征,Start Expedition
+开始不稳,Beginning to destabilize
+开始探索,Start Exploring
+开始本周挑战,Start this week's challenge
+异,Alien
+异种融合,Species Fusion
+异质事件,Anomalous Event
+引号内逗号/换行/,Commas/newlines inside quotes/
+弱小敌人 — 测试新身体,Weak enemy — test your new body
+弱点攻击+30%,Weak point ATK +30%
+弹射手 — 攻击+2 15% 完全躲避。代价 防御-2,"Ejector — ATK +2, 15% Perfect Dodge. Cost: DEF -2"
+弹性,Elastic
+弹性手,Elastic Hand
+弹性碎片,Elastic Fragment
+弹性闪避,Elastic Dodge
+强制更新,Force Update
+强制附身: 尝试附身最近怪物(60%),Force Possess: try Possessing the nearest monster (60%)
+强力目标 — 值得附身,Strong target — worth Possessing
+强化,Enhance
+强壮,Strong
+强壮体魄,Strong Physique
+强壮胸肌 — HP+20 防御+2。代价 攻击-2,"Strong Pecs — HP +20, DEF +2. Cost: ATK -2"
+"当你踏入这一层，一阵剧痛撕裂你的脑海。
+
+无数记忆碎片涌入——实验室的白光、冰冷的仪器、以及一个反复出现的声音：
+
+""实验体...觉醒...成为...""
+
+记忆突然中断，但你感觉自己变得更加强大了。","The moment you step onto this floor, searing pain tears through your mind.
+
+Countless memory fragments flood in — the lab's white light, cold instruments, and a voice that keeps repeating:
+
+""Subject... awaken... become...""
+
+The memory cuts off abruptly, but you feel yourself growing stronger."
+当前HP不足，逃跑将直接死亡！,Not enough HP — fleeing now means death!
+当前已选: ,Currently selected: 
+当前形态死亡后仍保留1次,Current Form kept once after death
+"当肉体不再是限制，
+你便不再是囚徒。","When flesh is no longer a limit,
+you are no longer a prisoner."
+形态上限+1,Form limit +1
+形态亲和,Form Affinity
+形态共鸣！切换形态获得增益！,Form Resonance! Switching Forms grants buffs!
+形态切换,Form Switch
+"形态卡槽有限, 但器官拼装不受限制 (可继续附身)","Form card slots are limited, but organ assembly is not (keep Possessing)"
+形态大师,Form Master
+形态扩展,Form Expansion
+形态扩展槽,Form Expansion Slot
+形态槽+1,Form slot +1
+形态槽已满,Form slots full
+形态链启动！,Form Chain activated!
+形态锁定卡x1,Form Lock Card x1
+彩,Color
+影,Shadow
+影行者,Shadow Walker
+心灵震慑,Mind Shock
+必杀之心,Killer Instinct
+"忍耐: 保持形态, 失去70%HP","Endure: keep the Form, lose 70% HP"
+忠诚,Loyalty
+忠诚体格 — HP+12 防御+1。代价 攻击-1,"Loyal Build — HP +12, DEF +1. Cost: ATK -1"
+忠诚守护,Loyal Guardian
+忠诚碎片,Loyalty Fragment
+快速愈合,Rapid Healing
+快速行动,Swift Action
+怒,Rage
+怒 <color=#ff006e>重击!</color>,怒 Rage <color=#ff006e>Heavy Strike!</color>
+怒 暴击！,怒 Rage Crit!
+怒 遗产腐蚀!,怒 Rage Legacy corrosion!
+性能基准,Performance Baseline
+怨念,Grudge
+怨灵,Vengeful Spirit
+怪物,Monster
+怪物ATK×1.5 HP×1.5，EP×2.5,"Monster ATK x1.5 HP x1.5, EP x2.5"
+怪物ATK×1.8，全部吸血，但HP×0.7,"Monster ATK x1.8, full lifesteal, but HP x0.7"
+怪物ATK×2，但HP×0.6,"Monster ATK x2, but HP x0.6"
+怪物HP×0.5，但禁止逃跑+反伤15%,"Monster HP x0.5, but no fleeing + 15% reflect"
+怪物HP×1.8，但EP奖励×2,"Monster HP x1.8, but EP reward x2"
+怪物HP×2.5，ATK×0.7，EP×2.5,"Monster HP x2.5, ATK x0.7, EP x2.5"
+怪物HP×3 ATK×0.5，再生5%/回合，EP×2,"Monster HP x3 ATK x0.5, regen 5%/turn, EP x2"
+怪物HP×3 ATK×2，再生+吸血，EP×4,"Monster HP x3 ATK x2, regen + lifesteal, EP x4"
+怪物全属性×1.8，精英率+25%，EP×3,"Monster all stats x1.8, elite rate +25%, EP x3"
+怪物反伤20%，HP×1.3,"Monster reflect 20%, HP x1.3"
+怪物吸血（造成伤害回复HP），ATK×1.3,"Monster lifesteal (heals from damage dealt), ATK x1.3"
+怪物攻击-10%,Monster ATK -10%
+怪物每回合回复5%HP,Monster restores 5% HP per turn
+怪物解析,Monster Scan
+恐惧,Fear
+恐惧 — 15% 敌人跳过回合。代价 防御-2,Fear — 15% enemy skips turn. Cost: DEF -2
+恐惧 — 攻击+11 40% 敌人跳过回合。代价 HP-4,"Fear — ATK +11, 40% enemy skips turn. Cost: HP -4"
+恐惧 — 攻击+2 20% 敌人跳过回合。代价 防御-1,"Fear — ATK +2, 20% enemy skips turn. Cost: DEF -1"
+恐惧 — 攻击+7 25% 敌人跳过回合。代价 HP-3,"Fear — ATK +7, 25% enemy skips turn. Cost: HP -3"
+恐惧 — 攻击+7 30% 敌人跳过回合。代价 HP-4,"Fear — ATK +7, 30% enemy skips turn. Cost: HP -4"
+恐惧 — 攻击+8 35% 敌人跳过回合。代价 HP-4,"Fear — ATK +8, 35% enemy skips turn. Cost: HP -4"
+恐惧 — 攻击+9 40% 敌人跳过回合。代价 HP-4,"Fear — ATK +9, 40% enemy skips turn. Cost: HP -4"
+恐惧体,Fear Body
+恐惧眼,Fear Eye
+恐惧碎片,Fear Fragment
+恐惧被动,Fear Passive
+恢复,Restore
+恢复100%HP,Restore 100% HP
+恢复50%HP(每次涨价，限3次),"Restore 50% HP (price rises each purchase, limit 3)"
+恢复自身HP,Restore own HP
+意识交涉,Consciousness Negotiation
+意识回归本命英雄...,Consciousness returns to the starting hero...
+意识模糊,Consciousness Blurred
+意识消散...,Consciousness fading...
+意识续存,Consciousness Continuity
+意识连接,Consciousness Link
+感官剥离,Sensory Stripping
+感染 · 变异 · 重组，向深塔顶端进化,Infect · Mutate · Reassemble — evolve toward the deep Tower's peak
+感染扩散,Infection Spread
+感染核心,Infection Core
+成为永恒,Become Eternal
+成功,Success
+"成功率 100%  满血继承
+看门犬属性  教程专属","Success rate 100%  Full HP inherited
+Watchdog stats  Tutorial exclusive"
+"成功率+10%
+羁绊+1 污染-5","Success rate +10%
+Bond +1, Pollution -5"
+"成功率+20%
+污染+20 高效有代价","Success rate +20%
+Pollution +20, efficient but costly"
+"成功率-20%
+成功后满血继承","Success rate -20%
+Full HP inherited on success"
+成功脱离战斗,Escaped the battle
+成就解锁,Achievement Unlocked
+成长,Growth
+我在《血肉拼装塔》中达成了新成就！#FleshAssemblyTower #血肉拼装塔,I unlocked a new achievement in Flesh Assembly Tower! #FleshAssemblyTower
+战,Battle
+战斗,Combat
+战斗中有几率召唤增援怪物。,Chance to summon reinforcing monsters in battle.
+战斗中每回合恢复3%HP,Restore 3% HP per turn in battle
+战斗前3回合防御力翻倍。,Defense doubled for the first 3 turns of battle.
+战斗开始时有几率降低目标攻击力。,Chance to lower target ATK at battle start.
+战斗系统,Combat System
+战斗系统未初始化 (CombatManager 和 CompleteGameSystem 均为 null),Combat system not initialized (both CombatManager and CompleteGameSystem are null)
+战斗记录,Battle Log
+战斗首回合造成双倍伤害。,Deals double damage on the first turn of battle.
+所有怪物狂暴（HP<50%伤害×1.5）,All monsters enraged (damage x1.5 when HP<50%)
+所有波次已清除！楼梯解锁。,All waves cleared! Stairs unlocked.
+"所有的记忆开始融合。
+
+你看到了自己的过去、现在和可能的未来。每一次死亡、每一次寄生、每一次进化——都在这一刻汇聚。
+
+""你已经准备好了。""
+
+一个声音宣告。","All memories begin to merge.
+
+You see your past, present, and possible futures. Every death, every parasitism, every evolution — converging in this moment.
+
+""You are ready.""
+
+A voice proclaims."
+所有进化已解锁！,All evolutions unlocked!
+手,Hand
+打不过？试试「逃跑」保全实力,Can't win? Try 「Flee」 to preserve your strength
+打不过？试试逃跑保全实力,Can't win? Try fleeing to preserve your strength
+打不过？逃跑保全实力,Can't win? Flee to preserve your strength
+"打不过？逃跑保全实力
+但会额外积累污染","Can't win? Flee to preserve your strength
+But extra Pollution accumulates"
+打开,Open
+扫描 — 攻击+3 敌人 防御-2。代价 防御-1,"Scan — ATK +3, enemy DEF -2. Cost: DEF -1"
+扫描 — 攻击+5 敌人 防御-3。代价 HP-5,"Scan — ATK +5, enemy DEF -3. Cost: HP -5"
+扫码下载,Scan QR to Download
+承诺,Promise
+承诺不伤害对方，成功率+10%,Promise not to harm: success rate +10%
+技能,Skill
+技能 / 特性,Skill / Trait
+技能不可用,Skill unavailable
+技能就绪,Skill ready
+抉择点 — 高风险高回报,"Decision Point — High Risk, High Reward"
+护甲,Armor
+护甲/反击/不死,Armor/Counter/Undying
+护甲碎片,Armor Fragment
+护甲被动,Armor Passive
+"护盾+高 反伤+高
+钢铁之躯","High Shield, High Reflect
+Body of steel"
+"抵抗: 污染-15%, 残响+1","Resist: Pollution -15%, Echo +1"
+抵挡,Block
+抵达第100层！,Reached floor 100!
+抵达第10层！,Reached floor 10!
+抵达第25层！,Reached floor 25!
+抵达第50层！,Reached floor 50!
+拆,Dismantle
+拆器官,Dismantle Organs
+拆组件,Dismantle Components
+拥抱混沌,Embrace Chaos
+拳,Fist
+持有 0/3,Held 0/3
+持续,Duration
+指向,Point To
+挑战,Challenge
+挑战加剧 — 组合威胁,Rising Challenge — Combined Threats
+挑战模式,Challenge Mode
+掌,Palm
+排污,Discharge Pollution
+排行,Leaderboard
+掠夺,Plunder
+掠夺 — 攻击+7 25% 吸血。代价 HP-3,"Plunder — ATK +7, 25% Lifesteal. Cost: HP -3"
+掠夺之手,Plundering Hand
+掠夺碎片,Plunder Fragment
+掠夺被动,Plunder Passive
+探索范围+1,Exploration range +1
+探索阶段 — 收集资源,Exploration Phase — Gather Resources
+接受力量,Accept the Power
+"接受变异: ATK +20%, 附身率 -5%","Accept Mutation: ATK +20%, Possess rate -5%"
+接受记忆,Accept Memory
+控制,Control
+推开大门,Push open the great door
+推荐新手,Recommended for beginners
+提升攻击力和伤害输出,Boost ATK and damage output
+提升自身攻击力,Boost own ATK
+提升行动速度和先手能力,Boost action speed and first-strike
+提升进化等级,Raise Evolution level
+提升防御力和生存能力,Boost DEF and survivability
+撕裂,Rend
+撕裂 — 攻击+4 15% 暴击。代价 HP-1,"Rend — ATK +4, 15% Crit. Cost: HP -1"
+撕裂 — 攻击+5 20% 流血。代价 HP-3,"Rend — ATK +5, 20% Bleed. Cost: HP -3"
+撕裂!,Rend!
+撕裂爪 — 攻击+5。代价 HP-2,Rending Claw — ATK +5. Cost: HP -2
+撕裂碎片,Rend Fragment
+操作设置,Controls Settings
+支援,Support
+收集宿主残留记忆，解锁被遗忘的真相,Collect Hosts' residual memories to unlock forgotten truths
+收集形态,Collect Forms
+收集者,Collector
+收集进度,Collection Progress
+攻,Atk
+攻/毒/辐,Atk/Poison/Rad
+攻/盾,Atk/Shield
+"攻击 +20%
+吸血 +25%（造成伤害的 25% 回血）
+暴击率 +20%
+防御 基准","ATK +20%
+Lifesteal +25% (heal 25% of damage dealt)
+Crit rate +20%
+DEF baseline"
+"攻击 +35%
+[王] 视野 +50%
+防御 基准
+速度 基准","ATK +35%
+[King] Vision +50%
+DEF baseline
+Speed baseline"
+攻击+1,ATK +1
+"攻击+10%, 防御+10%, HP+10%","ATK +10%, DEF +10%, HP +10%"
+"攻击+10%, 防御+5%, HP+5%","ATK +10%, DEF +5%, HP +5%"
+"攻击+10, 受伤-12%","ATK +10, damage taken -12%"
+"攻击+10, 防御+5","ATK +10, DEF +5"
+"攻击+10, 额外伤害15%","ATK +10, 15% bonus damage"
+"攻击+12, 吸血+20%","ATK +12, Lifesteal +20%"
+"攻击+12, 额外伤害20%, 击败+5EP","ATK +12, 20% bonus damage, +5 EP on kill"
+"攻击+15%, 防御+10%, HP+10%, 附身率+5%","ATK +15%, DEF +10%, HP +10%, Possess rate +5%"
+"攻击+15, 吸血25%, 附身+15%","ATK +15, 25% lifesteal, Possess +15%"
+攻击+2 (每次涨价),ATK +2 (price rises each purchase)
+攻击+20%,ATK +20%
+攻击+25%,ATK +25%
+攻击+3,ATK +3
+"攻击+3, +5污染","ATK +3, +5 Pollution"
+"攻击+3, 防御+2","ATK +3, DEF +2"
+"攻击+3, 附身+5%","ATK +3, Possess +5%"
+"攻击+3, 额外伤害+8%","ATK +3, bonus damage +8%"
+攻击+4,ATK +4
+攻击+5,ATK +5
+攻击+5%,ATK +5%
+"攻击+5%, 防御+5%","ATK +5%, DEF +5%"
+"攻击+5, 生命上限+60","ATK +5, Max HP +60"
+攻击+50%,ATK +50%
+"攻击+8, 吸血+15%","ATK +8, Lifesteal +15%"
+攻击+80%,ATK +80%
+"攻击+高 视野+大
+无形无影","High ATK, big vision
+Formless and shadowless"
+"攻击-15%, 防御+3","ATK -15%, DEF +3"
+攻击-20%,ATK -20%
+"攻击-20%, 防御+3","ATK -20%, DEF +3"
+"攻击-30%, 回复30HP","ATK -30%, restore 30 HP"
+"攻击-40%, +1护盾","ATK -40%, +1 Shield"
+攻击传承,ATK Legacy
+攻击力+,ATK +
+攻击力+5,ATK +5
+攻击后有20%几率再次行动,20% chance to act again after attacking
+攻击吸取敌人10%防御,Attack drains 10% of enemy DEF
+攻击吸取生命,Attack drains life
+攻击吸血10%,Attack lifesteal 10%
+攻击吸血15%,Attack lifesteal 15%
+攻击回复10%伤害,Heal 10% of attack damage
+攻击回复30%伤害,Heal 30% of attack damage
+攻击回复伤害15%的生命,Heal 15% of damage dealt as HP
+攻击强化,ATK Boost
+攻击时使目标中毒，每回合受到5点伤害，持续3回合。,Attacks poison the target: 5 damage per turn for 3 turns.
+攻击时有25%几率造成1.5倍暴击伤害。,25% chance to deal 1.5x crit damage when attacking.
+攻击时有30%几率使目标麻痹1回合，无法行动。,30% chance to paralyze the target for 1 turn (cannot act).
+攻击时有30%几率减速目标，降低其闪避率。,"30% chance to slow the target, lowering its dodge rate."
+攻击时窃取目标少量属性值。,Attacks steal a small amount of the target's stats.
+攻击有20%概率使敌人逃跑,20% chance to make the enemy flee
+攻击有25%概率减速敌人,25% chance to slow the enemy
+攻击有30%概率麻痹敌人一回合,30% chance to paralyze the enemy for one turn
+攻击造成流血效果，每回合额外损失HP。,Attacks cause bleeding; the enemy loses extra HP each turn.
+攻击附加撕裂效果，每回合造成10%攻击伤害,Attacks add Rend: 10% of ATK damage per turn
+攻击附加毒素，每回合造成5%最大HP伤害，持续3回合,Attacks add poison: 5% of Max HP damage per turn for 3 turns
+攻击附带毒素，目标每回合流失HP。,Attacks carry poison; the target loses HP every turn.
+"攻吸+高 暴击+高
+嗜血如命","High ATK-steal, High Crit
+Bloodthirst incarnate"
+放弃,Give Up
+放弃挣扎...,Stop struggling...
+放弃碎片 +50EP,Abandon fragments +50 EP
+放弃附身,Abandon Possession
+故障无人机,Malfunctioning Drone
+故障无人机的日志,Log of the Malfunctioning Drone
+敌,Enemy
+敌人,Enemy
+敌人神经通路 · 观察中...,Enemy neural pathways · observing...
+敌人进入可附身状态！抓住机会尝试附身,The enemy can be Possessed! Seize the chance and try
+敌攻击-30%全场,All enemies ATK -30%
+敌每回合-10%HP全场,All enemies -10% HP per turn
+敌每回合-5%HP 持续3回合,Enemies -5% HP per turn for 3 turns
+敌每回合-8%HP 持续3回合,Enemies -8% HP per turn for 3 turns
+敏捷步法 — 攻击+2 HP+2 20% 先攻。代价 防御-1,"Agile Steps — ATK +2, HP +2, 20% First Strike. Cost: DEF -1"
+教学热身 — 熟悉操作,Tutorial Warm-up — Learn the Controls
+数字与血肉的融合。数据流在皮肤下流动。,The fusion of digits and flesh. Data flows beneath the skin.
+数据中心,Data Center
+数据中心的核心防御系统。半机械半生物的终极造物。,"The Data Center's core defense system. A half-machine, half-biological ultimate creation."
+整条绿,Whole green row
+新一轮闯塔,New run
+新手礼包,Starter Pack
+新模式,New Mode
+新的实验等待启动,A new experiment awaits
+新纪录,New Record
+旅行商人,Traveling Merchant
+旋,Spin
+无,None
+无尽杀戮!,Endless Slaughter!
+无效选项,Invalid option
+无敌5回合(不能攻击)，结束后暴击×5,Invincible for 5 turns (cannot attack); afterwards crit x5
+无法,Cannot
+无法看到怪物意图,Cannot see monster intents
+无法连接服务器，显示本地记录,"Cannot connect to server, showing local records"
+无特性,No Traits
+无祭坛/签名等高阶抉择,No Altar/Signature high-tier choices
+无视 DEF — 攻击+6 25%。代价 防御-2,"Ignore DEF — ATK +6, 25%. Cost: DEF -2"
+无视地形伤害10秒,Ignore terrain damage for 10s
+时间,Time
+"时间似乎变慢了。
+
+你看到了无数可能的未来——每一条都通向不同的结局。但有一条路格外清晰：
+
+""超越...进化...成为...""
+
+当你回过神来，战斗的技巧已经刻入骨髓。","Time seems to slow down.
+
+You see countless possible futures — each leading to a different ending. But one path stands out:
+
+""Transcend... evolve... become...""
+
+When you come to, battle skill has been carved into your bones."
+星,Star
+是抵抗，还是接受？,"Resist, or accept?"
+昵称修改成功,Nickname changed
+显示下3层地图轮廓,Show outlines of the next 3 floors
+显示本层出口位置,Show this floor's exit position
+普通,Common
+普通攻击,Normal Attack
+暂停,Paused
+暂无存档,No saves yet
+暂无已拥有形态,No owned Forms yet
+暂无技能数据,No skill data yet
+暂无更多档案记录。,No more archive records.
+暂无本地记录,No local records yet
+暂无活跃锚点,No active Anchors yet
+暂无记录,No records yet
+暂无进行中的闯塔,No run in progress
+暗,Dark
+暗 塔 契 约,暗 D A R K   T O W E R   P A C T
+暗塔之轮从未停歇。,The Dark Tower's wheel never stops.
+暗塔已征服,Dark Tower Conquered
+暗塔探索报告,Dark Tower Exploration Report
+暗影伏击,Shadow Ambush
+暗影商人出现了,The Shadow Merchant has appeared
+暗影完成,Shadow Complete
+暗影尾,Shadow Tail
+暗影核,Shadow Core
+暗影模式,Shadow Mode
+暗影泰坦,Shadow Titan
+暗影爪,Shadow Claw
+暗影终止报告,Shadow Run Terminated Report
+暗影通关报告,Shadow Clear Report
+暗黑迷宫,Dark Maze
+暴击,Crit
+暴击 — 攻击+13 25% 暴击。代价 HP-4,"Crit — ATK +13, 25% Crit. Cost: HP -4"
+暴击 — 攻击+9 20% 暴击。代价 HP-4,"Crit — ATK +9, 20% Crit. Cost: HP -4"
+暴击!,Crit!
+暴击伤害+20%,Crit damage +20%
+暴击概率+15%,Crit chance +15%
+暴击率+15%,Crit rate +15%
+暴击率+5%,Crit rate +5%
+暴击率-15%,Crit rate -15%
+暴击碎片,Crit Fragment
+暴怒一击,Furious Strike
+曾经的塔内守卫，死后被污染能量复活。保留着生前的战斗技巧。,"A former Tower guard, revived by Pollution energy after death. Its combat skills from life remain."
+替换形态后获得遗产,Gain a Legacy after replacing your Form
+最初的寄生体原型。所有异种的基因都源自于它。,The original parasite prototype. All Species' genes descend from it.
+最大HP-20%,Max HP -20%
+"最大生命 +30%
+防御 +25%
+攻击 基准
+速度 基准","Max HP +30%
+DEF +25%
+ATK baseline
+Speed baseline"
+最大生命+20,Max HP +20
+最终抉择 — 决定你的通关策略！,Final Choice — decide your clear strategy!
+最近保存 —,Last saved —
+月,Moon
+月卡,Monthly Card
+有20%几率闪避攻击，伤害完全无效化。,"20% chance to dodge attacks, negating damage entirely."
+有几率眩晕玩家,Chance to stun the player
+"有机组织已被完全替换。
+你的躯壳是钢铁与菌丝的融合体。
+
+污染不再是威胁——
+它是你的燃料。
+每一次过载都让你
+距离「纯粹」更近一步。
+
+当最后一丝血肉消散时，
+你听到了齿轮永恒转动的声音。
+那是自由的声音。","Your organic tissue has been fully replaced.
+Your shell is a fusion of steel and mycelium.
+
+Pollution is no longer a threat —
+it is your fuel.
+Every overload brings you
+one step closer to ""purity"".
+
+As the last trace of flesh fades,
+you hear the eternal turning of gears.
+That is the sound of freedom."
+未开放,Not yet available
+未收集的形态也能预览名称与图标。提前规划你的收集路线。,Uncollected Forms can also be previewed by name and icon. Plan your collection route ahead.
+未激活,Inactive
+"未献祭任何东西, Boss 按完整强度应战",Nothing sacrificed; the Boss fights at full strength
+未知,Unknown
+未知寄生体,Unknown Parasite
+未知特性。,Unknown trait.
+未识别到玩家身份,Player identity not recognized
+本 周 挑 战,本 T H I S   W E E K ' S   C H A L L E N G E
+本地记录（未连接服务器）,Local records (not connected to server)
+本场死亡时50%HP复活,Revive with 50% HP on death this run
+本局死亡？回溯3层，重新选择你的进化之路。,Died this run? Roll back 3 floors and re-choose your evolution path.
+本层首次进入,First entry to this floor
+机,Mech
+机动,Mobility
+机械,Machine
+机械专属皮肤,Mech-exclusive Skin
+机械混合,Mechanical Hybrid
+机械结局,Machine Ending
+机械职业,Mech Class
+机甲结局,Mecha Ending
+杀死敌人，占据他们的身体。这是你唯一的活路。,Kill enemies and take their bodies. It is your only way to survive.
+杖,Staff
+条件不满足,Conditions not met
+来自虚空的力量。你的形态正在被虚空吞噬。,Power from the void. Your Form is being devoured by the void.
+极,Extreme
+极简菜单,Minimal Menu
+极速冲锋,Lightning Charge
+构筑总览,Build Overview
+构造轴,Construct Axis
+查,Check
+查看,View
+查看地图上所有异种属性,View all Species' stats on the map
+栖息于塔内阴暗角落的飞行生物。回声定位系统被污染物增强。,A flying creature dwelling in the Tower's dark corners. Its echolocation is enhanced by pollutants.
+样本管,Sample Tube
+核,Core
+核心 — HP+55 防御+5 回 4HP/回合。代价 攻击-3,"Core — HP +55, DEF +5, regen 4 HP/turn. Cost: ATK -3"
+核心代价,Core Cost
+核心基座,Core Pedestal
+核心意识,Core Consciousness
+核心挑战 — 环境效果,Core Challenge — Environmental Effects
+核心躯体,Core Body
+根系 — HP+5 防御+1 20% 减污染,"Root System — HP +5, DEF +1, 20% Pollution reduction"
+根须,Roots
+"档 <b>幸存者留言</b>
+","档 File <b>Survivor's Message</b>
+"
+档案数据缺失。该异种的详细信息尚未被记录。,Archive data missing. This Species' details have not been recorded.
+梦魇,Nightmare
+梦魇体,Nightmare Body
+梦魇手,Nightmare Hand
+梦魇核,Nightmare Core
+械,Mecha
+械 机械,械 Mecha Machine
+检测到记忆锚点信号...,Memory Anchor signal detected...
+棘,Spike
+棘甲,Spike Armor
+植,Plant
+植 植物,植 Plant Flora
+"植物躯干 + 任意头 — 额外 HP+10, 污染吸收","Plant torso + any head — extra HP +10, Pollution absorb"
+楼层签名,Floor Signature
+楼层进度,Floor Progress
+楼梯守卫,Stair Guard
+楼梯守卫仍在坚守！清除所有守卫才能前进。,The Stair Guard still holds! Clear all guards to advance.
+概率,Probability
+槽,Slot
+次),times)
+止步 F,Stopped at F
+正在保存中...,Saving...
+正在保存海报...,Saving poster...
+正在分享中...,Sharing...
+正在淡出的旧 Overlay,Fading out old Overlay
+正在生成分享图片...,Generating share image...
+此刻的选择，定义你最后的形态。,This moment's choice defines your final Form.
+死亡后有30%概率复活,30% chance to revive after death
+死亡回溯,Death Rollback
+死亡回溯包,Death Rollback Pack
+死亡报告数据不可用,Death report data unavailable
+死亡拒绝,Death Refusal
+死亡时对周围造成100%攻击伤害,"On death, deal 100% ATK damage to surroundings"
+死亡时对攻击者造成自身最大HP30%的伤害。,"On death, deal 30% of own Max HP as damage to the attacker."
+死亡时自动传送至最近锚点,Auto-teleport to the nearest Anchor on death
+死亡时自爆,Self-destruct on death
+死亡爆炸,Death Explosion
+死亡脉冲,Death Pulse
+死亡行军,Death March
+死亡记忆,Death Memory
+死亡记忆：记录着无数死亡的记忆，每一个都是警示。,"Death Memory: records of countless deaths, each one a warning."
+死亡骑士,Death Knight
+残响之力,Echo Power
+残响之力：获得300EP,Echo Power: gain 300 EP
+残响商店,Echo Shop
+残雪商店,Echo Shop
+残雪商店：消耗EP购买补给,Echo Shop: spend EP on supplies
+毁灭风暴!,Devastation Storm!
+每3回合召唤一只分身,Summon one clone every 3 turns
+每3回合蓄力重击,Charge a heavy strike every 3 turns
+"每一次死亡，都是繁殖。
+你已经是塔的每一个角落。","Every death is reproduction.
+You are already every corner of the Tower."
+每一次闯塔都是一次蜕变。,Every run is a metamorphosis.
+"每一滴血都是永恒的承诺。
+每一次心跳都是我的脉搏。","Every drop of blood is an eternal vow.
+Every heartbeat is my pulse."
+每关起始EP+20,Starting EP +20 per stage
+每周挑战,Weekly Challenge
+每回合回复10%HP,Restore 10% HP per turn
+每回合回复2%HP,Restore 2% HP per turn
+每回合回复8%HP,Restore 8% HP per turn
+每回合对敌人造成5%污染,Deal 5% Pollution to enemies per turn
+每回合对目标施加额外污染值。,Applies extra Pollution to the target every turn.
+每回合恢复3%最大生命,Restore 3% Max HP per turn
+每回合恢复5%HP,Restore 5% HP per turn
+每回合恢复8%最大生命,Restore 8% Max HP per turn
+每回合恢复HP,Restore HP every turn
+每回合恢复更多HP,Restore more HP per turn
+每回合恢复最大生命值的10%。,Restores 10% of Max HP every turn.
+每回合恢复最大生命值的20%，强化版再生。,Restores 20% of Max HP every turn — enhanced regeneration.
+每回合损失5%最大HP,Lose 5% Max HP per turn
+每回合攻击2次,Attacks twice per turn
+每回合攻击2次。,Attacks twice per turn.
+每回合有10%概率攻击自己,10% chance to attack itself each turn
+"每层有特殊规则
+注意状态栏的签名提示","Each floor has special rules
+Watch the Signature hints in the status bar"
+每日特惠,Daily Deal
+每日特惠-中额,Daily Deal - Medium
+每日特惠-大额,Daily Deal - Large
+每日特惠-小额,Daily Deal - Small
+每日登录领取残响，累积奖励更丰厚,Log in daily to claim Echoes; streaks bring bigger rewards
+每日限量特惠。100残响 + 进化点x50。,Limited daily deal. 100 Echoes + EP x50.
+每日限量特惠。300残响 + 进化点x200 + 形态锁定卡。,Limited daily deal. 300 Echoes + EP x200 + Form Lock Card.
+每日限量特惠。800残响 + 进化点x500 + 皮肤体验卡x5。,Limited daily deal. 800 Echoes + EP x500 + Skin Trial Cards x5.
+每日领取300残响 + 进化点x100。持续30天。,Claim 300 Echoes + EP x100 daily. Lasts 30 days.
+每日领取500残响 + 进化点x200 + 额外抽奖次数。持续30天。,Claim 500 Echoes + EP x200 + extra draws daily. Lasts 30 days.
+每次受伤都会刺激细胞分裂的再生型异种。越战越强。,A regenerating Species whose cells divide when wounded. Grows stronger with every fight.
+毒,Poison
+毒 亡者记忆：防御+3,毒 Poison Dead One's Memory: DEF +3
+毒 意识崩坏,毒 Poison Consciousness Collapse
+毒DOT,Poison DOT
+毒刺,Venom Needle
+毒刺 — 攻击+5 3 DOT。代价 HP-2,"Venom Needle — ATK +5, 3-turn DOT. Cost: HP -2"
+毒刺上还刻着她的名字。,Her name is also carved on the venom needle.
+毒刺里的名字,The Name in the Venom Needle
+毒后 — 攻击+4 5 DOT。代价 HP-2,"Venom Queen — ATK +4, 5-turn DOT. Cost: HP -2"
+毒尾,Venom Tail
+毒牙,Venom Fang
+毒粉 — 攻击+4 4 DOT。代价 HP-3,"Venom Powder — ATK +4, 4-turn DOT. Cost: HP -3"
+毒粉飞蛾,Venom Moth
+毒系,Poison Type
+毒素,Toxin
+毒素!,Toxin!
+毒素/污染/腐蚀,Toxin/Pollution/Corrosion
+毒素碎片,Toxin Fragment
+毒雾弥漫,Toxic Fog
+永久: 战斗中每回合回复5%HP,Permanent: restore 5% HP per turn in battle
+永久双步移动,Permanent double-step movement
+永久回复+1/回合,Permanent heal +1/turn
+永久攻击+1,Permanent ATK +1
+永久攻击+3,Permanent ATK +3
+永久暴击率+15%,Permanent crit rate +15%
+永久最大生命+5,Permanent Max HP +5
+永久生命上限+15,Permanent Max HP +15
+永久生命上限+30,Permanent Max HP +30
+永久防御+2,Permanent DEF +2
+永久防御+3,Permanent DEF +3
+永恒的饥渴,Eternal Hunger
+污,Pol
+污染 ,Pollution 
+污染 -30%,Pollution -30%
+污染 0%,Pollution 0%
+"污染 30%！器官开始抖动
+注意控制污染以免失控","Pollution 30%! Organs start trembling
+Control Pollution or lose control"
+污染 > 60% + 植物躯干 — 攻击+6 但每回合 +2% 污染,Pollution > 60% + plant torso — ATK +6 but +2% Pollution per turn
+污染+50%,Pollution +50%
+"污染-10, 防御+3","Pollution -10, DEF +3"
+污染-20,Pollution -20
+污染0%也在闪,Flashing even at 0% Pollution
+污染100%时获得特殊能力,Gain special abilities at 100% Pollution
+污染30%: 小幅伤害加成开始显现,Pollution 30%: small damage bonus begins
+污染50%: 伤害+15% | 防御-5%,Pollution 50%: damage +15% | DEF -5%
+污染70%: 伤害+25% | 防御-10% | 即将进入爆发模式,Pollution 70%: damage +25% | DEF -10% | burst mode approaching
+污染85%: 伤害+40% | 防御-20% | 极度危险！,Pollution 85%: damage +40% | DEF -20% | extreme danger!
+污染×2.5+治疗×0.6，精英率+15%，EP×2,"Pollution x2.5 + healing x0.6, elite rate +15%, EP x2"
+污染×3转护盾+污染×2 AOE伤害，清零污染,Pollution x3 converts to Shield + Pollution x2 AOE damage; Pollution zeroed
+污染→85%，ATK翻倍至Boss战,"Pollution → 85%, ATK doubled until the Boss fight"
+污染≥30%器官开始抖动,Organs tremble at Pollution ≥ 30%
+"污染≥30%器官开始抖动
+≥90%会强制融合重组","Organs tremble at Pollution ≥ 30%
+Forced fusion reassembly at ≥ 90%"
+污染不足,Not enough Pollution
+污染临界！立即净化否则崩溃,Pollution critical! Purify now or collapse
+污染亲和,Pollution Affinity
+污染伤害+10%,Pollution damage +10%
+污染值不足，共鸣失败,Not enough Pollution; Resonance failed
+污染值过高！考虑净化或使用污染被动技能,Pollution too high! Consider purifying or using Pollution passive skills
+污染光,Pollution Light
+污染光环,Pollution Aura
+污染共鸣,Pollution Resonance
+污染净化,Pollution Purification
+污染加速,Pollution Acceleration
+污染压制,Pollution Suppression
+污染增长×2.5，怪物吸血，视野缩小,"Pollution growth x2.5, monster lifesteal, reduced vision"
+污染增长×2，视野缩小,"Pollution growth x2, reduced vision"
+污染增长×3，但每层获得额外EP,"Pollution growth x3, but extra EP on every floor"
+污染增长速度+50%,Pollution growth rate +50%
+污染失控,Pollution Out of Control
+污染峰值 ,Pollution Peak 
+污染崩溃,Pollution Collapse
+污染度,Pollution Level
+"污染归零, 攻击-25%","Pollution zeroed, ATK -25%"
+污染技能消耗-10%,Pollution skill cost -10%
+污染技能消耗-5%,Pollution skill cost -5%
+污染抗性+10%,Pollution resistance +10%
+污染核心,Pollution Core
+污染核心的守卫者。被纯粹的污染能量所驱动。,Guardian of the Pollution Core. Driven by pure Pollution energy.
+污染注入,Pollution Injection
+污染清零,Pollution Zeroed
+污染爆发,Pollution Burst
+污染爆发 — 攻击+12 60%+污染时额外伤害。代价 HP-5,"Pollution Burst — ATK +12, bonus damage at 60%+ Pollution. Cost: HP -5"
+污染爆发 — 攻击+6。代价 HP-3,Pollution Burst — ATK +6. Cost: HP -3
+污染状态,Pollution Status
+污染状态效果+20%,Pollution status effects +20%
+污染碎片,Pollution Fragment
+污染融合！所有器官重组...,Pollution Fusion! All organs reassembling...
+污染触手A,Pollution Tentacle A
+污染触手B,Pollution Tentacle B
+污染警告！注意控制腐蚀值,Pollution warning! Watch the corrosion value
+污染转化器,Pollution Converter
+污染过高,Pollution too high
+污染过高！使用净化道具或避免附身,Pollution too high! Use purification items or avoid Possession
+污染阈值 (和 BioAssemblySystem 一致),Pollution thresholds (consistent with BioAssemblySystem)
+污染阶段,Pollution Stage
+污染降低20%,Pollution reduced by 20%
+污染风暴,Pollution Storm
+污染风暴 — 污染+5,Pollution Storm — Pollution +5
+沉稳,Composed
+"没有可献祭的锚点, 跳过","No Anchors to sacrifice, skipping"
+没有可继续的存档,No save to continue
+"没有形体的形体，比血肉更鲜活。
+在宿主的恐惧中潜行，一击即退。
+当你发现幽影的存在时，它早已离开。","A formless form, more alive than flesh.
+It stalks through the Host's fear, striking once then retreating.
+By the time you notice the Phantom, it is long gone."
+没有进行中的事件,No event in progress
+治愈,Heal
+治愈攻击伤害的30%,Heal 30% of attack damage dealt
+治疗效果+10%,Healing effect +10%
+治疗效果+15%,Healing effect +15%
+治疗效果+20%,Healing effect +20%
+治疗效果×0.5，怪物HP×0.8，EP×1.8,"Healing x0.5, monster HP x0.8, EP x1.8"
+波次挑战,Wave Challenge
+波次防守,Wave Defense
+"注销后将清除本机所有存档、渐进解锁和 meta 数据。
+重新登录将从零开始。此操作不可撤销！","After logging out, all local saves, progression unlocks, and meta data will be erased.
+Re-logging in starts from zero. This cannot be undone!"
+注销账号,Delete Account
+泰坦之怒,Titan's Wrath
+泰坦之躯,Titan's Body
+泰坦拳A,Titan Fist A
+泰坦拳B,Titan Fist B
+泰坦甲,Titan Armor
+泰坦结局,Titan Ending
+泰坦脑,Titan Brain
+洞察,Insight
+洞察被动,Insight Passive
+流动基底 — 攻击+1 HP+3,"Fluid Base — ATK +1, HP +3"
+流血,Bleed
+流血 — 攻击+4 25% 流血。代价 HP-1,"Bleed — ATK +4, 25% Bleed. Cost: HP -1"
+流血 — 攻击+7 25% 流血。代价 HP-3,"Bleed — ATK +7, 25% Bleed. Cost: HP -3"
+流血 — 攻击+8 30% 流血。代价 HP-3,"Bleed — ATK +8, 30% Bleed. Cost: HP -3"
+浅层锚点,Shallow Anchor
+测试失败,Test failed
+测试委托为 null,Test delegate is null
+测试配置,Test config
+海报分享系统未初始化,Poster share system not initialized
+"海报已保存, 路径见日志","Poster saved, path in log"
+海报已保存到: ,Poster saved to: 
+海报已保存到相册,Poster saved to album
+海报已保存（相册刷新可能有延迟）,Poster saved (album refresh may be delayed)
+海报已保存，请手动分享,Poster saved; share it manually
+海报数据不可用,Poster data unavailable
+海报生成失败,Poster generation failed
+消耗 EP 购买补给和强化,Spend EP on supplies and upgrades
+消耗200EP可在当前楼层建立锚点,Spend 200 EP to set an Anchor on the current floor
+深入,Go Deeper
+深入塔内,Descend into the Tower
+深层,Deep Layer
+深层锚点,Deep Anchor
+深度侵蚀,Deep Erosion
+深度同化,Deep Assimilation
+深度腐蚀,Deep Corrosion
+深渊,Abyss
+深渊之眼,Abyss Eye
+深渊凝视 — 攻击+9 敌人 防御-5。代价 HP-4,"Abyss Gaze — ATK +9, enemy DEF -5. Cost: HP -4"
+深渊原生,Abyss Native
+"深渊在召唤。
+
+你听到了无数声音——那些曾经在这里死去的实验体的哀嚎。但其中一个声音格外清晰：
+
+""加入我们...成为一体...""
+
+你感到污染正在侵蚀你的意识，但同时也带来了力量。","The abyss is calling.
+
+You hear countless voices — the wails of test subjects who died here. But one voice is especially clear:
+
+""Join us... become one...""
+
+You feel Pollution eroding your consciousness, yet it also brings power."
+深渊守望者,Abyss Watcher
+深渊核心,Abyss Core
+深渊领主,Abyss Lord
+深渊：深入地下设施，发现更古老的秘密。,Abyss: descend into the underground facility and uncover older secrets.
+混,Chaos
+混 混沌,混 Chaos Chaos
+混乱,Confusion
+混沌之子,Child of Chaos
+混沌体,Chaos Body
+混沌核,Chaos Core
+混沌爪,Chaos Claw
+混沌试炼,Chaos Trial
+清档不干净,Save cleanup incomplete
+"渐入阶段占总时长的比例,其余为衰减",Ramp-in share of total duration; the rest decays
+游戏开始。,The game begins.
+游戏管理器状态,Game manager status
+漂浮在空中的巨大眼球。似乎在记录着塔内发生的一切。,A giant eyeball floating in the air. It seems to be recording everything happening in the Tower.
+演化能级,Evolution Energy Tier
+潜伏在墙壁裂缝中的寄生型生物。能感知宿主的生命力。,A parasitic creature lurking in wall cracks. It can sense the Host's life force.
+潜伏在阴影中的捕猎者。受害者往往在被发现时已经太迟。,A hunter lurking in the shadows. Victims are often found too late.
+潜伏手,Lurker Hand
+潜伏脑,Lurker Brain
+激活,Activate
+濒临崩溃,Near Collapse
+灵巧 — 攻击+1 HP+4 12% 闪避,"Nimble — ATK +1, HP +4, 12% Dodge"
+灵巧 — 攻击+1 HP+6 10% 闪避,"Nimble — ATK +1, HP +6, 10% Dodge"
+灵魂吸取,Soul Drain
+炸孢,Blast Spore
+点击「攻击」开始战斗！,Tap 「Attack」 to start the battle!
+点击下方按钮启动,Tap the button below to start
+点击任意处推进,Tap anywhere to continue
+点击怪物技能栏 [查看] 了解敌人能力,Tap the monster's skill bar [View] to learn its abilities
+点击攻击开始战斗！,Tap Attack to start the battle!
+"点击方向键或滑动屏幕移动
+周围区域会逐渐显露","Tap arrow keys or swipe to move
+The surrounding area reveals gradually"
+点击此处进行攻击,Tap here to attack
+点击覆盖此槽位,Tap to overwrite this slot
+点击锚点栏查看记忆锚定,Tap the Anchor bar to view Memory Anchoring
+热更新完成！,Hot update complete!
+"照片上的人, 穿着你现在还能叫""制服""的东西.
+","The person in the photo wears what you can still call a ""uniform"".
+"
+熟悉,Familiar
+爆,Burst
+爆 连接断裂 附身失败,爆 Burst Link broken — Possession failed
+爆发,Eruption
+爆污,Pollution Burst
+爆炸,Explosion
+爆炸 — 攻击+7 30% 流血。代价 HP-3,"Explosion — ATK +7, 30% Bleed. Cost: HP -3"
+爆炸碎片,Explosion Fragment
+爪,Claw
+爪击 — 攻击+3 10% 闪避。代价 HP-1,"Claw Strike — ATK +3, 10% Dodge. Cost: HP -1"
+爬墙 — HP+5 8% 闪避,"Wall Climb — HP +5, 8% Dodge"
+特效容器,VFX Container
+特殊,Special
+特殊能力,Special Ability
+犬,Hound
+犬爪,Hound Claw
+犬腿,Hound Leg
+犬躯,Hound Torso
+犬首,Hound Head
+狂战士,Berserker
+狂暴,Enrage
+狂暴! 攻击+50%,Enraged! ATK +50%
+狂暴之夜,Night of Rage
+狂暴撕咬 — 攻击+6 25% 流血。代价 HP-3,"Berserk Bite — ATK +6, 25% Bleed. Cost: HP -3"
+狂暴碎片,Enrage Fragment
+狂暴连击!,Berserk Combo!
+独立意志,Independent Will
+狼,Wolf
+"狼 <b>血爪刻痕</b>
+","狼 Wolf <b>Blood-Claw Marks</b>
+"
+狼爪,Wolf Claw
+狼群不接受圈养。它们只接受... 另一个选择。,The pack accepts no captivity. It accepts only... another choice.
+狼腿,Wolf Leg
+狼躯,Wolf Torso
+狼首,Wolf Head
+猎手,Hunter
+猛攻!,Fierce Assault!
+献祭,Sacrifice
+猴,Monkey
+猴脑,Monkey Brain
+王,King
+王 Boss,王 King Boss
+玩家,Player
+玩家受到伤害×1.5，但造成伤害×1.3,Player takes x1.5 damage but deals x1.3 damage
+玩家数据,Player Data
+玩家数据未加载（可能需要先开始游戏），跳过此测试,Player data not loaded (start a game first); skipping this test
+玩家造成伤害×0.7，受到伤害×0.7，EP×2,"Player deals x0.7 damage, takes x0.7 damage, EP x2"
+现实扭曲,Reality Distortion
+玻璃世界,Glass World
+玻璃大炮,Glass Cannon
+球,Orb
+生,Bio
+生化 — 攻击+5 5 DOT。代价 HP-2,"Biochem — ATK +5, 5-turn DOT. Cost: HP -2"
+生化毒物 — 攻击+5 5 DOT。代价 防御-2,"Biochemical Toxin — ATK +5, 5-turn DOT. Cost: DEF -2"
+"生命上限+100, 防御+5, 受伤-8%","Max HP +100, DEF +5, damage taken -8%"
+"生命上限+150, 攻击+10, 防御+8","Max HP +150, ATK +10, DEF +8"
+生命上限+8% (每次涨价),Max HP +8% (price rises each purchase)
+生命之泉,Fountain of Life
+生命传承,Life Legacy
+生命值低于50%时，攻击力提升50%。,ATK +50% when HP below 50%.
+生命力被动,Vitality Passive
+生命回路,Life Circuit
+生命强化,Life Boost
+生命恢复,Life Recovery
+生命汲取,Life Drain
+生存,Survival
+生物共生体,Symbiote
+生物实验室,Bio Laboratory
+生物实验室深处沉睡的古老实验体。苏醒后展现出压倒性的力量。,An ancient experiment sleeping deep in the bio lab. Upon waking it shows overwhelming power.
+生物研究室,Bio Research Room
+用力量震慑敌人，成功率+15%,Intimidate the enemy with force: success rate +15%
+用时,Time used
+用金币收买敌人，成功率+20%，消耗50金币,"Bribe the enemy with gold: success rate +20%, costs 50 gold"
+由无数小型异种融合而成的巨大集合体。每个细胞都是独立的生命。,A massive colony fused from countless small Species. Every cell is an independent life.
+由泄漏的实验液体凝聚而成的不定形体。能缓慢溶解有机物。,An amorphous blob condensed from leaked experimental fluids. Slowly dissolves organic matter.
+由高浓度污染凝聚成的暗影实体。几乎没有物理形态。,A shadow entity condensed from highly concentrated Pollution. Almost no physical form.
+甲,Carapace
+甲壳经过矿物质沉积硬化的变异甲虫。防御力极高。,A mutant beetle whose carapace hardened with mineral deposits. Extremely high defense.
+甲虫脑,Beetle Brain
+甲虫腿,Beetle Leg
+甲身,Beetle Body
+电击,Shock
+电击碎片,Shock Fragment
+电击警棍,Shock Baton
+电子提示音,Electronic Beep
+电弧释放,Arc Discharge
+疫病,Plague
+疾,Swift
+疾步,Quick Step
+疾步碎片,Quick Step Fragment
+疾风突刺,Gale Thrust
+瘟疫 — 攻击+8 10 DOT。代价 HP-4,"Plague — ATK +8, 10-turn DOT. Cost: HP -4"
+瘟疫使者,Plague Bearer
+瘟疫核,Plague Core
+瘟疫袍,Plague Robe
+瘟疫袍 — HP+48 防御+3 30% 减污染,"Plague Robe — HP +48, DEF +3, 30% Pollution reduction"
+瘦小敏捷 — HP+8 防御+1。适合前排消耗,"Small and Agile — HP +8, DEF +1. Good for front-line attrition"
+登顶,Summit
+百变怪,Shapeshifter
+皮肤,Skins
+皮肤体验卡x3,Skin Trial Card x3
+皮肤体验卡x5,Skin Trial Card x5
+皮肤大全,Skin Gallery
+盒,Box
+盔,Helm
+目标技能,Target Skills
+盲眼,Blind Eye
+直视它的人都会失去理智。没有人能准确描述它的外貌。,All who look upon it lose their minds. No one can describe its appearance accurately.
+相位,Phase
+相位 — 攻击+10 25% 相位躲避。代价 HP-5,"Phase — ATK +10, 25% Phase Dodge. Cost: HP -5"
+相位 — 攻击+12 35% 相位躲避。代价 HP-5,"Phase — ATK +12, 35% Phase Dodge. Cost: HP -5"
+相位 — 攻击+13 30% 相位躲避。代价 HP-4,"Phase — ATK +13, 30% Phase Dodge. Cost: HP -4"
+相位 — 攻击+4 HP+5 20% 相位躲避,"Phase — ATK +4, HP +5, 20% Phase Dodge"
+相位 — 攻击+7 30% 完全躲避。代价 防御-3,"Phase — ATK +7, 30% Perfect Dodge. Cost: DEF -3"
+相位 — 攻击+9 20% 相位躲避。代价 HP-4,"Phase — ATK +9, 20% Phase Dodge. Cost: HP -4"
+相位碎片,Phase Fragment
+"相同 ComboTag 组件同时装入
+触发强力 Combo！","Install components with the same ComboTag together
+to trigger a powerful Combo!"
+看门犬,Watchdog
+看门犬 HP:xx/xx ATK:xx,Watchdog HP:xx/xx ATK:xx
+看门犬必须被附身！使用附身按钮,The Watchdog must be Possessed! Use the Possess button
+看门犬的日记,The Watchdog's Diary
+真实形态,True Form
+真相,Truth
+真相：揭开寄生体的真正目的与宿主的命运。,Truth: uncover the parasite's true purpose and the Host's fate.
+眩晕 — 攻击+8 35% 眩晕。代价 HP-3,"Stun — ATK +8, 35% Stun. Cost: HP -3"
+眼,Eye
+知识 — 攻击+4 敌人 防御-4,"Knowledge — ATK +4, enemy DEF -4"
+知道了,Got it
+短局,Short Run
+短局模式,Short Run Mode
+短局评级,Short Run Rating
+破甲 — 攻击+7 20% 无视 DEF。代价 HP-3,"Armor Break — ATK +7, 20% Ignore DEF. Cost: HP -3"
+破甲 — 攻击+9 25% 无视 DEF。代价 HP-4,"Armor Break — ATK +9, 25% Ignore DEF. Cost: HP -4"
+破裂,Fracture
+破防,Guard Break
+破防 — 攻击+2 攻击时敌人 防御-2。代价 HP-2,"Guard Break — ATK +2, enemy DEF -2 when attacking. Cost: HP -2"
+硬化,Hardening
+硬化减伤,Hardened Reduction
+硬壳,Hard Shell
+硬壳 — HP+12 防御+3。被攻击 30% 减污染,"Hard Shell — HP +12, DEF +3. 30% Pollution reduction when hit"
+确认修改,Confirm Change
+确认导入,Confirm Import
+确认拼装,Confirm Assembly
+确认注销账号？,Delete account?
+碎片×0,Fragments x0
+碎片合成,Fragment Synthesis
+碎片磁铁,Fragment Magnet
+礼包,Bundle
+祈祷,Pray
+神 经 链 接  ·  觉 醒 时 刻,神 N E U R A L   L I N K  ·  A W A K E N I N G
+神秘力量污染了你！污染增加并获得 EP。 ,A mysterious force polluted you! Pollution increased and you gained EP. 
+神秘力量！攻击+2 防御+2,"Mysterious Force! ATK +2, DEF +2"
+神秘商店,Mystery Shop
+神秘声音,Mysterious Voice
+神秘宝箱,Mysterious Chest
+神秘宝箱开启！获得了奖励！,The Mysterious Chest opened! You got a reward!
+神秘房间,Mysterious Room
+神秘的馈赠，来自虚空深处的礼物。它包含着未知的力量与秘密。,A mysterious gift from deep in the void. It holds unknown power and secrets.
+神秘祭坛,Mysterious Altar
+神秘馈赠,Mysterious Gift
+神经同步,Neural Sync
+神经觉醒完美！,Neural Awakening perfect!
+神经连接 · 复刻开始！拖拽节点依次连接,Neural Link · Replica started! Drag nodes to connect in order
+神经连接中,Neural link connecting
+神经连接层,Neural Link Layer
+"神经连接：拖拽节点复刻神经通路
+Perfect 永久获得这只怪物的身体蓝图","Neural Link: drag nodes to replicate the neural pathway
+Perfect permanently gains this monster's body blueprint"
+神经连接：拖拽节点复刻通路！,Neural Link: drag nodes to replicate the pathway!
+祭坛发出光芒，你获得了祝福！,The altar glows — you received a blessing!
+"祭坛可固化记忆
+死亡回到锚定楼层","The Altar can Solidify Memory
+Death returns you to the anchored floor"
+禁止逃跑，怪物ATK×1.2，EP×2,"No fleeing, monster ATK x1.2, EP x2"
+禁逃+怪物狂暴+ATK×1.3，EP×2.5,"No fleeing + monster enrage + ATK x1.3, EP x2.5"
+禁逃+怪物狂暴+吸血+HP×1.5，EP×3.5,"No fleeing + monster enrage + lifesteal + HP x1.5, EP x3.5"
+离开,Leave
+种子工具,Seed Tool
+种子工具包,Seed Toolkit
+秒存活,s survived
+移,Move
+稀有,Rare
+稀有发现,Rare Find
+稳固 — 攻击+1 HP+4,"Steady — ATK +1, HP +4"
+稳固 — 攻击+2 HP+8 防御+1,"Steady — ATK +2, HP +8, DEF +1"
+稳固 — 攻击+3 HP+8 防御+3 15% 相位躲避,"Steady — ATK +3, HP +8, DEF +3, 15% Phase Dodge"
+稳定 — 攻击+2 HP+6 防御+1,"Stable — ATK +2, HP +6, DEF +1"
+稳定侵蚀,Stable Erosion
+穿梭于虚实之间。在阴影中给予致命一击。,"It slips between reality and illusion, striking a lethal blow from the shadows."
+穿甲,Piercing
+穿越四大章节，暗塔深处无人归来。,Cross four chapters; none return from the Dark Tower's depths.
+穿透 — 攻击+4 15% 无视 DEF。代价 HP-2,"Pierce — ATK +4, 15% Ignore DEF. Cost: HP -2"
+穿透虚实,Piercing the Veil
+突破循环,Break the Loop
+立即回复25%生命上限,Instantly restore 25% Max HP
+章,Chapter
+章一: 前厅与污染边缘,Ch.1: Antechamber and the Pollution Rim
+章三: 深层脉络,Ch.3: Deep Veins
+章二: 裂变层区,Ch.2: Fission Strata
+第 1 层 — 入口通道已解锁。警告：污染值已初始化。,第 Floor 1 — Entrance Corridor unlocked. Warning: Pollution value initialized.
+第1轮 · F1层,Round 1 · F1
+"第一个是它被种下的日子.
+","The first is the day it was planted.
+"
+第三个... 它说不出来了。,The third... it cannot say.
+"第二个是它吸收第一个人的日子.
+","The second is the day it absorbed the first person.
+"
+等待开始,Waiting to start
+签,Sign
+签到,Sign In
+简单稳定 — 攻击+2 HP+3 防御+2,"Simple & Stable — ATK +2, HP +3, DEF +2"
+管,Tube
+粘性脚,Sticky Feet
+粘液的身份,The Slime's Identity
+粘贴之前导出的存档文本,Paste a previously exported save text
+粘贴存档文本...,Paste save text...
+精准 — 攻击+4 25% 暴击。代价 HP-2,"Precise — ATK +4, 25% Crit. Cost: HP -2"
+精准 — 攻击+8 18% 暴击。代价 HP-3,"Precise — ATK +8, 18% Crit. Cost: HP -3"
+精准神经 — 攻击+2 10% 暴击。代价 HP-1,"Precise Nerve — ATK +2, 10% Crit. Cost: HP -1"
+精英,Elite
+精英 ,Elite 
+精英怪出没！做好准备再前进,Elites about! Prepare before moving on
+精英怪物,Elite Monster
+精英怪率+30%，EP奖励×1.8,"Elite rate +30%, EP reward x1.8"
+精英涌潮,Elite Surge
+精英率+40%，怪物HP×2，禁止逃跑，EP×3,"Elite rate +40%, monster HP x2, no fleeing, EP x3"
+系统,System
+系统初始化,System initialization
+紧急修复,Emergency Repair
+紫,Purple
+繁殖力 — HP+38 防御+2 回 3HP/回合。代价 攻击-3,"Fertility — HP +38, DEF +2, regen 3 HP/turn. Cost: ATK -3"
+繁育 — HP+42 防御+3 回 2HP/回合。代价 攻击-2,"Breeding — HP +42, DEF +3, regen 2 HP/turn. Cost: ATK -2"
+纯净,Purity
+纯粹的力量 — 攻击+9。代价 HP-4,Pure Force — ATK +9. Cost: HP -4
+纳米护盾,Nano Shield
+组,Group
+终域,Final Domain
+终极兵器,Ultimate Weapon
+终极典藏版,Ultimate Collector's Edition
+终极意识,Ultimate Consciousness
+终极技,Ultimate
+终极技能,Ultimate Skill
+终极技能伤害+50%,Ultimate skill damage +50%
+终极技能就绪！危急时使用,Ultimate ready! Use it in a pinch
+终焉,The End
+终焉：最终的决战即将到来，命运的十字路口。,The End: the final battle approaches — the crossroads of fate.
+终章 审判与结局,Final Chapter: Judgment and Endings
+终章: 终域回响,Final Chapter: Echo of the Final Domain
+经典,Classic
+经典探索报告,Classic Exploration Report
+经典模式,Classic Mode
+结局,Ending
+绝地求生,Last Stand
+绞缠藤蔓,Winding Vines
+绞缠藤蔓的年轮,Rings of the Winding Vines
+继续,Continue
+继续寄生,Continue Parasitism
+续航,Sustain
+维度裂隙,Dimensional Rift
+综合 · 今日,All-time · Today
+综合 · 全时段,All-time · All Time
+综合 · 本周,All-time · This Week
+绿色一栏,The green row
+网,Net
+网 — 攻击+1 30% 眩晕,"网 Net — ATK +1, 30% Stun"
+群体,Group
+群攻,AOE
+翅膀覆盖着致幻鳞粉的夜行生物。靠近时会产生短暂幻觉。,A nocturnal creature whose wings are covered in hallucinogenic scale-dust. Causes brief hallucinations up close.
+翅鳞,Wing Scales
+翼,Wing
+职业,Class
+职业 · 巨像,Class · Colossus
+职业 · 幽影,Class · Phantom
+职业 · 机械,Class · Mech
+职业 · 虫群,Class · Swarm
+职业 · 血裔,Class · Bloodkin
+职业解锁券x1,Class Unlock Voucher x1
+职业解锁券x2,Class Unlock Voucher x2
+肌肉增生剂,Muscle Growth Agent
+育种器,Breeding Apparatus
+背水一战,Last Stand
+胞核浓缩液,Cell-Core Concentrate
+胶,Glue
+能入侵意识的精神寄生体。与它对视会看到自己最深的恐惧。,A psychic parasite that invades minds. Meet its gaze and see your deepest fear.
+能量核,Energy Core
+能量核 — 攻击+2 HP+5 CD-50%,"Energy Core — ATK +2, HP +5, CD -50%"
+脆弱,Fragile
+脆弱之体,Fragile Body
+脑,Brain
+脚,Foot
+腐化泰坦,Corrupted Titan
+腐蚀,Corrosion
+腐蚀抵抗,Corrosion Resistance
+腐败共生,Corrupt Symbiosis
+腿,Leg
+臂,Arm
+自动攻击,Auto Attack
+自定义形态,Custom Form
+自愈,Self-Heal
+自爆协议,Self-Destruct Protocol
+自爆预备,Self-Destruct Standby
+自由调整形态的颜色和特效。打造专属外观。,Freely adjust your Form's colors and effects. Craft an exclusive look.
+致命一击 — 攻击+4 12% 暴击。代价 防御-1,"Lethal Strike — ATK +4, 12% Crit. Cost: DEF -1"
+致命撕裂,Deadly Rend
+致命毒 — 攻击+3 4 DOT。代价 HP-4,"Lethal Poison — ATK +3, 4-turn DOT. Cost: HP -4"
+致命毒 — 攻击+4 3 DOT。代价 HP-3,"Lethal Poison — ATK +4, 3-turn DOT. Cost: HP -3"
+致命毒 — 攻击+7 6 DOT。代价 HP-3,"Lethal Poison — ATK +7, 6-turn DOT. Cost: HP -3"
+致命毒 — 攻击+7 8 DOT。代价 HP-3,"Lethal Poison — ATK +7, 8-turn DOT. Cost: HP -3"
+节制,Temperance
+芽,Bud
+英雄介绍,Hero Intro
+荆棘花园,Thorn Garden
+荆棘迷宫,Thorn Maze
+荧光在血管里流动。5款形态专属配色。,Fluorescence flows in the veins. 5 Form-exclusive color schemes.
+获取遗产能大幅提升战力，记得在附身后选择遗产,Legacies greatly boost combat power — remember to choose one after Possessing
+获得,Gained
+获得一件道具,Gained an item
+获得遗产！,Legacy gained!
+菌膜、残响或污染结晶,"Mycelium, Echoes, or Pollution Crystals"
+菌膜修复液,Mycelium Repair Fluid
+菜单 → 进化 消耗 EP 强化能力,Menu → Evolve: spend EP to boost abilities
+菜单→进化：消耗EP强化能力,Menu → Evolve: spend EP to boost abilities
+菜单中可打开进化系统,The Evolution system can be opened from the menu
+"菜单里打开残雪商店, 用EP补给强化",Open the Echo Shop in the menu; use EP for supplies and upgrades
+蓄力,Charging
+蓄力中,Charging...
+蓄力重击,Charged Heavy Strike
+薄甲 — HP+15 防御+1,"Light Armor — HP +15, DEF +1"
+藤,Vine
+藤蔓芽,Vine Bud
+藤蔓身,Vine Body
+藤鞭 — 攻击+1 HP+5 AOE 攻击,"Vine Whip — ATK +1, HP +5, AOE attack"
+虚,Void
+虚 虚空,虚 Void Void
+虚化,Phase Shift
+虚弱,Weakened
+虚弱时可附身获取新身体蓝图,Possess when weakened to gain a new body blueprint
+虚弱时按「附身」获取怪物身体蓝图,Press 「Possess」 when weakened to gain the monster's body blueprint
+虚无 — HP+30 20% 相位躲避,"Nothingness — HP +30, 20% Phase Dodge"
+虚无材质 — HP+48 防御+4。代价 攻击-3,"Void Matter — HP +48, DEF +4. Cost: ATK -3"
+虚空,The Void
+虚空低语,Void Whisper
+虚空低语：来自虚空深处的声音，包含着古老的知识。,"Void Whisper: a voice from deep in the void, holding ancient knowledge."
+虚空体,Void Body
+虚空侵蚀,Void Erosion
+虚空兽,Void Beast
+虚空巨像,Void Colossus
+虚空幼龙,Void Whelp
+虚空潜伏者,Void Lurker
+虚空爪,Void Claw
+虚空皮,Void Hide
+虚空脑,Void Brain
+虚空腿,Void Leg
+虚空行者,Void Walker
+虚空闪避,Void Dodge
+虚空：虚空的真相，万物的尽头。,"The Void: the truth of the void, the end of all things."
+虫,Insect
+虫 虫类,虫 Insect Bug
+虫后,Brood Queen
+虫后脑,Brood Queen Brain
+虫后腹,Brood Queen Abdomen
+虫群之心,Heart of the Swarm
+虫群协议,Swarm Protocol
+虫群意志,Will of the Swarm
+虫群结局,Swarm Ending
+虹吸,Siphon
+蛇,Snake
+蛇头A,Snake Head A
+蛇头B,Snake Head B
+蛇身,Snake Body
+蛛,Spider
+蛛网,Spider Web
+蛛网下的发现,Discovery Beneath the Web
+"蛛网深处裹着一个金属盒, 已经锈迹斑斑.
+","A metal box wrapped deep in the web, rusted through.
+"
+蛛网碎片,Web Fragment
+蛛网陷阱,Web Trap
+蛛腿,Spider Leg
+蛾脑,Moth Brain
+蛾腿,Moth Leg
+蜂,Bee
+蜂王脑,Queen Bee Brain
+蜂翼,Bee Wing
+蜂躯,Bee Torso
+蜗,Snail
+蜘蛛丝,Spider Silk
+蜘蛛脑,Spider Brain
+蜥,Lizard
+蝎,Scorpion
+蝎甲,Scorpion Armor
+蝎脑,Scorpion Brain
+蝎腿,Scorpion Leg
+蝗,Locust
+蝠,Bat
+蝠腿,Bat Leg
+蝶,Butterfly
+融合,Fusion
+融合抵抗,Fusion Resist
+融合记忆,Fusion Memory
+螳螂脑,Mantis Brain
+螳螂腿,Mantis Leg
+螺旋桨,Propeller
+蟑,Cockroach
+蟑螂头,Cockroach Head
+蠕,Worm
+"蠕 <b>神经节点记录</b>
+","蠕 Worm <b>Neural Node Log</b>
+"
+蠕动者的梦,The Crawler's Dream
+蠕虫身,Worm Body
+血之永恒,Eternal Blood
+血刃 — 攻击+8 30% 流血。代价 HP-3,"Blood Blade — ATK +8, 30% Bleed. Cost: HP -3"
+血族专属皮肤,Bloodkin-exclusive Skin
+血族之夜,Night of the Bloodkin
+血族结局,Bloodkin Ending
+血族职业,Bloodkin Class
+血月狂宴,Blood Moon Revel
+血月降临,Blood Moon Descends
+血池,Blood Pool
+血液即武器。每一次受伤都让你更强，但失控的代价是彻底腐化。,Blood is your weapon. Every wound makes you stronger — but losing control means total corruption.
+血祭,Blood Sacrifice
+血肉拼装塔,Flesh Assembly Tower
+血肉拼装塔 · 成就解锁,Flesh Assembly Tower · Achievement Unlocked
+血肉拼装塔。,Flesh Assembly Tower.
+血肉拼装塔分享海报,Flesh Assembly Tower Share Poster
+血脉觉醒,Bloodline Awakening
+血裔,Bloodkin
+血裔结局,Bloodkin Ending
+行动速度+1,Action speed +1
+行动速度更快，有几率先手攻击。,Moves faster with a chance to strike first.
+袍,Robe
+被动,Passive
+被动效果: ,Passive effect: 
+被培育出的战斗型试验体。保留了狼群的狩猎本能，极具攻击性。,A combat test body bred in cultivation. It retains the pack's hunting instinct and is highly aggressive.
+"被寄生的不是血肉，而是精密的造物。
+电路与血管交融，每一次反射都算好了代价。
+机械从不抱怨——它只是执行命令。","What was infested is not flesh, but a precision creation.
+Circuits blend with veins; every reflex has a calculated cost.
+The machine never complains — it only executes."
+被污染吞噬于 F,Devoured by Pollution at F
+被附身后保留原主人的部分防御力，防御+2。,"After Possession, keeps part of the original owner's DEF: DEF +2."
+被附身时属性+20%,Stats +20% when Possessed
+裂变,Fission
+裂痕,Crack
+裂痕：现实与虚空的边界开始模糊，异常现象频发。,Crack: the boundary between reality and the void blurs; anomalies grow frequent.
+装甲强化,Armor Boost
+装甲甲虫,Armored Beetle
+装甲甲虫的甲壳,Shell of the Armored Beetle
+覆盖成空壳,Cover into an empty husk
+视野极小+污染×3+精英+30%+反伤，EP×3,"Tiny vision + Pollution x3 + elites +30% + reflect, EP x3"
+视野极小，精英率+20%，EP×2,"Tiny vision, elite rate +20%, EP x2"
+觉醒,Awakening
+觉醒：宿主意识开始觉醒，寄生体与宿主初次接触。,Awakening: the Host's consciousness stirs; the parasite makes first contact.
+角,Horn
+解锁,Unlock
+解锁全部5种职业，体验完整的进化之路。,Unlock all 5 classes and experience the full path of evolution.
+解锁游戏全部内容。包含所有职业、皮肤、功能和装饰。,"Unlock everything in the game. All classes, skins, features, and cosmetics."
+解锁状态变化则重建,Rebuild on unlock state change
+触,Touch
+触手,Tentacle
+触手A,Tentacle A
+触手B,Tentacle B
+触手体,Tentacle Body
+触手头,Tentacle Head
+触手身,Tentacle Body
+触角,Antenna
+警卫靴,Guard Boots
+警告,Warning
+警告：崩溃区域！,Warning: Collapse zone!
+记录同步正常,Record sync OK
+记忆,Memory
+"记忆共鸣强化: HP回满, ATK/防御+20%","Memory Resonance Boost: full HP, ATK/DEF +20%"
+记忆断层,Memory Gap
+记忆碎片,Memory Fragment
+记忆裂隙,Memory Rift
+记忆裂隙：在特定条件下出现的时空裂隙，连接着不同的记忆碎片。,"Memory Rift: a spacetime rift appearing under specific conditions, linking different memory fragments."
+记忆锚定,Memory Anchor
+评级,Rating
+识破,See Through
+诊断设置,Diagnostics Settings
+语言: 中文  [Switch to English],Language: Chinese  [Switch to English]
+请输入新昵称（最多8字）,Enter a new nickname (max 8 chars)
+请输入昵称...,Enter nickname...
+谨慎离开,Leave Cautiously
+财富,Wealth
+账号管理,Account Management
+贪婪,Greed
+贪婪+50EP,Greed +50 EP
+购买,Buy
+购买净化药剂,Buy Purification Potion
+购买力量卷轴,Buy Power Scroll
+贿赂,Bribe
+资源,Resources
+资源加载,Resource Loading
+资源室,Resource Room
+资源掠夺,Resource Plunder
+赏金猎人,Bounty Hunter
+赏金猎人: 击杀奖励EP x 2 但怪物HP x 1.5,Bounty Hunter: kill rewards EP x2 but monster HP x1.5
+赛博变异,Cyber Mutation
+走过去拾取,Walk over and pick it up
+赴死逃跑,Death-Defying Flee
+起始污染-10,Starting Pollution -10
+起始进化点+100,Starting EP +100
+起源,Origin
+起源：实验室的真相逐渐浮出水面，一切开始的地方。,Origin: the lab's truth surfaces — where everything began.
+超越,Transcendence
+超越肉体,Beyond Flesh
+超越：超越生死，超越寄生，超越一切。,"Transcendence: beyond life and death, beyond parasitism, beyond everything."
+超频,Overclock
+跑,Run
+跳出,Bail Out
+跳过附身,Skip Possession
+身体槽位状态,Body Slot Status
+躯,Torso
+躯干,Torso
+转化为 50 进化点,Convert to 50 EP
+轻微感染,Mild Infection
+轻量模式,Light Mode
+辅助,Support
+辐,Rad
+辐射耐受 — HP+10 防御+2,"Rad Tolerance — HP +10, DEF +2"
+辐射蟑螂,Radiation Roach
+辐射蟑螂的最后愿望,The Radiation Roach's Last Wish
+输入指定种子，挑战同一局。与朋友分享你的挑战。,Enter a seed to replay the same run. Share your challenge with friends.
+输入昵称（留空自动生成）,Enter nickname (leave empty to auto-generate)
+输入种子码...,Enter seed code...
+输入种子码与好友同台竞技，相同种子生成相同关卡。,"Enter a seed to compete with friends — same seed, same levels."
+达成幽灵结局,Reach the Ghost Ending
+达成机甲结局,Reach the Mecha Ending
+达成泰坦结局,Reach the Titan Ending
+达成结局,Reach an Ending
+达成虫群结局,Reach the Swarm Ending
+达成血族结局,Reach the Bloodkin Ending
+达成隐藏结局,Reach the Hidden Ending
+迅影,Swift Shadow
+迅捷,Swift
+迅捷碎片,Swift Fragment
+迅捷神经 — 25% 先攻。代价：脑容量小 HP-3,"Swift Nerve — 25% First Strike. Cost: small brain, HP -3"
+迅捷被动,Swift Passive
+过载充能,Overload Charge
+过载核心,Overload Core
+运行冒烟测试,Run Smoke Test
+返回图鉴,Back to Bestiary
+这一带什么都没有...,Nothing around here...
+这就是附身的力量！,This is the power of Possession!
+这座塔没有出口。只有向上走，或者成为塔的一部分。,This Tower has no exit. Only upward — or becoming part of it.
+这次到 F,This time reached F
+进,Advance
+进入下一关,Enter the next stage
+进化加速,Evolution Acceleration
+进化加速剂x5,Evolution Booster x5
+进化点,Evolution Points
+进化点x200,EP x200
+进化点x2000,EP x2000
+进化点x300,EP x300
+进化点x50,EP x50
+进化点x500,EP x500
+进化点x800,EP x800
+进化点不会随局数重置，用于永久升级,EP never resets between runs; used for permanent upgrades
+进化点获取+5%,EP gain +5%
+进化记忆,Evolution Memory
+进攻,Offense
+进行中,In Progress
+远古恐惧,Ancient Fear
+远古时代遗留的巨型构造体。动力源至今仍在运转。,A giant construct left from ancient times. Its power source still runs.
+"远古的血肉堡垒，承载着前文明最后的遗产。
+每次附身如同铸造——骨骼越厚，承受的恨意越沉。
+塔外的风暴从未停歇，但泰坦从未倒下。","An ancient fortress of flesh, bearing the last legacy of a lost civilization.
+Every Possession is a casting — the thicker the bones, the heavier the hatred they bear.
+The storm outside never rests, but the Titan never falls."
+远古石巨人,Ancient Stone Golem
+远征全通关报告,Expedition Full-Clear Report
+远征协议启动。每个 Stage 是塔的一段切面，越深越陌生。,"Expedition protocol engaged. Each Stage is a slice of the Tower — the deeper, the stranger."
+远征完成,Expedition Complete
+远征报告,Expedition Report
+远征模式,Expedition Mode
+远征没有终点，只有更深处。带上你的军团，寄生者。,"The Expedition has no end, only deeper. Bring your legion, parasite."
+远征终止报告,Expedition Terminated Report
+远征转折点 — 污染分叉抉择！,Expedition Turning Point — Pollution Fork Choice!
+连击,Combo
+连击!,Combo!
+连击加成,Combo Bonus
+连击风暴,Combo Storm
+连接有噪点 (已简化 — 教程模式),Noisy link (simplified — tutorial mode)
+连接有噪点 (路径有错),Noisy link (path has errors)
+连续击败多波敌人,Defeat multiple waves of enemies
+连续防御过多，减伤失效！,Too many consecutive defends — damage reduction disabled!
+"追求完整体验、挑战极限的闯塔者。
+全玩法：祭坛/签名/波次/赏金/反噬","For climbers seeking the full experience and ultimate challenges.
+All mechanics: Altar/Signature/Waves/Bounty/Backlash"
+适合玩家:,For players who:
+适度提升污染可增强攻击力，不必完全保持低污染,Moderately raising Pollution boosts ATK — no need to keep it low at all times
+逃,Flee
+逃离崩溃区域！,Escape the Collapse zone!
+逃跑失败,Flee failed
+逃跑失败 — 体力耗尽，当前形态崩溃！,"Flee failed — stamina exhausted, current Form collapses!"
+逃跑概率+30%,Flee chance +30%
+逃跑概率-30%,Flee chance -30%
+逃跑确认,Confirm Flee
+逃跑需付出代价：,Fleeing has a cost:
+"选 1-2 个器官装入手套
+不同器官组合能触发 Combo！","选 Pick 1-2 organs to install into the gauntlet
+Different organ combos trigger Combos!"
+选择 3 张形态卡构筑卡组,Pick 3 Form cards to build your deck
+选择一个备用形态继续,Pick a backup Form to continue
+选择一个形态槽位进行覆盖,Pick a Form slot to overwrite
+选择你的命运,Choose Your Fate
+选择保守,Choose Conservative
+选择前方路线,Choose the path ahead
+选择命运,Choose Fate
+选择头像,Choose Avatar
+选择激进,Choose Aggressive
+"选择献祭一项，为即将到来的战斗换取优势。
+被献祭的东西本局不会再回来。","Sacrifice one item to gain an edge in the coming battle.
+What is sacrificed will not return this run."
+选择碎片奖励,Choose Fragment Reward
+选择要替换的形态,Choose the Form to replace
+选择要覆盖的形态,Choose the Form to overwrite
+选择跨关奖励,Choose Cross-Stage Reward
+逐渐削弱防御,Gradually weakens DEF
+递归的观察者,The Recursive Observer
+通关,Clear
+通关25层时污染为0,Clear 25 floors with 0 Pollution
+通用,Universal
+速度,Speed
+速度/闪避/相位,Speed/Dodge/Phase
+速度提升，先手概率+20%,"Speed up, first-strike chance +20%"
+速攻,Rush
+速通 (F12 通关),Speedrun (clear at F12)
+造成伤害时恢复等量30%的生命值。,Restore HP equal to 30% of damage dealt.
+造成持续流血,Inflicts bleeding over time
+遗产效果+25% / 附身变异概率,Legacy effect +25% / Possession mutation chance
+遗产组合,Legacy Combo
+遗产腐蚀风险 / 共鸣增幅+50%,Legacy corrosion risk / Resonance boost +50%
+遗产进度推进,Legacy progress advanced
+遭到,Suffered
+遭遇怪物 → 点击攻击按钮开战,Monster encountered → tap Attack to start the battle
+配置,Config
+酸液蜘蛛,Acid Spider
+酸液触手 — 攻击+3 15% 流血。代价 防御-1,"Acid Tentacle — ATK +3, 15% Bleed. Cost: DEF -1"
+释放污染/10只分身，继承80%属性,Release Pollution/10 clones inheriting 80% stats
+重生,Rebirth
+重生：新的开始，或者是另一个轮回的起点。,"Rebirth: a new beginning, or the start of another loop."
+重甲,Heavy Armor
+重甲 — HP+65 防御+7。代价 攻击-4（厚重）,"Heavy Armor — HP +65, DEF +7. Cost: ATK -4 (heavy)"
+重算,Recalculate
+重置本层敌人位置,Reset enemy positions on this floor
+重装甲 — HP+40 防御+6。代价 攻击-3,"Heavy Plating — HP +40, DEF +6. Cost: ATK -3"
+重装甲 — HP+75 防御+8 回 3HP/回合。代价 攻击-5（太重）,"Heavy Plating — HP +75, DEF +8, regen 3 HP/turn. Cost: ATK -5 (too heavy)"
+"野性生物部件组合 — 全 攻击+5, 暴击+20%","Wild bio-part combo — All ATK +5, Crit +20%"
+金币获取+10%,Gold gain +10%
+金币获取+15%,Gold gain +15%
+金币获得+50%,Gold gained +50%
+针,Needle
+钢铁与血肉的错误融合。用装置改写战场，直到装置开始改写你。,A wrong fusion of steel and flesh. It rewrites the battlefield with devices — until the devices begin rewriting it.
+钢铁巨兽降临。用绝对力量碾压一切敌人。,A steel behemoth descends. Crush every enemy with absolute power.
+钢铁意志,Iron Will
+钩嘴,Hooked Beak
+铁,Iron
+铁壁,Iron Wall
+铁壁格挡!,Iron Wall Block!
+铁壁碎片,Iron Wall Fragment
+铁爪,Iron Claw
+铁爪 — 攻击+6 12% 暴击。代价 HP-3,"Iron Claw — ATK +6, 12% Crit. Cost: HP -3"
+铁爪猴,Iron-Claw Monkey
+铁皮浪潮,Iron Hide Tide
+铜墙铁壁,Impregnable Fortress
+链,Chain
+锁,Lock
+锈蚀机械,Rusted Machine
+锋利,Sharp
+锋利爪牙,Sharp Claws and Fangs
+锋芒,Cutting Edge
+锚,Anchor
+锚定意志: 下次附身必成功,Anchored Will: next Possession guaranteed to succeed
+锚定意志激活,Anchored Will activated
+锚点之间的楼层记忆将丢失,Floor memories between Anchors will be lost
+锚点系统未初始化,Anchor system not initialized
+镜,Mirror
+镜中低语,Whispers in the Mirror
+镜中低语：攻击+3 防御+3 生命上限+20,"Whispers in the Mirror: ATK +3, DEF +3, Max HP +20"
+镜像世界,Mirror World
+镰刀A,Sickle A
+镰刀B,Sickle B
+镰刀螳螂,Sickle Mantis
+"长按地图怪物可查看属性
+血量/攻击/防御力一目了然","Long-press a map monster to view its stats
+HP/ATK/DEF at a glance"
+长按复制下方文本，粘贴到备忘录保存,Long-press to copy the text below; paste it into Notes to keep
+闪,Dodge
+闪避,Dodge
+闪避 — 攻击+3 HP+3 15% 相位躲避。代价 防御-2,"Dodge — ATK +3, HP +3, 15% Phase Dodge. Cost: DEF -2"
+闪避 — 攻击+3 HP+4 25% 相位躲避。代价 防御-2,"Dodge — ATK +3, HP +4, 25% Phase Dodge. Cost: DEF -2"
+闪避!,Dodged!
+闪避几率,Dodge chance
+闪避概率+30%,Dodge chance +30%
+闪避率+10%,Dodge rate +10%
+闪避率+5%,Dodge rate +5%
+闪闪发光的财宝,Glittering Treasure
+闯关礼包,Stage Bundle
+闯关礼包-10层,Stage Bundle - F10
+闯关礼包-25层,Stage Bundle - F25
+闯关礼包-50层,Stage Bundle - F50
+闯关记录,Run Records
+闯塔,Run
+闯塔终止报告,Run Terminated Report
+防,Def
+防弹甲,Bulletproof Vest
+防弹甲 — HP+30 防御+5。代价 攻击-3（太重了）,"Bulletproof Vest — HP +30, DEF +5. Cost: ATK -3 (very heavy)"
+"防御 +35%
+ 反伤 +20%（受到伤害时反弹）
+ 护盾自动回复
+攻击 基准","DEF +35%
+ Reflect +20% (reflects damage taken)
+ Shield auto-regenerates
+ATK baseline"
+"防御 = 减半伤害 + 回少量 HP
+面对强敌时善用","Defense = halve damage + small HP recovery
+Use it wisely against strong enemies"
+防御+2,DEF +2
+防御+2 (每次涨价),DEF +2 (price rises each purchase)
+防御+20%,DEF +20%
+防御+3,DEF +3
+防御+4,DEF +4
+"防御+6, 生命上限+80","DEF +6, Max HP +80"
+防御传承,DEF Legacy
+防御力+,DEF +
+防御力+3,DEF +3
+防御可减半伤害+回HP,Defense halves damage + restores HP
+防御可减半伤害+恢复HP,Defense halves damage + restores HP
+防御强化,DEF Boost
+防御成功！善用防御可减半伤害,Defense succeeded! Good defense halves damage
+阶段性挑战模式，解锁特殊奖励,Stage-based challenge mode with special rewards
+附,Possess
+附身 ,Possess 
+"附身+10%, 污染+5变+3","Possess +10%, Pollution +5→+3"
+附身+40%,Possess +40%
+"附身-20%, 防御+5","Possess -20%, DEF +5"
+附身/吸血/寄生,Possess/Lifesteal/Parasitism
+附身10种不同生物,Possess 10 different creatures
+附身5种不同生物,Possess 5 different creatures
+"附身和拼装会积累污染
+≥30%组件开始抖动
+≥90%强制融合重组","Possessing and assembling build up Pollution
+Parts tremble at ≥ 30%
+Forced fusion reassembly at ≥ 90%"
+附身怪物获取器官,Possess monsters to gain organs
+附身成功率+12%,Possession success rate +12%
+附身成功率+15%，附身后继承更多属性。,Possession success rate +15%; inherit more stats after Possessing.
+附身成功率+5%,Possession success rate +5%
+附身率+10%,Possess rate +10%
+附身率+5%,Possess rate +5%
+附身窗口,Possession Window
+附身遗产,Possession Legacy
+陌生,Unfamiliar
+降低玩家攻击力10%,Lowers player ATK by 10%
+限定内容,Limited Content
+限定史诗皮肤,Limited Epic Skin
+限定称号,Limited Title
+限时挑战模式，追求高分快速通关,Timed challenge mode — chase high scores and fast clears
+限时限购。传说级形态解锁 + 专属称号。,Limited-time offer. Legendary Form unlock + exclusive title.
+限时限购。机械职业永久解锁 + 专属皮肤。,Limited-time offer. Mech class permanent unlock + exclusive skin.
+限时限购。血族职业永久解锁 + 专属皮肤。,Limited-time offer. Bloodkin class permanent unlock + exclusive skin.
+限购-传说形态,Limited - Legendary Form
+限购-机械核心,Limited - Mech Core
+限购-血族觉醒,Limited - Bloodkin Awakening
+限购礼包,Limited Bundle
+陷阱,Trap
+隐私政策,Privacy Policy
+隐藏,Hide
+隐藏事件,Hidden Event
+隐藏结局,Hidden Ending
+难度峰值 — 最后准备,Difficulty Peak — Final Preparation
+难度爬升 — 精英出现,Difficulty Climb — Elites Appear
+难度逐关递增,Difficulty rises every stage
+零号容器,Container Zero
+零号容器 — 最终Boss,Container Zero — Final Boss
+零号意识,Zero Consciousness
+雾,Fog
+霓虹污染,Neon Pollution
+青→金→橙红→红,Cyan→Gold→Orange-Red→Red
+靴,Boots
+鞋,Shoes
+鞘翅,Elytra
+音效设置,Sound Settings
+顶边,Top Edge
+顶部一大块空白,A big blank block at the top
+预知,Foresight
+预见未来,See the Future
+预警期,Warning Period
+领,Claim
+领主 — HP+85 防御+7 回 5HP/回合。代价 攻击-4,"Overlord — HP +85, DEF +7, regen 5 HP/turn. Cost: ATK -4"
+领主核心,Overlord Core
+领主爪A,Overlord Claw A
+领主爪B,Overlord Claw B
+领主甲,Overlord Armor
+领袖,Leader
+领袖决策 — 攻击+7 15% 暴击。代价 HP-3,"Leader's Call — ATK +7, 15% Crit. Cost: HP -3"
+领袖碎片,Leader Fragment
+额外护甲+15,Extra armor +15
+额外攻击 — 攻击+3。代价 防御-1,Extra Attack — ATK +3. Cost: DEF -1
+额外攻击 — 攻击+5。代价 HP-2,Extra Attack — ATK +5. Cost: HP -2
+额外攻击 — 攻击+5。代价 防御-1,Extra Attack — ATK +5. Cost: DEF -1
+额外攻击一次,One extra attack
+飞行 — 攻击+1 HP+2 15% 闪避,"Flight — ATK +1, HP +2, 15% Dodge"
+飞行 — 攻击+1 HP+3 20% 闪避,"Flight — ATK +1, HP +3, 20% Dodge"
+饥荒时代,Famine Era
+馈赠,Boon
+首,Head
+首个选择点 — 宿主抉择,First choice point — Host decision
+首回合伤害×1.5,First-turn damage x1.5
+首次受到致命伤害时以1HP存活，每场战斗触发一次。,Survives the first lethal damage with 1 HP; triggers once per battle.
+首次成功附身,First successful Possession
+首次致死时复活,Revive on first lethal hit
+驾驭污染获得强大力量,Master Pollution to gain great power
+骨,Bone
+高攻击/暴击,High ATK/Crit
+高暴击率,High crit rate
+高污染会降低防御，建议携带防御类遗产抵消负面效果,High Pollution lowers DEF — carry defensive Legacies to offset the penalty
+高生命/高防御,High HP / High DEF
+高速 — 攻击+2 HP+4 30% 先攻。代价 防御-1,"High Speed — ATK +2, HP +4, 30% First Strike. Cost: DEF -1"
+高速 — 攻击+3 HP+3 25% 先攻。代价 防御-1,"High Speed — ATK +3, HP +3, 25% First Strike. Cost: DEF -1"
+高闪避,High Dodge
+高防御,High DEF
+魂,Soul
+魔,Demon
+鲜血渴望,Bloodthirst
+黄,Yellow
+黄金礼包,Golden Bundle
+鼓舞士气,Rally the Troops
+鼠,Rat
+鼠脑,Rat Brain
+鼠腿,Rat Leg
+鼠躯,Rat Torso
+龙,Dragon
+龙爪A,Dragon Claw A
+龙翼,Dragon Wing
+龙躯,Dragon Torso
+龙首,Dragon Head
+龙鳞 — HP+75 防御+6。代价 攻击-3,"Dragon Scale — HP +75, DEF +6. Cost: ATK -3"
+，这次还不够。,", still not enough this time."
+"
+污染降低 {0}","
+ Pollution reduced by {0}"
+  (剩余{0}回合),  ({0} turns remaining)
+  (历史最高 F{0}),  (Best F{0})
+"  root 宽={0}, 5×_slotW+4×_slotGap={1}","  root w={0}, 5×_slotW+4×_slotGap={1}"
+"  root 左下 canvas绝对=({0}, {1}), 右上=({2}, {3})","  root BL canvas abs=({0}, {1}), TR=({2}, {3})"
+  slot[{0}] x_root={1}..{2}  canvas绝对x={3}..{4}  宽={5},  slot[{0}] x_root={1}..{2}  canvas abs x={3}..{4}  w={5}
+  |  奖励: {0},  |  Bonus: {0}
+  ·  完成 {0}%,  ·  Completed {0}%
+  奖励: {0},  Bonus: {0}
+  攻击+{0} + Combo攻击+{1} = +{2},  ATK+{0} + Combo ATK+{1} = +{2}
+  防御+{0},  DEF+{0}
+ <color=#ff0>(连击+{0}%)</color>, <color=#ff0>(Combo +{0}%)</color>
+ UI系统创建正常 (根节点: {0}), UI system OK (root: {0})
+ {0} echoes 购买, Buy with {0} echoes
+ {0} 减少污染, {0} reduces Pollution
+ 不足（{0}）, Insufficient ({0})
+ 不足（拥有 {0}）, Insufficient (have {0})
+" 吞噬记忆 → ATK +{0}, DEF +{1}"," Devour Memory → ATK +{0}, DEF +{1}"
+ 回合补偿+{0}EP, Turn compensation +{0} EP
+ 存档系统正常 (目录: {0}), Save system OK (dir: {0})
+ 审判正确！+50EP ({0}/{1}), Judgment correct! +50 EP ({0}/{1})
+ 对 {0} 造成 {1} 点伤害, Dealt {1} damage to {0}
+ 已解锁 {0}！, {0} unlocked!
+ 献祭形态[{0}] → Boss 难度 -15%, Sacrifice Form [{0}] → Boss difficulty -15%
+ 献祭锚点[{0}] → Boss ATK -20%, Sacrifice Anchor [{0}] → Boss ATK -20%
+ 记忆锚点激活 -{0}EP, Memory Anchor activated -{0} EP
+ 读取记忆 → ATK +{0}, Read Memory → ATK +{0}
+ 购买 ({0}), Buy ({0})
+ 购买解锁 ({0}), Unlock ({0})
+(当前HP: {0}/{1}),(Current HP: {0}/{1})
++{0}辐,+{0} Rad
+<color=#00ccff>◈ {0}: {1} ({2}回合){3}</color>,<color=#00ccff>◈ {0}: {1} ({2} turns){3}</color>
+<color=#00ccff>◈ {0}: 造成{1}点污染伤害</color>,<color=#00ccff>◈ {0}: dealt {1} pollution damage</color>
+<color=#00ccff>◈ 强制共鸣测试：从 {0} 切换到 {1}</color>,<color=#00ccff>◈ Forced Resonance test: switching from {0} to {1}</color>
+<color=#00ccff>◈共鸣+{0}%</color>,<color=#00ccff>◈ Resonance +{0}%</color>
+<color=#00ff88>♻ 再生 +{0}HP</color>,<color=#00ff88>♻ Regen +{0} HP</color>
+<color=#00ff88>你成功夺取了 {0} 的身体！</color>,<color=#00ff88>You seized {0}'s body!</color>
+<color=#00ffcc>══ 第 {0} 关开始 ══</color>,<color=#00ffcc>══ Stage {0} begins ══</color>
+<color=#00ffcc>★ 第 {0} 关通关！选择一项永久奖励进入下一关</color>,<color=#00ffcc>★ Stage {0} cleared! Pick a permanent reward to advance</color>
+<color=#00ffcc>当前EP: {0} (足够)</color>,<color=#00ffcc>Current EP: {0} (enough)</color>
+<color=#00ffd0> 协同攻击 · {0}追加 {1} 伤害</color>,<color=#00ffd0> Coordinated attack · {0} adds {1} damage</color>
+<color=#00ffd0>DEF 污染抵抗: 减少{0}%</color>,<color=#00ffd0>DEF Pollution Resist: -{0}%</color>
+<color=#00ffd0>意识转移至 {0}！</color>,<color=#00ffd0>Consciousness transferred to {0}!</color>
+<color=#44cc44> 再生 +{0}HP</color>,<color=#44cc44> Regen +{0} HP</color>
+<color=#4af>获得 EP +{0}</color>,<color=#4af>Gained EP +{0}</color>
+<color=#66ffcc>[生] 器官再生 +{0}HP</color>,<color=#66ffcc>[Bio] Organ regen +{0} HP</color>
+<color=#66ffcc>[生]无视{0}%DEF</color>,<color=#66ffcc>[Bio] Ignore {0}% DEF</color>
+<color=#66ffcc>[生]防御-{0}</color>,<color=#66ffcc>[Bio] DEF -{0}</color>
+<color=#88aa44>[植] 荆棘反伤 -{0}HP</color>,<color=#88aa44>[Plant] Thorn reflect -{0} HP</color>
+<color=#88cc88>DEF 净化回复 +{0}HP</color>,<color=#88cc88>DEF Purify heal +{0} HP</color>
+<color=#88ccff>[生] 闪避成功！伤害减半 → {0}</color>,<color=#88ccff>[Bio] Dodge success! Damage halved → {0}</color>
+<color=#88ddff>轴线+{0}%</color>,<color=#88ddff>Axis +{0}%</color>
+<color=#88ff88>HP 吸血 +{0}HP</color>,<color=#88ff88>HP Lifesteal +{0} HP</color>
+<color=#88ff88>◈ {0}: 回复{1}HP</color>,<color=#88ff88>◈ {0}: restored {1} HP</color>
+<color=#88ff88>◈ 寄生吸取 +{0}HP</color>,<color=#88ff88>◈ Parasitic Drain +{0} HP</color>
+<color=#88ff88>巨 遗产回复 +{0}HP</color>,<color=#88ff88>Giant Legacy heal +{0} HP</color>
+<color=#9900ff>辐 零号容器释放腐蚀波！污染+{0}</color>,<color=#9900ff>Rad Container Zero releases corrosion wave! Pollution +{0}</color>
+<color=#a040f0>★ 遗产发动：感知到 {0} 个敌人的位置</color>,<color=#a040f0>★ Legacy triggered: sensed {0} enemies</color>
+<color=#a4a>吸血+{0}</color>,<color=#a4a>Lifesteal +{0}</color>
+<color=#aa44ff>[生] 器官毒素 -{0}HP</color>,<color=#aa44ff>[Bio] Organ toxin -{0} HP</color>
+<color=#aa44ff>◈ 毒蚀 -{0}HP</color>,<color=#aa44ff>◈ Poison Corrosion -{0} HP</color>
+<color=#aa44ff>● 遗产毒素 -{0}HP</color>,<color=#aa44ff>● Legacy toxin -{0} HP</color>
+<color=#aa66ff>[生] 污染爆发！-{0}HP</color>,<color=#aa66ff>[Bio] Pollution Burst! -{0} HP</color>
+"<color=#aaddff>DEF 意识连接稳定, 污染极低 +{0}</color>","<color=#aaddff>DEF Consciousness link stable, very low Pollution +{0}</color>"
+<color=#aaddff>巨 形态熟练度提升 +{0}%</color>,<color=#aaddff>Giant Form proficiency up +{0}%</color>
+<color=#aaddff>遗产槽位: {0}</color>,<color=#aaddff>Legacy slots: {0}</color>
+<color=#b455ff>◈ 隐藏发现</color> {0},<color=#b455ff>◈ Hidden discovery</color> {0}
+<color=#bb88ff>★ 获得遗产: {0} {1}</color>,<color=#bb88ff>★ Legacy gained: {0} {1}</color>
+<color=#bb88ff>★ 遗产替换: {0} {1}</color>,<color=#bb88ff>★ Legacy replaced: {0} {1}</color>
+<color=#c6f>{0} 意识裂隙 — 附身窗口开启!</color>,<color=#c6f>{0} consciousness rift — Possession window open!</color>
+<color=#cc44aa> 词条吸血 +{0}HP</color>,<color=#cc44aa> Trait lifesteal +{0} HP</color>
+"<color=#cc66ff>[生] {0} 被眩晕/恐惧, 跳过本回合!</color>","<color=#cc66ff>[Bio] {0} stunned/feared, skips this turn!</color>"
+<color=#ff006e>EP不足（{0}/{1}），回滚失败</color>,"<color=#ff006e>Not enough EP ({0}/{1}), rollback failed</color>"
+<color=#ff006e>◆◆◆ 交易被识破！</color> <color=#ffcc00>{0}狂暴ATK×1.5</color> <color=#ff006e>污染+{1}</color>,"<color=#ff006e>◆◆◆ Trade seen through!</color> <color=#ffcc00>{0} enraged, ATK x1.5</color> <color=#ff006e>Pollution +{1}</color>"
+<color=#ff006e>◆◆◆ 反噬！</color> <color=#ff6b35>HP-{0}</color> <color=#ffcc00>{1}狂暴ATK×1.5</color> <color=#ff006e>污染+{2}</color>,"<color=#ff006e>◆◆◆ Backlash!</color> <color=#ff6b35>HP -{0}</color> <color=#ffcc00>{1} enraged, ATK x1.5</color> <color=#ff006e>Pollution +{2}</color>"
+<color=#ff006e>◆◆◆ 意识割裂！</color> <color=#00c8ff>防御-{0}</color> <color=#00ffd0>{1}回复{2}HP</color> <color=#ff006e>污染+{3}</color>,<color=#ff006e>◆◆◆ Mind Rend!</color> <color=#00c8ff>DEF -{0}</color> <color=#00ffd0>{1} restored {2} HP</color> <color=#ff006e>Pollution +{3}</color>
+<color=#ff006e>巨 吞噬！对你造成 {0} 伤害({1} 原伤-{2}防)并恢复 {3} HP</color>,<color=#ff006e>Giant Devour! Deals {0} damage to you ({1} raw - {2} DEF) and restores {3} HP</color>
+<color=#ff006e>当前EP: {0} (不足)</color>,<color=#ff006e>Current EP: {0} (insufficient)</color>
+<color=#ff3300>怒 虚空爆发！{0}伤害({1} 原伤-{2}防) + 污染+{3}</color>,<color=#ff3300>Rage Void Burst! {0} damage ({1} raw - {2} DEF) + Pollution +{3}</color>
+<color=#ff4444>✖ {0} 形态已死亡，无法再切换</color>,"<color=#ff4444>✖ {0} Form is dead, cannot switch again</color>"
+<color=#ff4444>共鸣反噬 -{0}HP</color>,<color=#ff4444>Resonance backlash -{0} HP</color>
+<color=#ff4444>形态 {0} 已死亡，无法切换！</color>,"<color=#ff4444>Form {0} is dead, cannot switch!</color>"
+<color=#ff4444>无法加载形态 {0}！</color>,<color=#ff4444>Failed to load Form {0}!</color>
+<color=#ff6600>怒 污染变异: {0} → {1}</color>,<color=#ff6600>Rage Pollution Mutation: {0} → {1}</color>
+<color=#ff6600>怒 遗产腐蚀: {0} 效果变异!</color>,<color=#ff6600>Rage Legacy Corrosion: {0} effect mutated!</color>
+<color=#ff6666>[生] 流血 -{0}HP</color>,<color=#ff6666>[Bio] Bleed -{0} HP</color>
+<color=#ff66cc>辐 死亡脉冲 +{0}HP</color>,<color=#ff66cc>Rad Death Pulse +{0} HP</color>
+<color=#ff66cc>辐 污染共鸣 +{0}</color>,<color=#ff66cc>Rad Pollution Resonance +{0}</color>
+<color=#ff66cc>辐 腐蚀之体 反击-{0}</color>,<color=#ff66cc>Rad Corrosive Body counter -{0}</color>
+<color=#ff8800>敌人 {0} 已死亡，战斗结束</color>,"<color=#ff8800>Enemy {0} is dead, battle over</color>"
+<color=#ffaa44>◈ 二连击 +{0}</color>,<color=#ffaa44>◈ Double Strike +{0}</color>
+<color=#ffaa66>[生] 反击！-{0}HP</color>,<color=#ffaa66>[Bio] Counter! -{0} HP</color>
+<color=#ffaa66>[生] 额外攻击! -{0}HP</color>,<color=#ffaa66>[Bio] Extra attack! -{0} HP</color>
+<color=#ffaa66>◈ 永久回复 +{0}HP</color>,<color=#ffaa66>◈ Permanent heal +{0} HP</color>
+<color=#ffcc00>† 购买了 {0}</color>,<color=#ffcc00>† Purchased {0}</color>
+"<color=#ffcc00>形态链！{0}替死, HP恢复到 {1}</color>","<color=#ffcc00>Form Chain! {0} took the death, HP restored to {1}</color>"
+<color=#ffcc00>连击+{0}%</color>,<color=#ffcc00>Combo +{0}%</color>
+<color=#ffd700> 发现物品：{0}</color>,<color=#ffd700> Item found: {0}</color>
+<color=#ffd700><b>★ {0} 解锁！</b></color>,<color=#ffd700><b>★ {0} unlocked!</b></color>
+<color=#ffd700><b>★ 成就解锁: {0}</b></color>,<color=#ffd700><b>★ Achievement unlocked: {0}</b></color>
+<color=#ffd700><b>⭐ 发现稀有怪物: {0}！</b></color>,<color=#ffd700><b>⭐ Rare monster discovered: {0}!</b></color>
+<color=#ffff00>死亡拒绝! 复活{0}%HP!</color>,<color=#ffff00>Death Refusal! Revived with {0}% HP!</color>
+<color=#{0}>ATK{1}</color> <color=#{2}>◆{3}</color> <color=#{4}>EP:{5}</color> <color=#{6}>DEF{7}</color> <color=#{8}>辐{9}%{10}</color>{11},<color=#{0}>ATK{1}</color> <color=#{2}>◆{3}</color> <color=#{4}>EP:{5}</color> <color=#{6}>DEF{7}</color> <color=#{8}>Rad{9}%{10}</color>{11}
+<color=#{0}>{1} 污染阶段: {2}</color>,<color=#{0}>{1} Pollution Stage: {2}</color>
+<color=#{0}>◆ 污染提示: {1}</color>,<color=#{0}>◆ Pollution hint: {1}</color>
+ATK {0} 羁绊 Lv.{1}！ATK/DEF +{2}%,ATK {0} Bond Lv.{1}! ATK/DEF +{2}%
+ATK 共鸣羁绊+1 (当前{0}次),ATK Resonance Bond +1 (now {0})
+ATK 神秘宝箱！获得 {0} EP,ATK Mystery Chest! Gained {0} EP
+ATK 神秘宝箱！获得{0}EP,ATK Mystery Chest! Gained {0} EP
+ATK 遭遇 {0}！(HP:{1} ATK:{2} DEF:{3}),ATK Encountered {0}! (HP:{1} ATK:{2} DEF:{3})
+ATK倍率: x{0}  DEF倍率: x{1},ATK mult: x{0}  DEF mult: x{1}
+BOSS {0} 已击败,BOSS {0} defeated
+BOSS 战 [{0}/{1}],BOSS Fight [{0}/{1}]
+DEF {0} 不具敌意。,DEF {0} shows no hostility.
+DEF {0} 反击概率,DEF {0} counter chance
+DEF 休息回复 {0} HP,DEF Rest restored {0} HP
+DEF 休息恢复了 {0} HP,DEF Rest recovered {0} HP
+DEF 发现宝藏！+{0}EP,DEF Treasure found! +{0} EP
+ECHO · 残响  +{0},ECHO · Echo  +{0}
+EP不足({0}),Not enough EP ({0})
+F{0} 战斗,F{0} Battle
+HP <color=#00ffd0>{0} 恢复了 {1} HP!</color>,HP <color=#00ffd0>{0} restored {1} HP!</color>
+HP 攻击恢复 {0}% 伤害,HP Heal {0}% of damage on attack
+HP 最大生命 +{0},HP Max HP +{0}
+HP 每回合恢复 {0}% HP,HP Restore {0}% HP per turn
+HP吸血{0},HP lifesteal {0}
+HP回合{0},HP per turn {0}
+"Mono内存: {0}
+","Mono memory: {0}
+"
+R{0} 你→<color=#4a4>{1}</color>,R{0} You→<color=#4a4>{1}</color>
+[!] 触发陷阱！受到 {0} 点伤害,[!] Trap triggered! Took {0} damage
+"[BioAssemblyHUD] Built: AnchoredY={0}, rootH={1}, comboBar=top(按钮下方)","[BioAssemblyHUD] Built: AnchoredY={0}, rootH={1}, comboBar=top(below buttons)"
+"[BioAssemblyHUD] HandleGameStateChanged 异常: {0}
+{1}","[BioAssemblyHUD] HandleGameStateChanged exception: {0}
+{1}"
+[Diagnostics] FPS:{0} | 帧时间:{1}ms | 内存:{2} | 场景:{3} | 对象数:{4},[Diagnostics] FPS:{0} | Frame time:{1}ms | Memory:{2} | Scene:{3} | Objects:{4}
+[Diagnostics] 严重内存警告: {0} (阈值={1}),[Diagnostics] Critical memory warning: {0} (threshold={1})
+[Diagnostics] 严重性能警告: FPS={0} (阈值={1}),[Diagnostics] Critical FPS warning: {0} (threshold={1})
+[Diagnostics] 内存警告: {0} (阈值={1}),[Diagnostics] Memory warning: {0} (threshold={1})
+[Diagnostics] 帧时间警告: {0}ms (阈值={1}ms),[Diagnostics] Frame time warning: {0}ms (threshold={1}ms)
+[Diagnostics] 性能警告: FPS={0} (阈值={1}),[Diagnostics] Performance warning: FPS={0} (threshold={1})
+[GuestAuthManager.Logout] Directory.Delete 失败(retry={0}): {1},[GuestAuthManager.Logout] Directory.Delete failed (retry={0}): {1}
+[GuestAuthManager.Logout] Saves 目录已删除 (retry={0}),[GuestAuthManager.Logout] Saves directory deleted (retry={0})
+"[GuestAuthManager.Logout] 开始注销, persistentDataPath={0}","[GuestAuthManager.Logout] Logout started, persistentDataPath={0}"
+[GuestAuthManager.Logout] 覆盖 {0} 失败: {1},[GuestAuthManager.Logout] Overwrite {0} failed: {1}
+[GuestAuthManager.Logout] 遍历文件失败: {0},[GuestAuthManager.Logout] File traversal failed: {0}
+"[InstallOrgansFromMonster] osp={0}, bas={1} — 协程提前退出!","[InstallOrgansFromMonster] osp={0}, bas={1} — coroutine exited early!"
+[InstallOrgansFromMonster] 开始! monsterId={0},[InstallOrgansFromMonster] Started! monsterId={0}
+[L10n] 词库加载失败: {0},[L10n] Dictionary load failed: {0}
+"[ModuleUnlock] Short 模式完成(victory={0}), 已解锁 Classic/Expedition/Challenge 模式","[ModuleUnlock] Short mode completed (victory={0}), unlocked Classic/Expedition/Challenge modes"
+[OrganSelectPanel.Show] monsterId={0} 没有器官! 直接回调空列表.,[OrganSelectPanel.Show] monsterId={0} has no organs! Calling back with an empty list.
+"[PossessWithQTE] QTE Perfect! monsterId={0}, 准备 InstallOrgansFromMonster","[PossessWithQTE] QTE Perfect! monsterId={0}, preparing InstallOrgansFromMonster"
+[SaveSystem.ClearAll] Directory.Delete 失败: {0} — 已清空文件内容兜底,[SaveSystem.ClearAll] Directory.Delete failed: {0} — files emptied as fallback
+[SaveSystem.ClearAll] 删文件失败 {0}: {1},[SaveSystem.ClearAll] File delete failed {0}: {1}
+[SaveSystem.ClearAll] 已删 {0} 个文件,[SaveSystem.ClearAll] Deleted {0} files
+[SaveSystem.ClearAll] 异常: {0},[SaveSystem.ClearAll] Exception: {0}
+"[SaveSystem.ClearAll] 验证: save_0.json={0}, .bak={1}","[SaveSystem.ClearAll] Verified: save_0.json={0}, .bak={1}"
+[SaveSystem.GetSaveInfo] slot {0} checksum mismatch — 存档被篡改,[SaveSystem.GetSaveInfo] slot {0} checksum mismatch — save tampered
+[SaveSystem.LoadSaveData] slot {0} checksum mismatch — 存档被篡改,[SaveSystem.LoadSaveData] slot {0} checksum mismatch — save tampered
+"[SaveSystem.Load] slot {0} checksum mismatch (expected={1}, actual={2}) — 存档被篡改, 拒绝加载","[SaveSystem.Load] slot {0} checksum mismatch (expected={1}, actual={2}) — save tampered, load refused"
+[{0}] {1}: {2} ({3}次),[{0}] {1}: {2} ({3} times)
+[测试] {0} {1}: {2} ({3}ms) - {4},[Test] {0} {1}: {2} ({3}ms) - {4}
+[测试] {0} 失败: {1},[Test] {0} failed: {1}
+[测试] 开始: {0},[Test] Started: {0}
+[空槽 {0}],[Empty slot {0}]
+[虫] {0} 与你共生,[Insect] {0} symbioses with you
+[虫] 共生形态激活: {0} (HP:{1} ATK:{2}),[Insect] Symbiotic Form active: {0} (HP:{1} ATK:{2})
+[链] 记忆锚定已激活 · F{0},[Chain] Memory Anchor active · F{0}
+[链] 锚点已激活！消耗 {0}EP,[Chain] Anchor activated! Cost {0} EP
+{0} ({1}连击),{0} ({1} combo)
+{0} {1} x3 → 合成,{0} {1} x3 → Synthesize
+{0} · 阶段{1},{0} · Phase {1}
+{0} 再生+{1},{0} Regen +{1}
+{0} 已接入。第 {1} 层开始。,{0} connected. Floor {1} begins.
+{0} 楼层签名: {1} — {2},{0} Floor Signature: {1} — {2}
+{0} 获得物品,{0} Item gained
+{0} 被击败！,{0} defeated!
+{0} 触发!,{0} triggered!
+{0} 造成 {1} 点伤害,{0} deals {1} damage
+"{0}({1}, {2}回合)","{0}({1}, {2} turns)"
+{0}: 即杀！{1} HP低于{2}%,{0}: Instant kill! {1} HP below {2}%
+{0}: 吸取 {1}HP,{0}: Drains {1} HP
+{0}: 对全体造成 {1} 伤害,{0}: Deals {1} damage to all
+{0}: 消耗 {1}HP，技能冷却重置,"{0}: Costs {1} HP, skill cooldown reset"
+{0}: 目标HP过高，造成 {1} 伤害,"{0}: Target HP too high, deals {1} damage"
+{0}: 获得护盾（{1}）,{0}: Gained shield ({1})
+{0}: 造成 {1} 伤害,{0}: Deals {1} damage
+{0}→<color=#ff006e>{1}</color> 对你造成 {2} 点伤害,{0}→<color=#ff006e>{1}</color> deals {2} damage to you
+{0}不相信你的话。,{0} doesn't believe you.
+{0}分{1}秒,{0}m {1}s
+{0}分钟前,{0} minutes ago
+{0}同意你的提议，转身离去。,{0} agrees with your offer and turns away.
+{0}回合,{0} turns
+{0}天前,{0} days ago
+{0}小时前,{0} hours ago
+{0}开始！{1} {2}：{3}{4},{0} begins! {1} {2}: {3}{4}
+{0}拒绝了你的提议！,{0} rejected your offer!
+{0}被你说服了，它决定离开。,{0} was persuaded by you and decides to leave.
+{0}选择相信你。,{0} chooses to trust you.
+{0}（{1}秒）,{0} ({1}s)
+« {0} 在网中无法行动,« {0} is webbed and cannot act
+∿ 威压成功: 满血继承 {0}/{1},∿ Intimidate succeeded: full HP inherited {0}/{1}
+∿ 意识融合: 继承目标血量 → 附身 {0}/{1},∿ Mind Fusion: inherit target HP → Possession {0}/{1}
+⏪ 当前锚定: F{0},⏪ Current anchor: F{0}
+⏪ 返回至锚点 F{0},⏪ Returned to anchor F{0}
+▲ <color=#ff8800>{0} 强化了自身!(攻击+{1}%)</color>,▲ <color=#ff8800>{0} empowered itself! (ATK +{1}%)</color>
+▼ <color=#f80>{0} 散发出危险的气息！</color>,▼ <color=#f80>{0} exudes a dangerous aura!</color>
+◆ {0} 铁壁！完全格挡 -{1},◆ {0} Iron Wall! Fully blocked -{1}
+◆ {0}轴 Lv.{1}: {2},◆ {0} axis Lv.{1}: {2}
+◆ 发现笔记：{0},◆ Note found: {0}
+◆ 防御减伤{0}%,◆ Defense reduces damage by {0}%
+◆ 防御！回复{0}HP ({1}%),◆ Defend! Restored {0} HP ({1}%)
+○ 需要 {0} EP,○ Requires {0} EP
+★ <color=#ff3344>{0} 正在蓄力...</color>,★ <color=#ff3344>{0} is charging...</color>
+★ {0} 共鸣等级提升至 {1},★ {0} Resonance level raised to {1}
+★ 神秘祝福！回复 {0} HP,★ Mystic blessing! Restored {0} HP
+★暴击{0},★Crit {0}
+♨ {0} 回复 {1} HP,♨ {0} restored {1} HP
+✕ EP不足！需要 {0}EP,✕ Not enough EP! Requires {0} EP
+⟐ 回合补偿: +{0}EP,⟐ Turn compensation: +{0} EP
+【不死】{0}复活了！恢复30%HP,【Undying】{0} revived! Restored 30% HP
+【爆炸】{0}自爆! -{1}HP,【Explosion】{0} self-destructs! -{1} HP
+下载中: {0} ({1}/{2}),Downloading: {0} ({1}/{2})
+中毒 每回合 {0} 伤害,Poisoned: {0} damage per turn
+从 <color={0}>{1}</color> 身上拆组件,Dismantle parts from <color={0}>{1}</color>
+休息恢复 {0} HP。,Rest restored {0} HP.
+休息恢复了 {0} 点生命值！,Rest recovered {0} HP!
+你成功与{0}达成协议。,You successfully struck a deal with {0}.
+你的话对{0}没有效果。,Your words had no effect on {0}.
+你进入第 {0} 层。,You entered Floor {0}.
+你选择了: {0},You chose: {0}
+先攻概率 {0},First Strike chance {0}
+共 {0} 条记录,{0} records in total
+再生+{0},Regen +{0}
+冒险失败！受到 {0} 伤害,Adventure failed! Took {0} damage
+减少污染 {0},Pollution reduced {0}
+切换→{0} HP:{1}/{2} ATK:{3} DEF:{4},Switch →{0} HP:{1}/{2} ATK:{3} DEF:{4}
+前往商店花费 {0} echoes 解锁,Visit the shop and spend {0} echoes to unlock
+加成: {0},Bonus: {0}
+区域{0},Zone {0}
+区域{0} · {1},Zone {0} · {1}
+历史快照数: {0},Snapshot count: {0}
+反击概率 {0},Counter chance {0}
+发现了宝藏！获得 {0} EP！,Treasure found! Gained {0} EP!
+发现新版本: {0},New version found: {0}
+发现稀有: {0},Rare found: {0}
+发现进化能量！获得 {0} EP。,Evolution energy found! Gained {0} EP.
+吸血 {0},Lifesteal {0}
+吸血+{0},Lifesteal +{0}
+"回滚消耗: {0} EP
+","Rollback cost: {0} EP
+"
+圣坛强化！{0} Lv.{1},Sanctuary boost! {0} Lv.{1}
+基础成功率: {0}%,Base success rate: {0}%
+"失败: {0} ✗
+","Failed: {0} ✗
+"
+头像已更换为 {0},Avatar changed to {0}
+奖励: {0},Reward: {0}
+存档已恢复。第 {0} 层。,Save restored. Floor {0}.
+存档槽 {0} 已损坏,Save slot {0} is corrupted
+守卫·{0},Guard · {0}
+完成 {0} 次闯塔后解锁,Unlocks after {0} runs
+完成度: {0}%,Completion: {0}%
+宿命轮回开始。{0}层挑战。,Destiny loop begins. Floor {0} challenge.
+寄生体{0},Parasite {0}
+将消耗3个 {0},Will consume 3x {0}
+"峰值内存: {0}
+","Peak memory: {0}
+"
+巨 [{0}] 附身成功！({1}%),Giant [{0}] Possession succeeded! ({1}%)
+巨 猎杀令: 击杀 {0} 奖励500EP!,Giant Bounty Hunt: kill {0} for 500 EP!
+巨 神秘攻击！受到 {0} 点伤害,Giant Mystic attack! Took {0} damage
+巨 附身→{0} · 满血继承 {1}/{2} · ATK {3} · DEF {4} · 污染+{5},Giant Possess→{0} · full HP {1}/{2} · ATK {3} · DEF {4} · Pollution +{5}
+巨 附身→{0} · 血量继承 {1}/{2} · ATK {3} · DEF {4} · 污染+{5},Giant Possess→{0} · HP inherit {1}/{2} · ATK {3} · DEF {4} · Pollution +{5}
+已下载: {0}/{1},Downloaded: {0}/{1}
+已收集 <color=#00ffd0><b>{0}</b></color> / {1},Collected <color=#00ffd0><b>{0}</b></color> / {1}
+已解锁 <color=#ffd700><b>{0}</b></color> / {1},Unlocked <color=#ffd700><b>{0}</b></color> / {1}
+已选择 {0} 作为初始英雄,Chose {0} as the starting hero
+"平均FPS: {0}
+","Average FPS: {0}
+"
+平均FPS低于30: {0},Average FPS below 30: {0}
+开始时间: {0},Started at: {0}
+引导 {0}/{1},Guide {0}/{1}
+当前: {0},Current: {0}
+"当前FPS: {0}
+","Current FPS: {0}
+"
+"当前内存: {0}
+","Current memory: {0}
+"
+"当前场景: {0}
+","Current scene: {0}
+"
+"当前帧时间: {0}ms
+","Current frame time: {0}ms
+"
+当前总加成  ATK{0}  HP{1}  DEF{2}  <color=#c8d0dc>选器官看预期</color>,Current total bonus  ATK{0}  HP{1}  DEF{2}  <color=#c8d0dc>pick organs to preview</color>
+当前楼层: F{0},Current floor: F{0}
+当前污染: {0}%,Current Pollution: {0}%
+当前污染值: {0}%,Current Pollution: {0}%
+当前版本: {0},Current version: {0}
+当前进化点：{0},Current EP: {0}
+总击杀: {0}   附身: {1},Total kills: {0}   Possessions: {1}
+总击杀数: {0},Total kills: {0}
+"总测试数: {0}
+","Total tests: {0}
+"
+总游戏次数: {0},Total games: {0}
+总羁绊次数: {0},Total bonds: {0}
+"总耗时: {0}ms
+","Total time: {0}ms
+"
+总闯塔: {0}   最深: F{1},Total runs: {0}   Deepest: F{1}
+总附身数: {0},Total possessions: {0}
+恢复 {0} HP,Restore {0} HP
+"成功率 100%  污染+{0}
+需60%+污染才出现","Success 100%  Pollution +{0}
+Only appears at 60%+ Pollution"
+"成功率 {0}%  满血继承
+失败: HP-30% 敌人狂暴×1.5  污染+{1}","Success {0}%  Full HP inherited
+Failure: HP -30%, enemy enraged x1.5  Pollution +{1}"
+成就解锁: {0},Achievement unlocked: {0}
+成就解锁：{0},Achievement unlocked: {0}
+战斗日志可用，当前条目数: {0},"Battle log available, entries: {0}"
+找到治疗者！回复 {0} HP。,Found a healer! Restored {0} HP.
+抵达第{0}层！,Reached Floor {0}!
+持久战加成 +{0},Attrition bonus +{0}
+持有 {0}/3,Held {0}/3
+排行榜加载失败: {0},Leaderboard load failed: {0}
+撕裂流血 -{0},Rend bleed -{0}
+攻击 +{0},ATK +{0}
+攻击+{0},ATK +{0}
+攻击力 +{0},ATK +{0}
+攻击提升 {0}%,ATK raised {0}%
+新 · {0},New · {0}
+新形态：{0},New Form: {0}
+无效的游戏状态: {0},Invalid game state: {0}
+无新形态可获取，改为+{0}EP,"No new Form available, +{0} EP instead"
+无视 DEF {0},Ignore DEF {0}
+"时间: {0}
+","Time: {0}
+"
+昵称最多 {0} 字节（中文算3字节/字）,Nickname up to {0} bytes (CJK counts 3 bytes/char)
+暗影穿行开始。{0}层挑战。,Shadow Run begins. Floor {0} challenge.
+暴击率 {0},Crit rate {0}
+更新失败: {0},Update failed: {0}
+替换: {0},Replace: {0}
+"最低FPS: {0}
+","Min FPS: {0}
+"
+最多选择 {0} 个组件,Pick up to {0} components
+"最大帧时间: {0}ms
+","Max frame time: {0}ms
+"
+最大生命+{0},Max HP +{0}
+最快 {0},Fastest {0}
+最新版本: {0},Latest version: {0}
+最近保存 {0},Last saved {0}
+最高 {0},Highest {0}
+"最高FPS: {0}
+","Max FPS: {0}
+"
+最高楼层: {0},Deepest floor: {0}
+来源: {0}  效果值: {1},Source: {0}  Value: {1}
+棘甲反击-{0},Spike armor counter -{0}
+楼梯守卫 · {0},Stair Guard · {0}
+概率恐惧 {0},Chance to fear {0}
+概率流血 {0},Chance to bleed {0}
+概率眩晕 {0},Chance to stun {0}
+死亡爆炸-{0},Death explosion -{0}
+死亡脉冲 +{0},Death Pulse +{0}
+残响不足 ({0}),Not enough Echoes ({0})
+残响余额: <color=#a855f7><b>{0}</b></color>,Echo balance: <color=#a855f7><b>{0}</b></color>
+每回合回 {0} HP,Restore {0} HP per turn
+毒素残留 污染+{0},Toxin residue Pollution +{0}
+污染 +{0} ({1}),Pollution +{0} ({1})
+污染 {0}%,Pollution {0}%
+污染等级: {0},Pollution tier: {0}
+污染降低 {0},Pollution reduced {0}
+波次 {0}: {1} 出现。剩余 {2}。,Wave {0}: {1} appears. {2} remaining.
+波次防御开始！第 {0}/3 波，{1} 只敌人。,"Wave defense begins! Wave {0}/3, {1} enemies."
+泰坦之怒！HP+{0} 攻击+8 防御+8,"Titan's Wrath! HP +{0}, ATK +8, DEF +8"
+消耗: {0}污染  冷却: {1}回合,Cost: {0} Pollution  Cooldown: {1} turns
+游客ID: {0},Guest ID: {0}
+游戏当前状态: {0},Current game state: {0}
+游戏次数 {0},Games {0}
+濒死转移！→{0} HP:{1}/{2} ATK:{3} DEF:{4},Near-death transfer! →{0} HP:{1}/{2} ATK:{3} DEF:{4}
+点击选择 {0}-{1} 个组件装入宿主,Tap to pick {0}-{1} components to install
+版本 v{0},Version v{0}
+特性: {0},Traits: {0}
+"玩家数据: HP={0}/{1}, ATK={2}, DEF={3}, 污染={4}","Player data: HP={0}/{1}, ATK={2}, DEF={3}, Pollution={4}"
+玩家：{0},Player: {0}
+目标: {0}  HP:{1}/{2},Target: {0}  HP:{1}/{2}
+相位躲避 {0},Phase Dodge {0}
+碎片 ×{0},Fragments x{0}
+神秘力量治愈了你！恢复了 {0} 点生命值！,A mystic force healed you! Restored {0} HP!
+神经连接 · 复刻神经通路 ({0} 段),Neural Link · Replicate the pathway ({0} segments)
+祭坛出现: {0} 或 {1},Altar offers: {0} or {1}
+第 {0} 关 — 深入裂隙,Stage {0} — Into the Fissure
+第 {0} 关 通关！,Stage {0} cleared!
+第 {0} 关 通关！选择跨关奖励,Stage {0} cleared! Choose a cross-stage reward
+第 {0} 层 — {1},Floor {0} — {1}
+第 {0} 轮实验,Experiment round {0}
+第 {0}/3 波开始。,Wave {0}/3 begins.
+第{0}关 ,Stage {0} 
+第{0}关 F{1}/{2},Stage {0} F{1}/{2}
+第{0}轮 · F{1}层,Round {0} · F{1}
+第{0}轮实验 · {1},Experiment round {0} · {1}
+"终极技
+CD:{0}","Ultimate
+CD:{0}"
+终极技能冷却中（还需 {0} 场战斗）,Ultimate on cooldown ({0} more battles)
+羁绊 Lv.{0}  {1}  ({2}次),Bond Lv.{0}  {1}  ({2} times)
+胜利！+{0}EP,Victory! +{0} EP
+腐蚀 防御-{0},Corrosion DEF -{0}
+至少选择 {0} 个组件,Pick at least {0} components
+花费 {0} EP,Costs {0} EP
+获得 {0} EP,Gained {0} EP
+获得新形态: {0},Gained new Form: {0}
+"获得遗产！
+来自: {0}","Legacy gained!
+From: {0}"
+虚空行者！暴击×5 造成{0}伤害,Void Walker! Crit x5 deals {0} damage
+虫群之心！{0}分身 造成{1}伤害,Heart of the Swarm! {0} clones deal {1} damage
+血月狂宴！ATK×1.5 回复{0}HP,"Blood Moon Revel! ATK x1.5, restored {0} HP"
+被崩溃吞噬！受到 {0} 点伤害。,Swallowed by Collapse! Took {0} damage.
+解锁新玩法：{0},Unlocked new mechanic: {0}
+解锁条件: 污染≥{0}%,Unlock condition: Pollution ≥ {0}%
+触发了陷阱！受到 {0} 点伤害！,Trap triggered! Took {0} damage!
+谈判失败，{0}变得更加愤怒！,"Negotiation failed, {0} grows angrier!"
+购买 ({0} 残响),Buy ({0} Echoes)
+超过 {0}% · ,Over {0}% · 
+距离当前: {0}层  建立于: {1},{0} floors away  Set at: {1}
+踩到陷阱！受到 {0} 点伤害。,Stepped on a trap! Took {0} damage.
+过载核心！AOE{0}伤害 防御+10 污染清零,"Overload Core! AOE {0} damage, DEF +10, Pollution zeroed"
+还差 {0} EP 可解锁下一级进化,{0} more EP to unlock the next Evolution tier
+进化 Lv{0} [{1}],Evolution Lv{0} [{1}]
+进化 Lv{0}: {1} — {2},Evolution Lv{0}: {1} — {2}
+进化解锁: {0},Evolution unlocked: {0}
+进度: {0}/{1},Progress: {0}/{1}
+远征全通关({0}关),Expedition full clear ({0} stages)
+远征模式开始。{0}层挑战。,Expedition mode begins. Floor {0} challenge.
+连击 {0}！继续保持！,Combo {0}! Keep it up!
+连击中断! ({0}连击),Combo broken! ({0} combo)
+连续登录 <color=#ffd700><b>{0}</b></color> 天,Streak <color=#ffd700><b>{0}</b></color> days
+逃跑成功 HP-{0}{1},Flee succeeded HP -{0}{1}
+选择了路线: {0},Route chosen: {0}
+"通过: {0} 
+","Passed: {0} 
+"
+造成 {0} 点污染伤害,Dealt {0} pollution damage
+"遗产已满！选择替换
+新: {0} {1}
+{2}","Legacy full! Choose a replacement
+New: {0} {1}
+{2}"
+遗产槽位: {0}/{1},Legacy slots: {0}/{1}
+遭遇 {0}。,Encountered {0}.
+锚点 ({0}/3),Anchors ({0}/3)
+"锚点位置: F{0}
+","Anchor position: F{0}
+"
+闪速度{0},Dodge speed {0}
+闪避率 {0},Dodge rate {0}
+闯塔 {0} 次后解锁,Unlocks after {0} runs
+防御+{0},DEF +{0}
+防御力 +{0},DEF +{0}
+防御降低 {0}%,DEF reduced {0}%
+附身→{0} HP:{1}/{2} ATK:{3} DEF:{4},Possess→{0} HP:{1}/{2} ATK:{3} DEF:{4}
+附身污染 +{0},Possession Pollution +{0}
+附身遗产 ({0}/{1}),Possession Legacy ({0}/{1})
+降低敌人 DEF {0},Lowers enemy DEF {0}
+需要{0}%,Requires {0}%
+需要{0}%污染,Requires {0}% Pollution
+需要先解锁英雄「{0}」,Unlock hero 「{0}」 first
+领取今日 {0} 残响,Claim today's {0} Echoes
+领取成功！+{0} 残响,Claimed! +{0} Echoes
+残响圣坛,Sanctuary
+暗塔,Dark Tower

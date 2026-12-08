@@ -58,6 +58,8 @@ public class GameManager : SingletonBase<GameManager>
         public int switchCountThisCombat;
         public int possessionCountThisRun;
         public int totalKillsThisRun;
+        public int bossKillsThisRun;   // 本局 Boss 击杀数 — 结算评级用
+        public int deathsThisRun;      // 本局宿主死亡次数 — 结算评级用
         public int turnsInCombat;
         public bool defendedLastTurn;
         public bool formBroken;
@@ -69,6 +71,7 @@ public class GameManager : SingletonBase<GameManager>
         public float poisonChance;
         public float lifesteal;
         public float critRate;
+        public float dodgeRate;   // ★ 套装闪避 (冷血猎手/暗夜行者/虚空主宰等) — ExecuteEnemyTurn 消费
 
         // 死亡报告统计
         public int monstersKilled;
@@ -131,6 +134,14 @@ public class GameManager : SingletonBase<GameManager>
 
         InitializeFXSystems();
         EnsureAudioListener();
+
+        // ★ P0 埋点: app_start — 设备分布 / CTIT 分母（每次冷启动发）
+        Analytics.Track("app_start",
+            ("platform", Application.platform.ToString()),
+            ("os_ver", SystemInfo.operatingSystem),
+            ("model", SystemInfo.deviceModel),
+            ("mem_mb", SystemInfo.systemMemorySize),
+            ("app_ver", Application.version));
     }
 
     protected override void OnDestroy()
@@ -269,6 +280,13 @@ public class GameManager : SingletonBase<GameManager>
 
         ChangeState(GameState.Playing);
         ShowGameScreen();
+
+        // ★ P0 埋点: run_start — 无条件发（北极星"周人均局数"的分母）；首局事件保留
+        Analytics.Track("run_start",
+            ("mode", gameMode.ToString()),
+            ("class", Player?.selectedClass ?? ""),
+            ("run_index", MetaProgressSystem.Instance != null ? MetaProgressSystem.Instance.metaData.totalGamesPlayed : 0),
+            ("ep_total", Player?.evolutionPoints ?? 0));
 
         bool isFirstRun = PlayerPrefs.GetInt("FirstRunComplete", 0) == 0;
         if (isFirstRun)
@@ -482,8 +500,9 @@ public class GameManager : SingletonBase<GameManager>
         Player.formSlots += altarFormSlot;
         Player.evolutionPoints += altarEvoRate * 10;
 
-        // 🧬 新 run 重置拼装系统 — 清空所有器官 + 属性
-        BioAssemblySystem.Instance?.ClearAll();
+        // [生] 新 run 重置拼装系统 — 清槽+推送缓存归零, 不触碰新建的 PlayerData
+        //   (旧 ClearAll 走 ApplyStatsToPlayer 的"先减后加", 会把上局残留缓存从全 0 的新属性上扣成负值)
+        BioAssemblySystem.Instance?.ResetForNewRun();
         PollutionThresholdSystem.Instance?.ResetTriggers();
     }
 

@@ -31,6 +31,8 @@ public class LegacyManager : MonoBehaviour
     private Dictionary<string, LegacyAbility> _activeEffects = new Dictionary<string, LegacyAbility>();
     private LegacyTemplate[] _templates;
     private float _pollutionModifier = 1f;
+    // 遗产选择面板是否正在显示（防止重复触发弹窗）
+    public bool HasPendingLegacySelection { get; set; }
 
     [Serializable]
     public class LegacyTemplate
@@ -111,6 +113,7 @@ public class LegacyManager : MonoBehaviour
     void OnRunStart()
     {
         ClearLegacies();
+        HasPendingLegacySelection = false;
         _pollutionModifier = 1f;
     }
 
@@ -118,6 +121,8 @@ public class LegacyManager : MonoBehaviour
     {
         if (string.IsNullOrEmpty(oldFormId)) return;
         if (oldFormId == "human") return;
+        if (HasPendingLegacySelection) return;  // 已经有面板在显示，跳过
+        if (!CompleteGameSystem.StageGateUnlocked(CompleteGameSystem.StageGates.Legacy)) return;   // ★ 投放节奏: 附身遗产首弹第 2 轮解锁 (短局F3赠送教学不受影响)
 
         var candidates = ExtractLegaciesFromForm(oldFormId);
         if (candidates.Count > 0)
@@ -127,6 +132,7 @@ public class LegacyManager : MonoBehaviour
                 CompleteGameSystem.Instance?.AddCombatLog("<color=#ffcc00>◆ 旧形态留下了遗产！选择一个强化自己！</color>");
                 candidates = FilterFirstLegacyChoice(candidates);
             }
+            HasPendingLegacySelection = true;
             EventBus.Emit(EventTypes.LegacySelection, candidates, oldFormId);
         }
     }
@@ -169,24 +175,24 @@ public class LegacyManager : MonoBehaviour
             if (regen != null)
             {
                 regen.name = "快速愈合";
-                regen.description = $"每回合恢复 {Mathf.RoundToInt(regen.effectValue * 100)}% HP";
+                regen.description = $"HP 每回合恢复 {Mathf.RoundToInt(regen.effectValue * 100)}% HP";
                 result.Add(regen);
             }
             else if (lifesteal != null)
             {
                 lifesteal.name = "嗜血本能";
-                lifesteal.description = $"攻击恢复 {Mathf.RoundToInt(lifesteal.effectValue * 100)}% 伤害";
+                lifesteal.description = $"HP 攻击恢复 {Mathf.RoundToInt(lifesteal.effectValue * 100)}% 伤害";
                 result.Add(lifesteal);
             }
             else if (hpBonus != null)
             {
                 hpBonus.name = "强壮体魄";
-                hpBonus.description = $"最大生命 +{Mathf.RoundToInt(hpBonus.effectValue)}";
+                hpBonus.description = $"HP 最大生命 +{Mathf.RoundToInt(hpBonus.effectValue)}";
                 result.Add(hpBonus);
             }
             else
             {
-                result.Add(CreateSimpleLegacy("恢复", "每回合恢复5%HP", "regen", 0.05f, candidates));
+                result.Add(CreateSimpleLegacy("恢复", "HP 每回合恢复5%HP", "regen", 0.05f, candidates));
             }
 
             return result;
@@ -207,8 +213,8 @@ public class LegacyManager : MonoBehaviour
         {
             life.name = life.effectType == "regen" ? "生命恢复" : "吸血";
             life.description = life.effectType == "regen" 
-                ? "每回合恢复" + Mathf.RoundToInt(life.effectValue * 100) + "%HP"
-                : "攻击时恢复" + Mathf.RoundToInt(life.effectValue * 100) + "%伤害";
+                ? "HP 每回合恢复" + Mathf.RoundToInt(life.effectValue * 100) + "%HP"
+                : "HP 攻击时恢复" + Mathf.RoundToInt(life.effectValue * 100) + "%伤害";
             result.Add(life);
         }
 
@@ -303,7 +309,7 @@ public class LegacyManager : MonoBehaviour
         // stat-based fallbacks
         if (monsterData.atk > 5)
         {
-            float val = Mathf.CeilToInt(monsterData.atk * 0.12f * rarityMult);
+            float val = Mathf.CeilToInt(monsterData.atk * 0.22f * rarityMult);
             candidates.Add(new LegacyAbility(
                 $"leg_atk_{formId}", "攻击传承",
                 $"攻击+{val:F0}", "†", "AttackBonus", val,
@@ -312,7 +318,7 @@ public class LegacyManager : MonoBehaviour
         }
         if (monsterData.def > 3)
         {
-            float val = Mathf.CeilToInt(monsterData.def * 0.15f * rarityMult);
+            float val = Mathf.CeilToInt(monsterData.def * 0.28f * rarityMult);
             candidates.Add(new LegacyAbility(
                 $"leg_def_{formId}", "防御传承",
                 $"防御+{val:F0}", "◈", "DefenseBonus", val,
@@ -321,7 +327,7 @@ public class LegacyManager : MonoBehaviour
         }
         if (monsterData.hp > 30)
         {
-            float val = Mathf.CeilToInt(monsterData.hp * 0.08f * rarityMult);
+            float val = Mathf.CeilToInt(monsterData.hp * 0.14f * rarityMult);
             candidates.Add(new LegacyAbility(
                 $"leg_hp_{formId}", "生命传承",
                 $"最大生命+{val:F0}", "♦", "MaxHpBonus", val,
@@ -523,8 +529,47 @@ public class LegacyManager : MonoBehaviour
         return total;
     }
 
-    // Compat stubs for old cross-run API calls from UI code
-    public void CheckUnlockConditions() { }
+    // 遗产进度推进：从已拥有形态中随机提取遗产候选，没候选时给 EP fallback
+    public void CheckUnlockConditions()
+    {
+        var player = GameManager.Instance?.Player;
+        if (player == null) return;
+
+        // 还没遗产槽位 → 先扩一个
+        if (GetMaxLegacies() == 0)
+        {
+            GameManager.Instance.Player.formSlots = Mathf.Max(GameManager.Instance.Player.formSlots, 3);
+        }
+
+        // 从已拥有形态里随机选一个非 human 的提取遗产
+        var owned = player.ownedForms?.Where(f => f != "human").ToList();
+        if (owned == null || owned.Count == 0)
+        {
+            // 开局没形态可提 → 给 EP fallback
+            GameManager.Instance.Player.evolutionPoints += 50;
+            return;
+        }
+
+        string pick = owned[UnityEngine.Random.Range(0, owned.Count)];
+        var candidates = ExtractLegaciesFromForm(pick);
+
+        if (candidates.Count > 0 && HasEmptySlot())
+        {
+            if (GetLegacyCount() == 0)
+                candidates = FilterFirstLegacyChoice(candidates);
+            if (!HasPendingLegacySelection)
+            {
+                HasPendingLegacySelection = true;
+                EventBus.Emit(EventTypes.LegacySelection, candidates, pick);
+            }
+        }
+        else if (candidates.Count == 0)
+        {
+            // 这个形态没遗产可提 → EP fallback
+            GameManager.Instance.Player.evolutionPoints += 50;
+        }
+        // 槽满就静默（legacy_progress 事件文案已由 FloorEventManager 设置）
+    }
     public LegacyConfig[] GetAllConfigs() => new LegacyConfig[0];
     public List<string> GetEquippedIds()
     {
@@ -571,6 +616,7 @@ public class LegacyManager : MonoBehaviour
     #region Pollution Mutation
     public bool TryMutateLegacy(float pollution)
     {
+        if (!CompleteGameSystem.StageGateUnlocked(CompleteGameSystem.StageGates.Mutation)) return false;   // ★ 投放节奏: 变异(遗产腐蚀)第 3 轮解锁
         if (pollution < 85f || _equippedLegacies.Count == 0) return false;
         if (UnityEngine.Random.value > 0.2f) return false;
 
@@ -586,11 +632,11 @@ public class LegacyManager : MonoBehaviour
         leg.isMutated = true;
         leg.originalEffectType = leg.effectType;
         leg.effectType = newType;
-        leg.name = "◈ " + leg.name;
+        leg.name = leg.name;
         ApplyLegacyEffect(leg);
 
-        CompleteGameSystem.Instance?.AddCombatLog($"<color=#ff6600>※ 遗产腐蚀: {leg.name} 效果变异!</color>");
-        CanvasUIManager.Instance?.ShowFlashBanner($"※ 遗产腐蚀!", new Color(1f, 0.4f, 0f), 1.2f);
+        CompleteGameSystem.Instance?.AddCombatLog($"<color=#ff6600>怒 遗产腐蚀: {leg.name} 效果变异!</color>");
+        CanvasUIManager.Instance?.ShowFlashBanner($"怒 遗产腐蚀!", new Color(1f, 0.4f, 0f), 1.2f);
         return true;
     }
     #endregion

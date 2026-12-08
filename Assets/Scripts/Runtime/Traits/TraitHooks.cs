@@ -276,7 +276,7 @@ public static class TraitHooks
                 if (context.hp < context.maxHp * 0.5f)
                 {
                     context.data["atkBoost"] = 1.5f;
-                    context.log.Add("狂暴! ATK+50%");
+                    context.log.Add("狂暴! 攻击+50%");
                 }
                 break;
         }
@@ -292,7 +292,7 @@ public static class TraitHooks
             case "腐蚀":
                 int defReduction = 1;
                 context.data["defReduction"] = defReduction;
-                context.log.Add($"腐蚀 DEF-{defReduction}");
+                context.log.Add($"腐蚀 防御-{defReduction}");
                 break;
             case "召唤":
                 if (context.round % 4 == 0 && Random.value < 0.2f)

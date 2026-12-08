@@ -38,11 +38,11 @@ namespace HotUpdate
             {
                 string json = File.ReadAllText(localManifestPath);
                 currentManifest = JsonUtility.FromJson<ManifestData>(json);
-                Debug.Log($"[ResourceManager] Loaded local manifest, version: {currentManifest?.version}");
+                LogHelper.Debug($"[ResourceManager] Loaded local manifest, version: {currentManifest?.version}");
             }
             else
             {
-                Debug.Log("[ResourceManager] No local manifest found");
+                LogHelper.Debug("[ResourceManager] No local manifest found");
             }
         }
         
@@ -63,7 +63,7 @@ namespace HotUpdate
             
             string json = JsonUtility.ToJson(manifest, true);
             File.WriteAllText(localPath, json);
-            Debug.Log($"[ResourceManager] Manifest saved to: {localPath}");
+            LogHelper.Debug($"[ResourceManager] Manifest saved to: {localPath}");
         }
         
         private string GetLocalManifestPath()
@@ -103,7 +103,7 @@ namespace HotUpdate
             
             if (string.IsNullOrEmpty(bundlePath))
             {
-                Debug.LogError($"[ResourceManager] Bundle not found: {bundleName}");
+                LogHelper.Error($"[ResourceManager] Bundle not found: {bundleName}");
                 yield break;
             }
             
@@ -114,16 +114,16 @@ namespace HotUpdate
                 
                 if (request.assetBundle == null)
                 {
-                    Debug.LogError($"[ResourceManager] Failed to load bundle: {bundleName}");
+                    LogHelper.Error($"[ResourceManager] Failed to load bundle: {bundleName}");
                     yield break;
                 }
                 
                 loadedBundles[bundleName] = request.assetBundle;
                 OnBundleLoaded?.Invoke(this, bundleName);
-                Debug.Log($"[ResourceManager] Bundle loaded: {bundleName}");
+                LogHelper.Debug($"[ResourceManager] Bundle loaded: {bundleName}");
             }
 #else
-            Debug.LogWarning("[ResourceManager] AssetBundle support disabled, using Resources fallback");
+            LogHelper.Warn("[ResourceManager] AssetBundle support disabled, using Resources fallback");
             loadedBundles[bundleName] = true;
             OnBundleLoaded?.Invoke(this, bundleName);
 #endif
@@ -160,7 +160,7 @@ namespace HotUpdate
                     }
                     else
                     {
-                        Debug.LogError($"[ResourceManager] Failed to load asset: {assetName} from {bundleName}");
+                        LogHelper.Error($"[ResourceManager] Failed to load asset: {assetName} from {bundleName}");
                         callback?.Invoke(null);
                     }
                 }
@@ -174,7 +174,7 @@ namespace HotUpdate
             }
             else
             {
-                Debug.LogError($"[ResourceManager] Failed to load asset: {assetName} from {bundleName}");
+                LogHelper.Error($"[ResourceManager] Failed to load asset: {assetName} from {bundleName}");
                 callback?.Invoke(null);
             }
 #endif
@@ -198,7 +198,7 @@ namespace HotUpdate
 #endif
                 loadedBundles.Remove(bundleName);
                 OnBundleUnloaded?.Invoke(this, bundleName);
-                Debug.Log($"[ResourceManager] Bundle unloaded: {bundleName}");
+                LogHelper.Debug($"[ResourceManager] Bundle unloaded: {bundleName}");
             }
         }
         
@@ -216,7 +216,7 @@ namespace HotUpdate
 #endif
             loadedBundles.Clear();
             loadedAssets.Clear();
-            Debug.Log("[ResourceManager] All bundles unloaded");
+            LogHelper.Debug("[ResourceManager] All bundles unloaded");
         }
         
         public bool IsBundleLoaded(string bundleName)
@@ -245,7 +245,7 @@ namespace HotUpdate
             if (Directory.Exists(localPath))
             {
                 Directory.Delete(localPath, true);
-                Debug.Log("[ResourceManager] Cache cleared");
+                LogHelper.Debug("[ResourceManager] Cache cleared");
             }
             loadedAssets.Clear();
         }

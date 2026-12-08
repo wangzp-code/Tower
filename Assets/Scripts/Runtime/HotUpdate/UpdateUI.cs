@@ -166,7 +166,7 @@ namespace HotUpdate
             if (downloadingPanel != null) downloadingPanel.SetActive(false);
             if (errorPanel != null) errorPanel.SetActive(true);
             
-            Debug.LogError($"[UpdateUI] Update failed: {errorMessage}");
+            LogHelper.Error($"[UpdateUI] Update failed: {errorMessage}");
         }
         
         private void SkipUpdate()

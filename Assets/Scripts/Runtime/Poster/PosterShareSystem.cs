@@ -9,6 +9,7 @@ public class PosterShareSystem : MonoBehaviour
     
     private const int W = 720;
     private const int H = 1280;
+    private Texture2D _posterArtTex;
     
     private void Awake()
     {
@@ -68,7 +69,7 @@ public class PosterShareSystem : MonoBehaviour
         DrawFinalReportCard(pixels, y, palette, data);
         y += 100;
         
-        DrawSocialFooter(pixels, palette.primary, "塔会把你变成什么？", "#ParasiteTower #你也是我 #" + endingEN);
+        DrawSocialFooter(pixels, palette.primary, "塔会把你变成什么？", "#FleshAssemblyTower #血肉拼装塔 #" + endingEN);
         
         texture.SetPixels(pixels);
         texture.Apply();
@@ -79,7 +80,7 @@ public class PosterShareSystem : MonoBehaviour
     {
         if (report == null)
         {
-            Debug.LogError("[PosterShareSystem] BuildRunReportPoster: report is null");
+            LogHelper.Error("[PosterShareSystem] BuildRunReportPoster: report is null");
             return null;
         }
 
@@ -138,7 +139,7 @@ public class PosterShareSystem : MonoBehaviour
         
         DrawRunReportCard(pixels, y, report, mode, palette, modeColor);
         
-        DrawSocialFooter(pixels, modeColor, GetModeCTA(mode), "#ParasiteTower #你也是我 #" + modeCN);
+        DrawSocialFooter(pixels, modeColor, GetModeCTA(mode), "#FleshAssemblyTower #血肉拼装塔 #" + modeCN);
         
         texture.SetPixels(pixels);
         texture.Apply();
@@ -149,7 +150,7 @@ public class PosterShareSystem : MonoBehaviour
     {
         if (def == null)
         {
-            Debug.LogError("[PosterShareSystem] BuildAchievementPoster: def is null");
+            LogHelper.Error("[PosterShareSystem] BuildAchievementPoster: def is null");
             return null;
         }
 
@@ -175,10 +176,11 @@ public class PosterShareSystem : MonoBehaviour
         DrawLogo(pixels, gold);
         
         int y = 240;
-        DrawText(pixels, "◈ 成就解锁 ◈", W / 2, y, 22, ColorAlpha(gold, 0.85f), true);
+        DrawText(pixels, "成就解锁", W / 2, y, 22, ColorAlpha(gold, 0.85f), true);
         y += 180;
         
-        DrawAchievementBadge(pixels, W / 2, y, def.icon);
+        // ★ 统一金星徽标 — def.icon 是"攻"等单字占位符, 像素渲染下就是一块方块 (用户反馈)
+        DrawAchievementBadge(pixels, W / 2, y, "\u2605");
         y += 220;
         
         DrawText(pixels, def.name, W / 2, y, 48, Color.white, true, gold, 20);
@@ -192,7 +194,7 @@ public class PosterShareSystem : MonoBehaviour
         y += 200;
         DrawText(pixels, DateTime.Now.ToString("yyyy-MM-dd HH:mm"), W / 2, y, 14, new Color(0.49f, 0.51f, 0.58f), true);
         
-        DrawSocialFooter(pixels, gold, "你也是我 · 成就解锁", "#ParasiteTower #你也是我 #成就");
+        DrawSocialFooter(pixels, gold, "血肉拼装塔 · 成就解锁", "#FleshAssemblyTower #血肉拼装塔 #成就");
         
         texture.SetPixels(pixels);
         texture.Apply();
@@ -211,7 +213,32 @@ public class PosterShareSystem : MonoBehaviour
                 pixels[y * W + x] = bg;
             }
         }
-        
+
+        // ★ AI 主视觉层: 寄生怪物剪影 (即梦生成, 已裁水印) — cover 映射铺满, 上下压暗保文字可读
+        if (_posterArtTex == null)
+            _posterArtTex = Resources.Load<Texture2D>("UI/poster_art");
+        if (_posterArtTex != null)
+        {
+            Color[] ap = _posterArtTex.GetPixels();
+            int aw = _posterArtTex.width, ah = _posterArtTex.height;
+            float scale = Mathf.Max((float)W / aw, (float)H / ah);
+            int ox = (W - Mathf.RoundToInt(aw * scale)) / 2;
+            int oy = (H - Mathf.RoundToInt(ah * scale)) / 2;
+            for (int y = 0; y < H; y++)
+            {
+                int sy = Mathf.Clamp(Mathf.RoundToInt((y - oy) / scale), 0, ah - 1);
+                float v = (float)y / H;
+                float dim = 1f;
+                if (v < 0.16f) dim = Mathf.Lerp(0.35f, 1f, v / 0.16f);          // 顶部标题区压暗
+                else if (v > 0.86f) dim = Mathf.Lerp(1f, 0.42f, (v - 0.86f) / 0.14f); // 底部页脚压暗
+                for (int x = 0; x < W; x++)
+                {
+                    int sx = Mathf.Clamp(Mathf.RoundToInt((x - ox) / scale), 0, aw - 1);
+                    pixels[y * W + x] = ap[sy * aw + sx] * dim * 0.72f; // ★ 0.72 剪影整体压暗, 突出文字层级
+                }
+            }
+        }
+
         DrawRadialGlow(pixels, W * 0.18f, H * 0.22f, 420, palette.glow1, 0.55f);
         DrawRadialGlow(pixels, W * 0.85f, H * 0.45f, 380, palette.glow2, 0.45f);
         DrawRadialGlow(pixels, W * 0.45f, H * 0.85f, 520, palette.glow1, 0.35f);
@@ -325,8 +352,8 @@ public class PosterShareSystem : MonoBehaviour
     
     private void DrawLogo(Color[] pixels, Color color)
     {
-        DrawText(pixels, "YOU  ARE  ME", W / 2, 108, 22, ColorAlpha(color, 0.55f), true);
-        DrawText(pixels, "你也是我", W / 2, 160, 38, Color.white, true, color, 18);
+        DrawText(pixels, "FLESH  ASSEMBLY  TOWER", W / 2, 108, 22, ColorAlpha(color, 0.55f), true);
+        DrawText(pixels, "血肉拼装塔", W / 2, 160, 38, Color.white, true, color, 18);
         
         DrawLine(pixels, W / 2 - 100, 180, W / 2 - 40, 180, 1, ColorAlpha(color, 0.5f));
         DrawLine(pixels, W / 2 + 40, 180, W / 2 + 100, 180, 1, ColorAlpha(color, 0.5f));
@@ -351,7 +378,7 @@ public class PosterShareSystem : MonoBehaviour
         
         DrawPolygon(pixels, cx, cy, 140, 6, 4, new Color(1f, 0.84f, 0f));
         
-        DrawText(pixels, icon ?? "🏆", cx, cy + 8, 150, Color.white, true);
+        DrawText(pixels, icon ?? "", cx, cy + 8, 150, Color.white, true);
     }
     
     private void DrawFinalReportCard(Color[] pixels, int y, Palette palette, Dictionary<string, object> data)
@@ -395,7 +422,7 @@ public class PosterShareSystem : MonoBehaviour
         
         DrawReportItems(pixels, W / 2, y + 60, reportItems.ToArray());
         
-        DrawText(pixels, "☢ 污染峰值 " + Mathf.RoundToInt(report.maxPollution) + "%", W / 2, y + 92, 14, 
+        DrawText(pixels, "污染峰值 " + Mathf.RoundToInt(report.maxPollution) + "%", W / 2, y + 92, 14, 
             report.maxPollution >= 80 ? new Color(1f, 0f, 0.43f) : report.maxPollution >= 50 ? new Color(1f, 0.55f, 0f) : new Color(0.35f, 0.38f, 0.47f), true);
         
         if (mode == "expedition")
@@ -450,7 +477,7 @@ public class PosterShareSystem : MonoBehaviour
     
     private void DrawChapters(Color[] pixels, int y, int floor)
     {
-        Color[] chColors = { new Color(0.16f, 0.83f, 0.70f), new Color(1f, 0.55f, 0f), new Color(0.71f, 0.33f, 1f), new Color(1f, 0f, 0.43f) };
+        Color[] chColors = { new Color(0.16f, 0.83f, 0.70f), new Color(1f, 0.55f, 0f), new Color(0.42f, 0.62f, 0.92f), new Color(1f, 0f, 0.43f) };
         string[] chNames = { "前厅", "裂变", "深层", "终域" };
         
         DrawText(pixels, "CHAPTERS", 92, y, 11, new Color(0.49f, 0.51f, 0.58f), false);
@@ -474,7 +501,7 @@ public class PosterShareSystem : MonoBehaviour
     
     private void DrawZones(Color[] pixels, int y, int floor)
     {
-        Color[] zColors = { new Color(0.16f, 0.83f, 0.70f), new Color(1f, 0.55f, 0f), new Color(0.71f, 0.33f, 1f), new Color(1f, 0f, 0.43f), new Color(1f, 0.84f, 0f) };
+        Color[] zColors = { new Color(0.16f, 0.83f, 0.70f), new Color(1f, 0.55f, 0f), new Color(0.42f, 0.62f, 0.92f), new Color(1f, 0f, 0.43f), new Color(1f, 0.84f, 0f) };
         string[] zNames = { "I", "II", "III", "IV", "V" };
         
         DrawText(pixels, "ZONES", 92, y, 11, new Color(0.49f, 0.51f, 0.58f), false);
@@ -520,7 +547,7 @@ public class PosterShareSystem : MonoBehaviour
         DrawRoundedRect(pixels, 92, y, halfW, 86, 8, ColorAlpha(Color.white, 0.03f));
         DrawRoundedRectOutline(pixels, 92, y, halfW, 86, 8, 1, ColorAlpha(color, 0.12f));
         
-        DrawText(pixels, "🏆 BEST HOST", 104, y + 20, 10, ColorAlpha(color, 0.7f), false);
+        DrawText(pixels, " BEST HOST", 104, y + 20, 10, ColorAlpha(color, 0.7f), false);
         DrawText(pixels, (host ?? "未知").Substring(0, Math.Min(host?.Length ?? 0, 8)), 104, y + 48, 18, Color.white, false);
         DrawText(pixels, Mathf.FloorToInt(duration) + "秒存活", 104, y + 72, 11, new Color(0.49f, 0.51f, 0.58f), false);
     }
@@ -531,19 +558,19 @@ public class PosterShareSystem : MonoBehaviour
         DrawRoundedRect(pixels, x, y, halfW, 86, 8, ColorAlpha(Color.white, 0.03f));
         DrawRoundedRectOutline(pixels, x, y, halfW, 86, 8, 1, ColorAlpha(color, 0.12f));
         
-        DrawText(pixels, "💀 FINAL FORM", x + 12, y + 20, 10, ColorAlpha(color, 0.8f), false);
+        DrawText(pixels, "[快攻] FINAL FORM", x + 12, y + 20, 10, ColorAlpha(color, 0.8f), false);
         DrawText(pixels, (form ?? "未知").Substring(0, Math.Min(form?.Length ?? 0, 8)), x + 12, y + 48, 18, Color.white, false);
         DrawText(pixels, cause ?? "", x + 12, y + 72, 11, color, false);
     }
     
     private void DrawEchoRewardCard(Color[] pixels, int y, int reward)
     {
-        DrawRoundedRect(pixels, 92, y, W - 184, 62, 8, ColorAlpha(new Color(0.65f, 0.36f, 1f), 0.08f));
-        DrawRoundedRectOutline(pixels, 92, y, W - 184, 62, 8, 1, ColorAlpha(new Color(0.65f, 0.36f, 1f), 0.4f));
+        DrawRoundedRect(pixels, 92, y, W - 184, 62, 8, ColorAlpha(new Color(0.42f, 0.62f, 0.92f), 0.08f));
+        DrawRoundedRectOutline(pixels, 92, y, W - 184, 62, 8, 1, ColorAlpha(new Color(0.42f, 0.62f, 0.92f), 0.4f));
         
-        DrawText(pixels, "⛯", 108, y + 38, 26, new Color(0.80f, 0.71f, 1f), false);
-        DrawText(pixels, "ECHO · 残响", 140, y + 24, 10, new Color(0.65f, 0.55f, 0.84f), false);
-        DrawText(pixels, "+" + reward, 140, y + 48, 20, new Color(0.80f, 0.71f, 1f), false);
+        DrawText(pixels, "⛯", 108, y + 38, 26, new Color(0.70f, 0.80f, 1f), false);
+        DrawText(pixels, "ECHO · 残响", 140, y + 24, 10, new Color(0.62f, 0.72f, 0.92f), false);
+        DrawText(pixels, "+" + reward, 140, y + 48, 20, new Color(0.70f, 0.80f, 1f), false);
     }
     
     private void DrawSocialFooter(Color[] pixels, Color color, string cta, string hashtags)
@@ -667,6 +694,17 @@ public class PosterShareSystem : MonoBehaviour
         if (s == "\u26CF") return (x > 0.2f && x < 0.8f && y > 0.2f && y < 0.8f) ? 1f : 0;
         if (s == "\uD83C\uDFC6") return y > 0.3f ? 1f : 0;
         if (s == "\uD83D\uDC80") return (x > 0.2f && x < 0.8f && y > 0.1f && y < 0.9f) ? 1f : 0;
+        if (s == "\u2605")  // ★ 五角星徽标: 极坐标星形轮廓, 尖头朝上
+        {
+            float dx = x - 0.5f, dy = 0.5f - y;
+            float ang = Mathf.Atan2(dy, dx) - Mathf.PI / 2f;      // 以正上方为 0
+            float dist = Mathf.Sqrt(dx * dx + dy * dy);
+            float a = Mathf.Repeat(ang, Mathf.PI * 2f) / (Mathf.PI * 2f) * 5f;   // 0..5 扇区
+            float frac = a - Mathf.Floor(a);
+            float t = Mathf.Abs(frac - 0.5f) * 2f;                // 0=尖角 1=凹点
+            float r = Mathf.Lerp(0.48f, 0.20f, t);
+            return dist < r ? 1f : 0;
+        }
         
         return (x > 0.1f && x < 0.9f && y > 0.1f && y < 0.9f) ? 0.8f : 0;
     }
@@ -945,7 +983,7 @@ public class PosterShareSystem : MonoBehaviour
         switch (playerClass.ToLower())
         {
             case "titan": return new Color(0.11f, 0.85f, 0.69f);
-            case "ghost": return new Color(0.71f, 0.33f, 1f);
+            case "ghost": return new Color(0.35f, 0.72f, 0.88f); // ★v3 冷亮青蓝，对齐 ColorScheme
             case "swarm": return new Color(1f, 0.55f, 0f);
             case "blood": return new Color(1f, 0f, 0.43f);
             case "mech": return new Color(0.6f, 0.68f, 0.87f);
@@ -957,12 +995,12 @@ public class PosterShareSystem : MonoBehaviour
     {
         switch (playerClass.ToLower())
         {
-            case "titan": return "🗿";
-            case "ghost": return "👻";
-            case "swarm": return "🐜";
-            case "blood": return "🩸";
-            case "mech": return "🤖";
-            default: return "🧬";
+            case "titan": return "";
+            case "ghost": return "魂";
+            case "swarm": return "";
+            case "blood": return "[吸血]";
+            case "mech": return "";
+            default: return "[生]";
         }
     }
     
@@ -1014,7 +1052,7 @@ public class PosterShareSystem : MonoBehaviour
             case "swarm": return "每一次死亡，都是繁殖。\n你已经是塔的每一个角落。";
             case "blood": return "每一滴血都是永恒的承诺。\n每一次心跳都是我的脉搏。";
             case "mech": return "当肉体不再是限制，\n你便不再是囚徒。";
-            default: return "你也是我。";
+            default: return "血肉拼装塔。";
         }
     }
     
@@ -1034,7 +1072,7 @@ public class PosterShareSystem : MonoBehaviour
                 name = "gold"
             };
         }
-        if (t == 'A') return new RatingTheme { color = new Color(0.71f, 0.33f, 1f), glow = new Color(0.57f, 0.2f, 0.93f), tier = 0, name = "purple" };
+        if (t == 'A') return new RatingTheme { color = new Color(0.42f, 0.62f, 0.92f), glow = new Color(0.25f, 0.50f, 0.85f), tier = 0, name = "blue" };
         if (t == 'B') return new RatingTheme { color = new Color(0.23f, 0.66f, 1f), glow = new Color(0.12f, 0.5f, 0.88f), tier = 0, name = "blue" };
         if (t == 'C') return new RatingTheme { color = new Color(0.12f, 0.84f, 0.69f), glow = new Color(0.06f, 0.68f, 0.54f), tier = 0, name = "green" };
         return new RatingTheme { color = new Color(0.53f, 0.53f, 0.53f), glow = new Color(0.33f, 0.33f, 0.33f), tier = 0, name = "gray" };
@@ -1073,7 +1111,7 @@ public class PosterShareSystem : MonoBehaviour
         switch (mode)
         {
             case "expedition": return new Color(0.16f, 0.83f, 0.70f);
-            case "classic": return new Color(0.71f, 0.33f, 1f);
+            case "classic": return new Color(0.48f, 0.68f, 0.95f); // ★去紫：信息蓝替代
             default: return new Color(1f, 0.84f, 0f);
         }
     }
@@ -1130,36 +1168,29 @@ public class PosterShareSystem : MonoBehaviour
     {
         if (texture == null)
         {
-            Debug.LogError("[PosterShareSystem] ShareImage: texture is null");
+            LogHelper.Error("[PosterShareSystem] ShareImage: texture is null");
             return;
         }
 
         byte[] bytes = texture.EncodeToPNG();
-        string base64 = Convert.ToBase64String(bytes);
-        
+
         #if UNITY_ANDROID && !UNITY_EDITOR
-        try
+        // ★ 修复: 旧实现反射调用不存在的 ShareBridge 插件 → 真机点分享无反应
+        //   现走系统 MediaStore + ACTION_SEND (NativeShareHelper)
+        string savePath = System.IO.Path.Combine(Application.persistentDataPath, "share_poster.png");
+        try { System.IO.File.WriteAllBytes(savePath, bytes); } catch { }
+        if (NativeShareHelper.ShareImageWithText(savePath, text))
         {
-            var unityPlayerClass = System.Type.GetType("UnityEngine.AndroidJavaClass, UnityEngine.AndroidJNIModule");
-            if (unityPlayerClass != null)
-            {
-                var unityPlayer = System.Activator.CreateInstance(unityPlayerClass, "com.unity3d.player.UnityPlayer");
-                var getStaticMethod = unityPlayerClass.GetMethod("GetStatic");
-                var currentActivity = getStaticMethod.MakeGenericMethod(System.Type.GetType("UnityEngine.AndroidJavaObject, UnityEngine.AndroidJNIModule"))
-                    .Invoke(unityPlayer, new object[] { "currentActivity" });
-                
-                var androidJavaObjectClass = System.Type.GetType("UnityEngine.AndroidJavaObject, UnityEngine.AndroidJNIModule");
-                var shareBridge = System.Activator.CreateInstance(androidJavaObjectClass, "com.parasite.tower.ShareBridge", currentActivity);
-                var callMethod = androidJavaObjectClass.GetMethod("Call");
-                callMethod.Invoke(shareBridge, new object[] { "shareImage", "data:image/png;base64," + base64, text });
-                
-                System.IDisposable bridgeDisposable = shareBridge as System.IDisposable;
-                bridgeDisposable?.Dispose();
-                System.IDisposable playerDisposable = unityPlayer as System.IDisposable;
-                playerDisposable?.Dispose();
-            }
+            // 系统分享面板已拉起
         }
-        catch { }
+        else if (NativeShareHelper.ShareText(text))
+        {
+            LogHelper.Warn("[PosterShare] image share failed, fell back to text share");
+        }
+        else
+        {
+            LogHelper.Warn("[PosterShare] native share unavailable, poster saved: " + savePath);
+        }
         #elif UNITY_IOS
         UnityEngine.iOS.Device.SetNoBackupFlag(Application.persistentDataPath);
         string path = Application.persistentDataPath + "/poster.png";

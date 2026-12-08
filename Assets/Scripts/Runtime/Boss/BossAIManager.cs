@@ -8,6 +8,8 @@ public class BossAIManager : SingletonBase<BossAIManager>
     private int _currentPhaseIndex;
     private bool _isActive;
     private string _activeBossId;
+    // rage trait 累积加成 —— 封顶 1.3f (最多叠加 3 次 +30% 攻击, 约等于原来 ×1.1 的 2.7 回合效果, 但稳定不爆炸)
+    private float _rageMult = 1f;
 
     protected override void Awake()
     {
@@ -20,6 +22,7 @@ public class BossAIManager : SingletonBase<BossAIManager>
         _currentPhaseIndex = 0;
         _isActive = false;
         _activeBossId = null;
+        _rageMult = 1f;
     }
 
     public MonsterRuntime CreateZeroContainerBoss(int floor)
@@ -54,7 +57,7 @@ public class BossAIManager : SingletonBase<BossAIManager>
             isBoss = true,
             traits = phase1.traits ?? new string[0],
             axes = new string[0],
-            color = new Color(0.6f, 0.1f, 0.9f),
+            color = new Color(0.88f, 0.18f, 0.22f),
             possessBaseChance = 0.05f,
             phaseIndex = 1,
             _intent = null,
@@ -84,6 +87,8 @@ public class BossAIManager : SingletonBase<BossAIManager>
     public bool CheckPhaseTransition(MonsterRuntime boss)
     {
         if (!_isActive || _phases == null || boss == null) return false;
+        // ★ maxHp 除零 guard — 未初始化或异常状态下 boss.maxHp 可能为 0
+        if (boss.maxHp <= 0) return false;
 
         int nextPhaseIdx = _currentPhaseIndex + 1;
         if (nextPhaseIdx >= _phases.Length) return false;
@@ -140,25 +145,29 @@ public class BossAIManager : SingletonBase<BossAIManager>
             case "corrupt":
                 float pollGain = 8 + _currentPhaseIndex * 4;
                 PollutionSystem.Instance?.GainPollution(pollGain);
-                CompleteGameSystem.Instance?.AddCombatLog($"<color=#9900ff>☢ 零号容器释放腐蚀波！污染+{pollGain}</color>");
-                return 0;
+                CompleteGameSystem.Instance?.AddCombatLog($"<color=#9900ff>辐 零号容器释放腐蚀波！污染+{pollGain}</color>");
+                // ★ 返回 -2 表示纯 debuff-only 技能 —— CompleteGameSystem 应跳过防御回合, 直接结算污染
+                return -2;
 
             case "devour":
-                int devourDmg = Mathf.RoundToInt(boss.atk * 1.5f);
+                int devourDmgRaw = Mathf.RoundToInt(boss.atk * 1.5f);
+                // ★ 加上防御计算 —— devour 不是即死技能, 玩家防御/铁壁 trait/共鸣护盾应生效
+                int def = player.defense;
+                int devourDmg = Mathf.Max(1, devourDmgRaw - def);
                 int devourHeal = Mathf.RoundToInt(devourDmg * 0.5f);
-                player.hp -= devourDmg;
+                player.hp = Mathf.Max(0, player.hp - devourDmg);
                 boss.hp = Mathf.Min(boss.maxHp, boss.hp + devourHeal);
-                CompleteGameSystem.Instance?.AddCombatLog($"<color=#ff006e>◎ 吞噬！对你造成 {devourDmg} 伤害并恢复 {devourHeal} HP</color>");
-                if (player.hp <= 0) player.hp = 0;
+                CompleteGameSystem.Instance?.AddCombatLog($"<color=#ff006e>巨 吞噬！对你造成 {devourDmg} 伤害({devourDmgRaw} 原伤-{def}防)并恢复 {devourHeal} HP</color>");
                 return devourDmg;
 
             case "nova":
-                int novaDmg = Mathf.RoundToInt(boss.atk * 2f);
+                int novaDmgRaw = Mathf.RoundToInt(boss.atk * 2f);
+                int novaDef = player.defense;
+                int novaDmg = Mathf.Max(1, novaDmgRaw - novaDef);
                 float novaPoll = 15;
-                player.hp -= novaDmg;
+                player.hp = Mathf.Max(0, player.hp - novaDmg);
                 PollutionSystem.Instance?.GainPollution(novaPoll);
-                CompleteGameSystem.Instance?.AddCombatLog($"<color=#ff3300>※ 虚空爆发！{novaDmg}伤害 + 污染+{novaPoll}</color>");
-                if (player.hp <= 0) player.hp = 0;
+                CompleteGameSystem.Instance?.AddCombatLog($"<color=#ff3300>怒 虚空爆发！{novaDmg}伤害({novaDmgRaw} 原伤-{novaDef}防) + 污染+{novaPoll}</color>");
                 return novaDmg;
 
             default:
@@ -185,7 +194,20 @@ public class BossAIManager : SingletonBase<BossAIManager>
                     float hpRatio = (float)boss.hp / boss.maxHp;
                     if (hpRatio < 0.3f)
                     {
-                        boss.atk = Mathf.RoundToInt(boss.atk * 1.1f);
+                        // ★ rage 累积加成封顶 —— 每回合 +10%, 但最多叠 3 次 (×1.3)。原逻辑 ×1.1 无上限, 10 回合后 atk ×2.6 硬锁死
+                        float nextMult = Mathf.Min(_rageMult + 0.1f, 1.3f);
+                        if (nextMult > _rageMult)
+                        {
+                            int delta = Mathf.RoundToInt(boss.atk * (nextMult / _rageMult - 1f));
+                            boss.atk = Mathf.Max(1, boss.atk + delta);
+
+                            // ★ vNext 埋点: Rage 叠层 & 封顶触发 — 看平衡 (多少 Boss 在 30% 血以下叠 rage、多少触发封顶)
+                            EventBus.Emit(EventTypes.BossRageStack, _activeBossId, nextMult);
+                            if (nextMult >= 1.3f)
+                                EventBus.Emit(EventTypes.BossRageCap, _activeBossId, nextMult);
+
+                            _rageMult = nextMult;
+                        }
                     }
                     break;
 
@@ -200,7 +222,12 @@ public class BossAIManager : SingletonBase<BossAIManager>
         if (!_isActive) return;
         _isActive = false;
         EventBus.Emit(EventTypes.BossDefeat);
+        var p = GameManager.Instance?.Player;
+        if (p != null) p.bossKillsThisRun++;  // 结算评级统计 — Boss 击杀
+        AudioManager.Instance?.StopBossBGM();  // ★ Boss 战结束切回战斗曲目
 
+        // ★ 清理所有状态 —— 下一局如果未显式 Initialize, 残留的 _phases/_currentPhaseIndex 会导致阶段判断错乱
+        Reset();
     }
 
     public void Reset()

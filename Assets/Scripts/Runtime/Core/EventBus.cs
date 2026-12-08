@@ -8,6 +8,22 @@ public static class EventBus
     private static readonly List<string> _dirtyEvents = new List<string>();
 
     #region Event Registration
+
+#if UNITY_EDITOR
+    private static void CheckDuplicate(string eventName, Delegate callback, Delegate existing)
+    {
+        if (existing == null) return;
+        foreach (var d in existing.GetInvocationList())
+        {
+            if (System.Delegate.Equals(d, callback))
+            {
+                LogHelper.Warn($"[EventBus] Duplicate subscribe '{eventName}': {callback.Method.DeclaringType?.Name}.{callback.Method.Name} — did you forget Unregister?");
+                break;
+            }
+        }
+    }
+#endif
+
     public static void Register<T>(string eventName, Action<T> callback)
     {
         if (callback == null) return;
@@ -21,11 +37,14 @@ public static class EventBus
             var existing = events[eventName];
             if (existing is Action<T> existingAction)
             {
+#if UNITY_EDITOR
+                CheckDuplicate(eventName, callback, existingAction);
+#endif
                 events[eventName] = existingAction + callback;
             }
             else
             {
-                Debug.LogError($"[EventBus] Type mismatch for event '{eventName}': " +
+                LogHelper.Error($"[EventBus] Type mismatch for event '{eventName}': " +
                     $"expected Action<{typeof(T).Name}>, got {existing.GetType().Name}");
             }
         }
@@ -63,11 +82,14 @@ public static class EventBus
             var existing = events[eventName];
             if (existing is Action existingAction)
             {
+#if UNITY_EDITOR
+                CheckDuplicate(eventName, callback, existingAction);
+#endif
                 events[eventName] = existingAction + callback;
             }
             else
             {
-                Debug.LogError($"[EventBus] Type mismatch for event '{eventName}': " +
+                LogHelper.Error($"[EventBus] Type mismatch for event '{eventName}': " +
                     $"expected Action, got {existing.GetType().Name}");
             }
         }
@@ -105,11 +127,14 @@ public static class EventBus
             var existing = events[eventName];
             if (existing is Action<T1, T2> existingAction)
             {
+#if UNITY_EDITOR
+                CheckDuplicate(eventName, callback, existingAction);
+#endif
                 events[eventName] = existingAction + callback;
             }
             else
             {
-                Debug.LogError($"[EventBus] Type mismatch for event '{eventName}': " +
+                LogHelper.Error($"[EventBus] Type mismatch for event '{eventName}': " +
                     $"expected Action<{typeof(T1).Name},{typeof(T2).Name}>, got {existing.GetType().Name}");
             }
         }
@@ -147,11 +172,14 @@ public static class EventBus
             var existing = events[eventName];
             if (existing is Action<T1, T2, T3> existingAction)
             {
+#if UNITY_EDITOR
+                CheckDuplicate(eventName, callback, existingAction);
+#endif
                 events[eventName] = existingAction + callback;
             }
             else
             {
-                Debug.LogError($"[EventBus] Type mismatch for event '{eventName}': " +
+                LogHelper.Error($"[EventBus] Type mismatch for event '{eventName}': " +
                     $"expected Action<{typeof(T1).Name},{typeof(T2).Name},{typeof(T3).Name}>, got {existing.GetType().Name}");
             }
         }
@@ -200,7 +228,7 @@ public static class EventBus
             }
             catch (Exception e)
             {
-                Debug.LogError($"[EventBus] Exception in event '{eventName}': {e.Message}");
+                LogHelper.Error($"[EventBus] Exception in event '{eventName}': {e.Message}");
             }
         }
     }
@@ -227,7 +255,7 @@ public static class EventBus
             }
             catch (Exception e)
             {
-                Debug.LogError($"[EventBus] Exception in event '{eventName}': {e.Message}");
+                LogHelper.Error($"[EventBus] Exception in event '{eventName}': {e.Message}");
             }
         }
     }
@@ -254,7 +282,7 @@ public static class EventBus
             }
             catch (Exception e)
             {
-                Debug.LogError($"[EventBus] Exception in event '{eventName}': {e.Message}");
+                LogHelper.Error($"[EventBus] Exception in event '{eventName}': {e.Message}");
             }
         }
     }
@@ -281,7 +309,7 @@ public static class EventBus
             }
             catch (Exception e)
             {
-                Debug.LogError($"[EventBus] Exception in event '{eventName}': {e.Message}");
+                LogHelper.Error($"[EventBus] Exception in event '{eventName}': {e.Message}");
             }
         }
     }
@@ -338,7 +366,7 @@ public static class EventBus
 
     private static void LogTypeMismatch(string eventName, Type expected, Type actual)
     {
-        Debug.LogError($"[EventBus] Type mismatch for event '{eventName}': " +
+        LogHelper.Error($"[EventBus] Type mismatch for event '{eventName}': " +
             $"expected {expected.Name}, got {actual.Name}. Event not emitted.");
     }
     #endregion
@@ -401,6 +429,8 @@ public static class EventTypes
     public const string RunVictory = "RunVictory";
     public const string RunDefeat = "RunDefeat";
 
+    public const string FeatureUnlocked = "FeatureUnlocked";
+
     public const string CombatEnd = "CombatEnd";
     public const string ShowHint = "ShowHint";
     public const string ShowButtonGuide = "ShowButtonGuide";
@@ -450,4 +480,31 @@ public static class EventTypes
     public const string FloorEventFailed = "FloorEventFailed";
 
     public const string ModuleUnlocked = "ModuleUnlocked";
+
+    // ═══════════════════════════════════════════════════════
+    // ★ vNext 关键漏斗埋点 — 全链路可追踪上线数据
+    // ═══════════════════════════════════════════════════════
+
+    // 器官拼装链路
+    public const string OrganAssembled = "OrganAssembled";          // 器官安装完成 (slot, comboTag, isFirstRunAssembly)
+    public const string BodyComplete = "BodyComplete";              // 5 槽全满 (身体拼装完成)
+
+    // 祭坛 & 附身
+    public const string AltarChosen = "AltarChosen";                // 祭坛选择 (aggressive=true/false)
+    public const string AltarPresented = "AltarPresented";          // 祭坛出现
+
+    // 死亡 & 回滚
+    public const string DeathRollbackChosen = "DeathRollbackChosen"; // 死亡回滚选择 (doRollback=true/false, costEP)
+
+    // Boss 平衡
+    public const string BossRageCap = "BossRageCap";               // Rage trait 攻击加成封顶触发 (此时 bossAtk 已 ×1.3)
+    public const string BossRageStack = "BossRageStack";            // 每回合 Rage 叠层 (atkMult 实时值)
+
+    // 污染 & 爆发
+    public const string PollutionBurst = "PollutionBurst";          // 污染爆发退出战斗
+    public const string PollutionExitBurst = "PollutionExitBurst"; // 污染满格强制退出
+
+    // 教程 & 新手
+    public const string TutorialCompleted = "TutorialCompleted";    // 新手教程完成 (最后一步)
+    public const string FirstKill = "FirstKill";                    // 首次击杀
 }

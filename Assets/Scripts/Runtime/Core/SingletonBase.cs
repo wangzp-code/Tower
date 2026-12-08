@@ -14,7 +14,7 @@ public abstract class SingletonBase<T> : MonoBehaviour where T : MonoBehaviour
         {
             if (_applicationIsQuitting)
             {
-                Debug.LogWarning($"[SingletonBase] Instance of {typeof(T)} already destroyed on application quit. Won't create again.");
+                LogHelper.Warn($"[SingletonBase] Instance of {typeof(T)} already destroyed on application quit. Won't create again.");
                 return null;
             }
 
@@ -55,7 +55,7 @@ public abstract class SingletonBase<T> : MonoBehaviour where T : MonoBehaviour
     {
         if (_instance != null && _instance != this)
         {
-            Debug.LogWarning($"[SingletonBase] Duplicate instance of {typeof(T)} found. Destroying the duplicate.");
+            LogHelper.Warn($"[SingletonBase] Duplicate instance of {typeof(T)} found. Destroying the duplicate.");
             Destroy(gameObject);
             return;
         }

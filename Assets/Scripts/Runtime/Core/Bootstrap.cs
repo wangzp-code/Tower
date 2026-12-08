@@ -68,7 +68,7 @@ public class Bootstrap : SingletonBase<Bootstrap>
     private void OptimizeForMobile()
     {
         Application.targetFrameRate = 60;
-        QualitySettings.vSyncCount = 0;
+        QualitySettings.vSyncCount = 1;  // ★ 移动端必须垂直同步 — vSync=0 导致画面撕裂/闪烁(真机实锤)
         ParasiteTowerArtOptimization.ApplyQualityForPlatform();
         QualitySettings.shadowDistance = 0;
         QualitySettings.shadowCascades = 0;
@@ -137,21 +137,25 @@ public class Bootstrap : SingletonBase<Bootstrap>
         EnsureManager<ModuleUnlockSystem>();
         EnsureManager<SceneLoader>();
 
-        if (PlayerPrefs.GetInt("FirstRunComplete", 0) == 0)
+        // ═══ 双重保险：新号必须清干净外围模块解锁状态 ═══
+        // 判定标准：FirstRunComplete == 0 或 pt_short_runs_total == 0
+        // 即只要渐进解锁链路上有一个初始值没被推进，就认为是新号
+        bool isDefinitelyNewAccount =
+            PlayerPrefs.GetInt("FirstRunComplete", 0) == 0 ||
+            PlayerPrefs.GetInt("pt_short_runs_total", 0) == 0;
+
+        var unlockSystem = ModuleUnlockSystem.Instance;
+        if (unlockSystem != null && isDefinitelyNewAccount && unlockSystem.IsAnyPeripheralModuleUnlocked())
         {
-            var unlockSystem = ModuleUnlockSystem.Instance;
-            if (unlockSystem != null && unlockSystem.IsAnyPeripheralModuleUnlocked())
-            {
-                unlockSystem.ResetAllUnlocks();
-                PlayerPrefs.Save();
-            }
+            // 脏数据残留 — 强制重置所有解锁状态, 只留 MainMenu + ShortMode + Settings
+            unlockSystem.ResetAllUnlocks();
+            PlayerPrefs.Save();
+            LogHelper.Warn("[Bootstrap] Detected stale peripheral unlocks on new account — force ResetAllUnlocks");
         }
 
         EnsureManager<TraitManager>();
-        EnsureManager<CurseManager>();
         EnsureManager<AchievementManager>();
         EnsureManager<TutorialManager>();
-        EnsureManager<NegotiateManager>();
         EnsureManager<ShopManager>();
         EnsureManager<RewardManager>();
         EnsureManager<FloorManager>();
@@ -164,7 +168,6 @@ public class Bootstrap : SingletonBase<Bootstrap>
         EnsureManager<StorySystem>();
         EnsureManager<AnchorSystem>();
         EnsureManager<MetaProgressSystem>();
-        EnsureManager<BuildAxesSystem>();
         EnsureManager<LegacyManager>();
         EnsureManager<FormResonanceSystem>();
         EnsureManager<CorruptionSkillManager>();
@@ -199,7 +202,7 @@ public class Bootstrap : SingletonBase<Bootstrap>
 #if UNITY_EDITOR
         if (enableDebugMode)
         {
-            Debug.Log("[Bootstrap] Debug mode enabled. Use Ctrl+Alt+P to toggle mock pollution.");
+            LogHelper.Debug("[Bootstrap] Debug mode enabled. Use Ctrl+Alt+P to toggle mock pollution.");
         }
 #endif
 
@@ -219,7 +222,7 @@ public class Bootstrap : SingletonBase<Bootstrap>
             if (mockPollutionOnStart && GameManager.Instance.Player != null)
             {
                 GameManager.Instance.Player.pollution = mockPollutionLevel;
-                Debug.Log($"[Bootstrap] Mock pollution set to {mockPollutionLevel}%");
+                LogHelper.Debug($"[Bootstrap] Mock pollution set to {mockPollutionLevel}%");
             }
 
             if (mockFragmentOnStart)
@@ -278,11 +281,11 @@ public class Bootstrap : SingletonBase<Bootstrap>
     {
         if (GameManager.Instance == null || GameManager.Instance.Player == null)
         {
-            Debug.LogWarning("[Bootstrap] Cannot set pollution - GameManager or Player not ready.");
+            LogHelper.Warn("[Bootstrap] Cannot set pollution - GameManager or Player not ready.");
             return;
         }
         GameManager.Instance.Player.pollution = value;
-        Debug.Log($"[Bootstrap] Pollution set to {value}%");
+        LogHelper.Debug($"[Bootstrap] Pollution set to {value}%");
     }
 
     [ContextMenu("HotUpdate/Check For Update")]
@@ -296,7 +299,7 @@ public class Bootstrap : SingletonBase<Bootstrap>
     {
         hotUpdateBaseUrl = "http://127.0.0.1:8888/";
         ApplyHotUpdateConfig();
-        Debug.Log("[Bootstrap] HotUpdate base URL set to local mock server");
+        LogHelper.Debug("[Bootstrap] HotUpdate base URL set to local mock server");
     }
 
     [ContextMenu("HotUpdate/Set Base URL (Production)")]
@@ -304,7 +307,7 @@ public class Bootstrap : SingletonBase<Bootstrap>
     {
         hotUpdateBaseUrl = "https://your-server.com/bundles/";
         ApplyHotUpdateConfig();
-        Debug.Log("[Bootstrap] HotUpdate base URL set to production");
+        LogHelper.Debug("[Bootstrap] HotUpdate base URL set to production");
     }
 
     [ContextMenu("HotUpdate/Simulate Hot Update (Local)")]
@@ -315,9 +318,9 @@ public class Bootstrap : SingletonBase<Bootstrap>
 
     System.Collections.IEnumerator SimulateHotUpdateCoroutine()
     {
-        Debug.Log("========================================");
-        Debug.Log("  Simulating Hot Update (Local Mode)");
-        Debug.Log("========================================");
+        LogHelper.Debug("========================================");
+        LogHelper.Debug("  Simulating Hot Update (Local Mode)");
+        LogHelper.Debug("========================================");
 
         var manager = HotUpdate.HotUpdateManager.Instance;
         if (manager == null)
@@ -334,7 +337,7 @@ public class Bootstrap : SingletonBase<Bootstrap>
         manager.SetConfig(config);
 
         // Simulate successful version check
-        Debug.Log("[Simulate] Simulating version check...");
+        LogHelper.Debug("[Simulate] Simulating version check...");
         manager.SetState(HotUpdate.HotUpdateState.Checking);
         
         var versionFile = new HotUpdate.VersionFile
@@ -355,12 +358,12 @@ public class Bootstrap : SingletonBase<Bootstrap>
         if (versionFileProp != null) versionFileProp.SetValue(manager, versionFile);
         if (latestVersionProp != null) latestVersionProp.SetValue(manager, "1.1.0");
 
-        Debug.Log("[Simulate] New version 1.1.0 detected!");
+        LogHelper.Debug("[Simulate] New version 1.1.0 detected!");
         manager.RaiseUpdateAvailable(true);
         manager.SetState(HotUpdate.HotUpdateState.Idle);
 
         // Simulate manifest download
-        Debug.Log("[Simulate] Simulating manifest download...");
+        LogHelper.Debug("[Simulate] Simulating manifest download...");
         var manifest = new HotUpdate.ManifestData
         {
             version = "1.1.0",
@@ -379,11 +382,11 @@ public class Bootstrap : SingletonBase<Bootstrap>
         manager.SetState(HotUpdate.HotUpdateState.Downloading);
 
         // Simulate download progress
-        Debug.Log("[Simulate] Simulating bundle downloads...");
+        LogHelper.Debug("[Simulate] Simulating bundle downloads...");
         for (int i = 0; i < manifest.bundles.Count; i++)
         {
             var bundle = manifest.bundles[i];
-            Debug.Log($"[Simulate] Downloading: {bundle.name} ({bundle.size} bytes)...");
+            LogHelper.Debug($"[Simulate] Downloading: {bundle.name} ({bundle.size} bytes)...");
             
             // Write a dummy file to simulate download
             string localPath = System.IO.Path.Combine(
@@ -398,7 +401,7 @@ public class Bootstrap : SingletonBase<Bootstrap>
         }
 
         // Complete update
-        Debug.Log("[Simulate] Completing update...");
+        LogHelper.Debug("[Simulate] Completing update...");
         manager.UpdateManifest(manifest);
         
         // Use reflection to update current version
@@ -413,22 +416,26 @@ public class Bootstrap : SingletonBase<Bootstrap>
         manager.RaiseStateChanged(HotUpdate.HotUpdateEventArgs.UpdateComplete());
         manager.RaiseUpdateComplete();
 
-        Debug.Log("========================================");
-        Debug.Log("  Simulated Hot Update Complete!");
-        Debug.Log("  Version: 1.0.0 → 1.1.0");
-        Debug.Log("  Bundles: 2 downloaded");
-        Debug.Log("========================================");
+        LogHelper.Debug("========================================");
+        LogHelper.Debug("  Simulated Hot Update Complete!");
+        LogHelper.Debug("  Version: 1.0.0 → 1.1.0");
+        LogHelper.Debug("  Bundles: 2 downloaded");
+        LogHelper.Debug("========================================");
     }
+#endif
 
+    // ★ 热更初始化组 — 必须在 UNITY_EDITOR 块外 (打包后真实热更链路依赖, 否则 CS0103)
     void InitializeHotUpdate()
     {
         if (!enableHotUpdate)
         {
-            Debug.Log("[Bootstrap] Hot Update disabled");
+            LogHelper.Debug("[Bootstrap] Hot Update disabled");
             return;
         }
 
-        if (autoCheckHotUpdate)
+        // ★ Editor 下跳过自动检查: mock/远程服务器在编辑器环境不可达, 每次启动报 Download failed 红字
+        //   真机保留完整热更检查链路
+        if (autoCheckHotUpdate && !Application.isEditor)
         {
             var initializer = FindObjectOfType<HotUpdateInitializer>();
             if (initializer == null)
@@ -449,7 +456,7 @@ public class Bootstrap : SingletonBase<Bootstrap>
             initializer.ManualCheckForUpdate();
         }
 
-        Debug.Log($"[Bootstrap] Hot Update initialized (baseUrl: {hotUpdateBaseUrl})");
+        LogHelper.Debug($"[Bootstrap] Hot Update initialized (baseUrl: {hotUpdateBaseUrl})");
     }
     
     HotUpdateConfig LoadHotUpdateConfig()
@@ -462,16 +469,16 @@ public class Bootstrap : SingletonBase<Bootstrap>
             try
             {
                 config = JsonUtility.FromJson<HotUpdateConfig>(configAsset.text);
-                Debug.Log("[Bootstrap] HotUpdate config loaded from Resources");
+                LogHelper.Debug("[Bootstrap] HotUpdate config loaded from Resources");
             }
             catch (System.Exception e)
             {
-                Debug.LogWarning($"[Bootstrap] Failed to parse HotUpdate config: {e.Message}");
+                LogHelper.Warn($"[Bootstrap] Failed to parse HotUpdate config: {e.Message}");
             }
         }
         else
         {
-            Debug.Log("[Bootstrap] HotUpdate config not found, using defaults");
+            LogHelper.Debug("[Bootstrap] HotUpdate config not found, using defaults");
             config.enabled = enableHotUpdate;
         }
         
@@ -497,15 +504,14 @@ public class Bootstrap : SingletonBase<Bootstrap>
         if (initializer != null)
         {
             initializer.ManualCheckForUpdate();
-            Debug.Log("[Bootstrap] Manual hot update check triggered");
+            LogHelper.Debug("[Bootstrap] Manual hot update check triggered");
         }
         else
         {
-            Debug.LogWarning("[Bootstrap] HotUpdateInitializer not found. Initializing...");
+            LogHelper.Warn("[Bootstrap] HotUpdateInitializer not found. Initializing...");
             InitializeHotUpdate();
         }
     }
-#endif
 
     private void EnsureManager<T>() where T : MonoBehaviour
     {

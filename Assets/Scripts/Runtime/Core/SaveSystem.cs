@@ -7,6 +7,19 @@ using System.Linq;
 
 public class SaveSystem : SingletonBase<SaveSystem>
 {
+    /// <summary>存档损坏事件 — 参数是 slotIndex（损坏的存档槽位）。UI 层可订阅提示用户。</summary>
+    public event Action<int> OnSaveCorrupted;
+
+    // ★ 存档损坏通知去重 — 同一损坏档会被 GetSaveInfo/LoadSaveData/Load 多个入口先后读到,
+    //   每次都 Invoke 会让主菜单弹出多个相同提示; 同一 slot 10 秒内只通知一次
+    readonly Dictionary<int, float> _corruptNotifyAt = new Dictionary<int, float>();
+    void NotifySaveCorrupted(int slotIndex)
+    {
+        float now = Time.realtimeSinceStartup;
+        if (_corruptNotifyAt.TryGetValue(slotIndex, out float last) && now - last < 10f) return;
+        _corruptNotifyAt[slotIndex] = now;
+        try { OnSaveCorrupted?.Invoke(slotIndex); } catch { }
+    }
 
     private const string SAVE_FOLDER = "Saves";
     private const int MAX_SAVE_SLOTS = 3;
@@ -58,6 +71,75 @@ public class SaveSystem : SingletonBase<SaveSystem>
     private bool _dirty;
     private Coroutine _autoSaveCoroutine;
 
+    // ★ 存档 checksum 计算用 Salt — 和 LeaderboardAPI 分开避免互相复用
+    private const string SAVE_CHECKSUM_SALT = "PARA_ASSEMBLY_V1_SAVE";
+    private const string TUTORIAL_CHECKSUM_SALT = "PARA_ASSEMBLY_V1_TUTORIAL";
+
+    /// <summary>
+    /// tutorial.dat 是单行文本 — 格式: "True|a1b2c3d4" 或 "False|1234abcd"
+    /// 旧档 (没有 | 分隔符) 没有 hash, Load 时跳过校验向后兼容。
+    /// </summary>
+    private static string ComputeTutorialHash(bool completed)
+    {
+        string payload = completed ? "True" : "False";
+        var bytes = System.Text.Encoding.UTF8.GetBytes(payload + "|" + TUTORIAL_CHECKSUM_SALT);
+        uint hash = 2166136261u;
+        for (int i = 0; i < bytes.Length; i++)
+        {
+            hash ^= bytes[i];
+            hash *= 16777619u;
+        }
+        return hash.ToString("x8");
+    }
+
+    /// <summary>
+    /// 对 SaveData 算一个简单 checksum — 先把 checksum 字段置 0 再序列化,
+    /// 避免 checksum 自己参与计算导致恒等。
+    /// 玩家改 JSON 任何字段都会导致 checksum 不匹配。
+    /// 用 FNV-1a 32 位 (4294967295 hash 空间, 碰撞概率远低于简单 GetHashCode)。
+    /// </summary>
+    private static uint ComputeSaveChecksum(SaveData data)
+    {
+        if (data == null) return 0;
+        // 临时清 checksum 再序列化 — checksum 本身不能参与 hash
+        long orig = data.checksum;
+        data.checksum = 0;
+        string json = JsonUtility.ToJson(data);
+        data.checksum = orig;
+
+        var bytes = System.Text.Encoding.UTF8.GetBytes(json + "|" + SAVE_CHECKSUM_SALT);
+        uint hash = 2166136261u;
+        for (int i = 0; i < bytes.Length; i++)
+        {
+            hash ^= bytes[i];
+            hash *= 16777619u;
+        }
+        return hash;
+    }
+
+    /// <summary>
+    /// 通用 checksum 计算 — 用于 AnchorSaveData / MetaProgressSaveData 等独立 JSON 文件。
+    /// strategyAction 负责临时把目标对象的 checksum 字段清 0（避免 self-hash），
+    /// 我们序列化后再恢复原始值。
+    /// </summary>
+    private static uint ComputeGenericChecksum<T>(T data, System.Func<T, long> getChecksum, System.Action<T, long> setChecksum)
+    {
+        if (data == null) return 0;
+        long orig = getChecksum(data);
+        setChecksum(data, 0);
+        string json = JsonUtility.ToJson(data);
+        setChecksum(data, orig);
+
+        var bytes = System.Text.Encoding.UTF8.GetBytes(json + "|" + SAVE_CHECKSUM_SALT);
+        uint hash = 2166136261u;
+        for (int i = 0; i < bytes.Length; i++)
+        {
+            hash ^= bytes[i];
+            hash *= 16777619u;
+        }
+        return hash;
+    }
+
     protected override void OnDestroy()
     {
         base.OnDestroy();
@@ -94,6 +176,21 @@ public class SaveSystem : SingletonBase<SaveSystem>
         _dirty = true;
     }
 
+    /// <summary>
+    /// 取消尚未落盘的自动存档。注销/清档前必须调用。
+    /// AutoSaveCoroutine 会 yield 一帧后才写盘, 若不清掉, 注销后下一帧会把旧的
+    /// PlayerData 重新写回 save_0.json, 导致"清档不干净"。
+    /// </summary>
+    public void CancelPendingAutoSave()
+    {
+        if (_autoSaveCoroutine != null)
+        {
+            StopCoroutine(_autoSaveCoroutine);
+            _autoSaveCoroutine = null;
+        }
+        _dirty = false;
+    }
+
     public bool Save(int slotIndex)
     {
         if (slotIndex < 0 || slotIndex >= MAX_SAVE_SLOTS)
@@ -105,6 +202,8 @@ public class SaveSystem : SingletonBase<SaveSystem>
         try
         {
             var saveData = CreateSaveData();
+            // ★ 存档完整性校验 — 把 checksum 写入 SaveData, 之后序列化它会跟其他字段一起落盘
+            saveData.checksum = ComputeSaveChecksum(saveData);
             var json = JsonUtility.ToJson(saveData, true);
             var path = GetSavePath(slotIndex);
 
@@ -137,6 +236,17 @@ public class SaveSystem : SingletonBase<SaveSystem>
             }
 
             var saveData = JsonUtility.FromJson<SaveData>(json);
+            // ★ 存档完整性校验 — checksum=0 是旧档 (向后兼容), 跳过验证
+            if (saveData.checksum != 0)
+            {
+                uint actual = ComputeSaveChecksum(saveData);
+                if ((uint)saveData.checksum != actual)
+                {
+                    LogHelper.Warn($"[SaveSystem.Load] slot {slotIndex} checksum mismatch (expected={saveData.checksum:X8}, actual={actual:X8}) — 存档被篡改, 拒绝加载");
+                    NotifySaveCorrupted(slotIndex);
+                    return false;
+                }
+            }
             saveData = MigrateSaveData(saveData);
             ApplySaveData(saveData);
 
@@ -160,10 +270,26 @@ public class SaveSystem : SingletonBase<SaveSystem>
         {
             string json = SafeReadFile(path);
             if (json == null) return null;
-            return JsonUtility.FromJson<SaveData>(json);
+            var data = JsonUtility.FromJson<SaveData>(json);
+            // ★ 存档完整性校验
+            if (data.checksum != 0)
+            {
+                uint actual = ComputeSaveChecksum(data);
+                if ((uint)data.checksum != actual)
+                {
+                    LogHelper.Warn($"[SaveSystem.GetSaveInfo] slot {slotIndex} checksum mismatch — 存档被篡改");
+                    NotifySaveCorrupted(slotIndex);
+                    return null;
+                }
+            }
+            return data;
         }
-        catch
+        catch (Exception ex)
         {
+            // 存档文件损坏 / JSON 反序列化失败 — 上报 Analytics + 通知 UI 层
+            LogHelper.Warn($"[SaveSystem.GetSaveInfo] slot {slotIndex} corrupted: {ex.Message}");
+            Analytics.Exception(ex);
+            NotifySaveCorrupted(slotIndex);
             return null;
         }
     }
@@ -182,10 +308,25 @@ public class SaveSystem : SingletonBase<SaveSystem>
             string json = SafeReadFile(path);
             if (json == null) return null;
             var data = JsonUtility.FromJson<SaveData>(json);
+            // ★ 存档完整性校验
+            if (data.checksum != 0)
+            {
+                uint actual = ComputeSaveChecksum(data);
+                if ((uint)data.checksum != actual)
+                {
+                    LogHelper.Warn($"[SaveSystem.LoadSaveData] slot {slotIndex} checksum mismatch — 存档被篡改");
+                    NotifySaveCorrupted(slotIndex);
+                    return null;
+                }
+            }
             return MigrateSaveData(data);
         }
-        catch
+        catch (Exception ex)
         {
+            // 同上 — 存档损坏
+            LogHelper.Warn($"[SaveSystem.LoadSaveData] slot {slotIndex} corrupted: {ex.Message}");
+            Analytics.Exception(ex);
+            NotifySaveCorrupted(slotIndex);
             return null;
         }
     }
@@ -206,6 +347,73 @@ public class SaveSystem : SingletonBase<SaveSystem>
         }
         return deleted;
     }
+
+    /// <summary>
+    /// 彻底清空所有存档相关数据 — 注销账号专用。
+    /// 与 GuestAuthManager.Logout 里的 Directory.Delete 双重保险:
+    ///   1. 停自动存档协程 + 清脏标记
+    ///   2. 遍历 Saves 目录删所有文件 (.json/.bak/.tmp/.dat)
+    ///   3. 验证 save_0.json 和 .bak 真的不存在
+    /// </summary>
+    public void ClearAllSaveData()
+    {
+        // 停自动存档
+        CancelPendingAutoSave();
+
+        try
+        {
+            string dir = Path.Combine(Application.persistentDataPath, SAVE_FOLDER);
+            if (!Directory.Exists(dir))
+            {
+                LogHelper.Debug("[SaveSystem.ClearAll] Saves 目录不存在, 无需清理");
+                return;
+            }
+
+            // 1. 先删所有文件 (包括 .bak / .tmp / .json / .dat)
+            int fileCount = 0;
+            foreach (var f in Directory.GetFiles(dir))
+            {
+                try
+                {
+                    File.Delete(f);
+                    fileCount++;
+                }
+                catch (Exception ex)
+                {
+                    LogHelper.Warn($"[SaveSystem.ClearAll] 删文件失败 {Path.GetFileName(f)}: {ex.Message}");
+                    // 写空壳兜底 — 让 SafeReadFile 读到 checksum=0 或 JSON 解析失败
+                    try { File.WriteAllText(f, "{\"checksum\":0}"); } catch { }
+                }
+            }
+            LogHelper.Debug($"[SaveSystem.ClearAll] 已删 {fileCount} 个文件");
+
+            // 2. 删整个目录
+            try
+            {
+                Directory.Delete(dir, true);
+                LogHelper.Debug("[SaveSystem.ClearAll] Saves 目录已删除 ✓");
+            }
+            catch (Exception ex)
+            {
+                LogHelper.Warn($"[SaveSystem.ClearAll] Directory.Delete 失败: {ex.Message} — 已清空文件内容兜底");
+            }
+
+            // 3. 终极验证
+            string save0 = GetSavePath(0);
+            string save0bak = save0 + ".bak";
+            if (File.Exists(save0) || File.Exists(save0bak))
+            {
+                LogHelper.Warn("[SaveSystem.ClearAll] ⚠ save_0.json 或 .bak 仍然存在! 强制删除");
+                try { File.Delete(save0); } catch { }
+                try { File.Delete(save0bak); } catch { }
+            }
+            LogHelper.Debug($"[SaveSystem.ClearAll] 验证: save_0.json={File.Exists(save0)}, .bak={File.Exists(save0bak)}");
+        }
+        catch (Exception ex)
+        {
+            LogHelper.Warn($"[SaveSystem.ClearAll] 异常: {ex.Message}");
+        }
+    }
     #endregion
 
     #region Achievement Save Methods
@@ -222,6 +430,8 @@ public class SaveSystem : SingletonBase<SaveSystem>
                 achievementProgress = new int[0]
             };
 
+            // ★ 完整性校验
+            data.checksum = ComputeGenericChecksum(data, d => d.checksum, (d, v) => d.checksum = v);
             AtomicWrite(path, JsonUtility.ToJson(data, true));
         }
         catch (Exception e)
@@ -243,6 +453,17 @@ public class SaveSystem : SingletonBase<SaveSystem>
         {
             var data = JsonUtility.FromJson<AchievementSaveData>(json);
 
+            // ★ 完整性校验 — checksum=0 是旧档跳过
+            if (data.checksum != 0)
+            {
+                uint actual = ComputeGenericChecksum(data, d => d.checksum, (d, v) => d.checksum = v);
+                if ((uint)data.checksum != actual)
+                {
+                    LogHelper.Warn("[LoadAchievements] checksum mismatch — achievements.json 被篡改, 忽略");
+                    return;
+                }
+            }
+
             foreach (string id in data.unlockedAchievements)
             {
                 unlocked[id] = true;
@@ -260,7 +481,8 @@ public class SaveSystem : SingletonBase<SaveSystem>
         {
             var path = GetTutorialPath();
             EnsureSaveDirectory();
-            AtomicWrite(path, completed.ToString());
+            // ★ 完整性校验 — 单行文本拼 hash, 玩家改文件后 hash 不匹配
+            AtomicWrite(path, completed.ToString() + "|" + ComputeTutorialHash(completed));
         }
         catch (Exception e)
         {
@@ -276,7 +498,22 @@ public class SaveSystem : SingletonBase<SaveSystem>
 
         try
         {
-            return bool.Parse(content);
+            // ★ 完整性校验 — 旧档没有 "|" 分隔符时跳过
+            int sepIdx = content.IndexOf('|');
+            if (sepIdx < 0)
+            {
+                // 旧档无 hash, 直接解析兼容
+                return bool.Parse(content);
+            }
+
+            string boolStr = content.Substring(0, sepIdx);
+            string hash = content.Substring(sepIdx + 1);
+            if (ComputeTutorialHash(bool.Parse(boolStr)) != hash)
+            {
+                LogHelper.Warn("[LoadTutorialCompleted] hash mismatch — tutorial.dat 被篡改, 重置为未完成");
+                return false;
+            }
+            return bool.Parse(boolStr);
         }
         catch
         {
@@ -320,6 +557,9 @@ public class SaveSystem : SingletonBase<SaveSystem>
                 used = anchors.Select(a => a.used).ToArray()
             };
 
+            // ★ 完整性校验 — 跟 SaveData 同 Salt, 但 checksum 字段独立算
+            data.checksum = ComputeGenericChecksum(data, d => d.checksum, (d, v) => d.checksum = v);
+
             AtomicWrite(path, JsonUtility.ToJson(data, true));
         }
         catch (Exception e)
@@ -338,8 +578,27 @@ public class SaveSystem : SingletonBase<SaveSystem>
         {
             var data = JsonUtility.FromJson<AnchorSaveData>(json);
 
+            // ★ 完整性校验 — checksum=0 是旧档 (向后兼容), 跳过
+            if (data.checksum != 0)
+            {
+                uint actual = ComputeGenericChecksum(data, d => d.checksum, (d, v) => d.checksum = v);
+                if ((uint)data.checksum != actual)
+                {
+                    LogHelper.Warn("[LoadAnchorData] checksum mismatch — anchors.json 被篡改, 忽略");
+                    return null;
+                }
+            }
+
+            // ★ 长度一致性保护 — 玩家改 JSON 可能搞坏数组长度
+            int len = data.floors.Length;
+            if (data.activated.Length != len || data.used.Length != len)
+            {
+                LogHelper.Warn("[LoadAnchorData] anchor arrays length mismatch — 数据损坏");
+                return null;
+            }
+
             var anchors = new List<AnchorSystem.AnchorData>();
-            for (int i = 0; i < data.floors.Length; i++)
+            for (int i = 0; i < len; i++)
             {
                 anchors.Add(new AnchorSystem.AnchorData
                 {
@@ -359,7 +618,7 @@ public class SaveSystem : SingletonBase<SaveSystem>
     #endregion
 
     #region MetaProgress Save Methods
-    public void SaveMetaProgress(MetaProgressSystem.MetaData metaData)
+    public bool SaveMetaProgress(MetaProgressSystem.MetaData metaData)
     {
         try
         {
@@ -393,11 +652,15 @@ public class SaveSystem : SingletonBase<SaveSystem>
                 expeditionFullClears = metaData.expeditionFullClears
             };
 
+            // ★ 完整性校验 — 先算 checksum 再序列化, 防止 meta_progress.json 被玩家改
+            data.checksum = ComputeGenericChecksum(data, d => d.checksum, (d, v) => d.checksum = v);
             AtomicWrite(path, JsonUtility.ToJson(data, true));
+            return true;
         }
-        catch (Exception e)
+        catch (Exception ex)
         {
-
+            LogHelper.Warn($"[SaveMetaProgress] Save failed: {ex.Message}");
+            return false;
         }
     }
 
@@ -410,6 +673,21 @@ public class SaveSystem : SingletonBase<SaveSystem>
         try
         {
             var data = JsonUtility.FromJson<MetaProgressSaveData>(json);
+
+            // ★ 完整性校验 — checksum=0 是旧档 (向后兼容), 跳过
+            if (data.checksum != 0)
+            {
+                uint actual = ComputeGenericChecksum(data, d => d.checksum, (d, v) => d.checksum = v);
+                if ((uint)data.checksum != actual)
+                {
+                    LogHelper.Warn("[LoadMetaProgress] checksum mismatch — meta_progress.json 被篡改, 忽略");
+                    return null;
+                }
+            }
+
+            // ★ 基本 sanity check — 玩家改 JSON 可能写成负数或极端大值
+            if (data.totalGamesPlayed < 0 || data.totalGamesPlayed > 99999) data.totalGamesPlayed = 0;
+            if (data.maxFloorReached < 0 || data.maxFloorReached > 9999) data.maxFloorReached = 0;
 
             var metaData = new MetaProgressSystem.MetaData
             {
@@ -454,9 +732,9 @@ public class SaveSystem : SingletonBase<SaveSystem>
 
             return metaData;
         }
-        catch (Exception e)
+        catch (Exception ex)
         {
-
+            LogHelper.Warn($"[LoadMetaProgress] JSON parse failed: {ex.Message}");
             return null;
         }
     }
@@ -543,6 +821,14 @@ public class SaveSystem : SingletonBase<SaveSystem>
                 hasRevived = p.hasRevived,
                 formBondCount = p.formBondCount,
 
+                attackBonus = p.attackBonus,
+                defenseBonus = p.defenseBonus,
+                regenPerTurn = p.regenPerTurn,
+                poisonChance = p.poisonChance,
+                lifesteal = p.lifesteal,
+                critRate = p.critRate,
+                dodgeRate = p.dodgeRate,
+
                 seenMonsterTypes = p.seenMonsterTypes != null ? p.seenMonsterTypes.ToArray() : new string[0],
                 deadForms = p.deadForms != null ? p.deadForms.ToArray() : new bool[0],
                 traits = p.traits != null ? p.traits.ToArray() : new string[0],
@@ -556,6 +842,7 @@ public class SaveSystem : SingletonBase<SaveSystem>
 
                 legacyJson = LegacyManager.Instance?.SerializeLegacies() ?? ""
             },
+            assembly = BioAssemblySystem.Instance?.CaptureAssemblyState(),
             inventory = new InventorySaveData
             {
                 ownedForms = p.ownedForms != null ? p.ownedForms.ToArray() : new string[0],
@@ -597,7 +884,9 @@ public class SaveSystem : SingletonBase<SaveSystem>
             stepsTaken = fs.stepsTaken,
             discoveredCells = new List<string>(),
             walkableCells = new List<string>(),
-            actions = new List<ExploreActionSave>()
+            actions = new List<ExploreActionSave>(),
+            shortModeTimer = gs.ShortModeTimer,
+            shortModeTimerActive = gs.ShortModeTimerActive
         };
 
         for (int y = 0; y < fs.discovered.GetLength(0); y++)
@@ -752,6 +1041,15 @@ public class SaveSystem : SingletonBase<SaveSystem>
         p.hasRevived = pd.hasRevived;
         p.formBondCount = pd.formBondCount;
 
+        // 战斗属性加成（新存档存了、旧存档缺省时 Unity JsonUtility 给 0，刚好合理）
+        p.attackBonus = pd.attackBonus;
+        p.defenseBonus = pd.defenseBonus;
+        p.regenPerTurn = pd.regenPerTurn;
+        p.poisonChance = pd.poisonChance;
+        p.lifesteal = pd.lifesteal;
+        p.critRate = pd.critRate;
+        p.dodgeRate = pd.dodgeRate;   // ★ 旧存档缺省给 0, 下次器官操作 ApplyStatsToPlayer 重推恢复
+
         // Lists
         p.ownedForms = new List<string>(data.inventory.ownedForms ?? new string[] { "human" });
         p.equippedFragments = new List<string>(data.inventory.equippedFragments ?? new string[0]);
@@ -772,6 +1070,10 @@ public class SaveSystem : SingletonBase<SaveSystem>
         // Restore legacy abilities
         if (!string.IsNullOrEmpty(pd.legacyJson))
             LegacyManager.Instance?.RestoreLegacies(pd.legacyJson);
+
+        // ★ 恢复器官拼装状态 (槽 + 推送缓存校准) — 必须在污染恢复(L983)之后, 腐败共生 combo 依赖污染值;
+        //   旧档 assembly=null → 槽空 + 缓存 0, 与旧行为一致
+        BioAssemblySystem.Instance?.RestoreAssemblyState(data.assembly);
 
         // Restore floor state
         if (data.floorState != null)
@@ -796,6 +1098,10 @@ public class SaveSystem : SingletonBase<SaveSystem>
             walkable = new bool[13, 13],
             actions = new Dictionary<Vector2Int, ExploreAction>()
         };
+
+        // ★ 恢复 Short 模式倒计时 (旧档 shortModeTimerActive=false → 不恢复, 保持默认 900 行为)
+        if (fs.shortModeTimerActive && fs.shortModeTimer > 0f)
+            gs.RestoreShortModeTimer(fs.shortModeTimer);
 
         foreach (var cell in fs.discoveredCells ?? new List<string>())
         {
@@ -873,7 +1179,7 @@ public class SaveSystem : SingletonBase<SaveSystem>
         if (data == null) return null;
         if (data.version >= CURRENT_SAVE_VERSION) return data;
 
-        Debug.Log($"[SaveSystem] Migrating save data from v{data.version} to v{CURRENT_SAVE_VERSION}...");
+        LogHelper.Debug($"[SaveSystem] Migrating save data from v{data.version} to v{CURRENT_SAVE_VERSION}...");
 
         if (data.version < 1)
         {
@@ -924,7 +1230,7 @@ public class SaveSystem : SingletonBase<SaveSystem>
                 }
             }
             data.version = 2;
-            Debug.Log("[SaveSystem] Migrated to v2: Added form resonance and boss kill tracking");
+            LogHelper.Debug("[SaveSystem] Migrated to v2: Added form resonance and boss kill tracking");
         }
 
         if (data.version < 3)
@@ -946,11 +1252,11 @@ public class SaveSystem : SingletonBase<SaveSystem>
                 data.achievements.unlockedAchievements = list.ToArray();
             }
             data.version = 3;
-            Debug.Log("[SaveSystem] Migrated to v3: Added corruption skill persistence");
+            LogHelper.Debug("[SaveSystem] Migrated to v3: Added corruption skill persistence");
         }
 
         data.version = CURRENT_SAVE_VERSION;
-        Debug.Log($"[SaveSystem] Migration complete. Version: v{data.version}");
+        LogHelper.Debug($"[SaveSystem] Migration complete. Version: v{data.version}");
 
         return data;
     }

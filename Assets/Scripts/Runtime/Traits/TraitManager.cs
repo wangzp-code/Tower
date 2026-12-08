@@ -19,7 +19,7 @@ public class TraitManager : SingletonBase<TraitManager>
             traitId = "fast",
             name = "迅捷",
             description = "速度提升，先手概率+20%",
-            icon = "⚡",
+            icon = "闪",
             effectType = TraitEffectType.Passive,
             effectValue = 0.2f,
             effectTarget = TraitEffectTarget.Initiative
@@ -41,7 +41,7 @@ public class TraitManager : SingletonBase<TraitManager>
             traitId = "regen",
             name = "再生",
             description = "每回合恢复3%最大生命",
-            icon = "♥",
+            icon = "生",
             effectType = TraitEffectType.Passive,
             effectValue = 0.03f,
             effectTarget = TraitEffectTarget.HpRegen
@@ -52,7 +52,7 @@ public class TraitManager : SingletonBase<TraitManager>
             traitId = "loyal",
             name = "忠诚",
             description = "保护友方单位",
-            icon = "❤️",
+            icon = "♥",
             effectType = TraitEffectType.Passive,
             effectValue = 0f,
             effectTarget = TraitEffectTarget.ProtectAlly
@@ -75,7 +75,7 @@ public class TraitManager : SingletonBase<TraitManager>
             traitId = "shock",
             name = "电击",
             description = "攻击有30%概率麻痹敌人一回合",
-            icon = "⚡",
+            icon = "闪",
             effectType = TraitEffectType.Chance,
             effectValue = 0.3f,
             effectTarget = TraitEffectTarget.StunChance
@@ -86,7 +86,7 @@ public class TraitManager : SingletonBase<TraitManager>
             traitId = "leader",
             name = "领袖",
             description = "周围友方攻击+10%",
-            icon = "♛",
+            icon = "领",
             effectType = TraitEffectType.Aura,
             effectValue = 0.1f,
             effectTarget = TraitEffectTarget.AllyAttackBonus
@@ -120,7 +120,7 @@ public class TraitManager : SingletonBase<TraitManager>
             traitId = "vampiric",
             name = "吸血",
             description = "攻击回复伤害15%的生命",
-            icon = "♥",
+            icon = "生",
             effectType = TraitEffectType.Passive,
             effectValue = 0.15f,
             effectTarget = TraitEffectTarget.Lifesteal
@@ -131,7 +131,7 @@ public class TraitManager : SingletonBase<TraitManager>
             traitId = "toxin",
             name = "毒素",
             description = "攻击附加毒素，每回合造成5%最大HP伤害，持续3回合",
-            icon = "☠️",
+            icon = "毒",
             effectType = TraitEffectType.Dot,
             effectValue = 0.05f,
             effectTarget = TraitEffectTarget.PoisonDot,
@@ -154,7 +154,7 @@ public class TraitManager : SingletonBase<TraitManager>
             traitId = "regen_plus",
             name = "再生+",
             description = "每回合恢复8%最大生命",
-            icon = "♥",
+            icon = "生",
             effectType = TraitEffectType.Passive,
             effectValue = 0.08f,
             effectTarget = TraitEffectTarget.HpRegen
@@ -165,7 +165,7 @@ public class TraitManager : SingletonBase<TraitManager>
             traitId = "tear",
             name = "撕裂",
             description = "攻击附加撕裂效果，每回合造成10%攻击伤害",
-            icon = "♥",
+            icon = "生",
             effectType = TraitEffectType.Dot,
             effectValue = 0.1f,
             effectTarget = TraitEffectTarget.TearDot
@@ -176,7 +176,7 @@ public class TraitManager : SingletonBase<TraitManager>
             traitId = "phase",
             name = "相位",
             description = "闪避概率+30%",
-            icon = "◇",
+            icon = "防",
             effectType = TraitEffectType.Passive,
             effectValue = 0.3f,
             effectTarget = TraitEffectTarget.Evasion
@@ -187,7 +187,7 @@ public class TraitManager : SingletonBase<TraitManager>
             traitId = "ambush",
             name = "伏击",
             description = "先手攻击伤害+50%",
-            icon = "◎",
+            icon = "巨",
             effectType = TraitEffectType.Conditional,
             effectValue = 0.5f,
             effectTarget = TraitEffectTarget.FirstAttackBonus
@@ -198,7 +198,7 @@ public class TraitManager : SingletonBase<TraitManager>
             traitId = "undead",
             name = "不死",
             description = "死亡后有30%概率复活",
-            icon = "☠",
+            icon = "毒",
             effectType = TraitEffectType.Chance,
             effectValue = 0.3f,
             effectTarget = TraitEffectTarget.ResurrectChance
@@ -220,7 +220,7 @@ public class TraitManager : SingletonBase<TraitManager>
             traitId = "multi_attack",
             name = "多重攻击",
             description = "每回合攻击2次",
-            icon = "⚔️",
+            icon = "攻",
             effectType = TraitEffectType.Passive,
             effectValue = 2f,
             effectTarget = TraitEffectTarget.AttackCount
@@ -264,7 +264,7 @@ public class TraitManager : SingletonBase<TraitManager>
             traitId = "pollution_aura",
             name = "污染光环",
             description = "每回合对敌人造成5%污染",
-            icon = "☠️",
+            icon = "毒",
             effectType = TraitEffectType.Aura,
             effectValue = 0.05f,
             effectTarget = TraitEffectTarget.PollutionAura
@@ -286,7 +286,7 @@ public class TraitManager : SingletonBase<TraitManager>
             traitId = "explode",
             name = "爆炸",
             description = "死亡时对周围造成100%攻击伤害",
-            icon = "※",
+            icon = "怒",
             effectType = TraitEffectType.OnDeath,
             effectValue = 1f,
             effectTarget = TraitEffectTarget.DeathExplosion
@@ -308,7 +308,7 @@ public class TraitManager : SingletonBase<TraitManager>
             traitId = "crit",
             name = "暴击",
             description = "暴击概率+15%",
-            icon = "※",
+            icon = "怒",
             effectType = TraitEffectType.Passive,
             effectValue = 0.15f,
             effectTarget = TraitEffectTarget.CritChance

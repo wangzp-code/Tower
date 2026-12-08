@@ -10,7 +10,7 @@ public partial class CanvasUIManager
 {
     void BuildFragChoicePanel()
     {
-        _fragChoiceOvl = Panel("FragChoiceOvl", new Color(0.06f, 0.05f, 0.12f, 1f));
+        _fragChoiceOvl = ModalPanel("FragChoiceOvl", ParasiteTowerColorScheme.NearBlack);
         var rt = _fragChoiceOvl.GetComponent<RectTransform>();
 
         // === 六边形花纹纹理 ===
@@ -61,7 +61,7 @@ public partial class CanvasUIManager
             {
                 int dx = Mathf.Abs(x - 16) + Mathf.Abs(y - 16);
                 bool isEdge = dx == 12 || dx == 13;
-                diaPixels[y * 32 + x] = isEdge ? new Color(0.5f, 0.3f, 0.8f, 0.06f) : Color.clear;
+                diaPixels[y * 32 + x] = isEdge ? new Color(0.10f, 0.78f, 0.62f, 0.06f) : Color.clear;
             }
         }
         diaTex.SetPixels(diaPixels);
@@ -102,9 +102,9 @@ public partial class CanvasUIManager
 
         // === 角落发光 — 更亮更大 ===
         AddCornerLight(rt, new Vector2(0, 1), new Color(0.3f, 0.6f, 1f), 0.3f);
-        AddCornerLight(rt, new Vector2(1, 1), new Color(0.6f, 0.3f, 0.9f), 0.25f);
+        AddCornerLight(rt, new Vector2(1, 1), new Color(0.10f, 0.78f, 0.62f), 0.25f);
         AddCornerLight(rt, new Vector2(0, 0), new Color(0.1f, 0.6f, 0.5f), 0.2f);
-        AddCornerLight(rt, new Vector2(1, 0), new Color(0.4f, 0.2f, 0.6f), 0.15f);
+        AddCornerLight(rt, new Vector2(1, 0), new Color(0.78f, 0.70f, 0.38f), 0.15f);
 
         // === 散落光点装饰 ===
         float[] dotX = {0.15f, 0.82f, 0.35f, 0.68f, 0.50f, 0.22f, 0.75f};
@@ -259,7 +259,7 @@ public partial class CanvasUIManager
     GameObject BuildFragCardNew(Transform parent, int index)
     {
         Color activeFrame = new Color(0.0f, 0.94f, 0.94f);
-        Color passiveFrame = new Color(0.65f, 0.33f, 0.94f);
+        Color passiveFrame = new Color(0.42f, 0.62f, 0.92f);
 
         var card = new GameObject($"FragCard{index}", typeof(RectTransform), typeof(Image), typeof(Button));
         card.transform.SetParent(parent, false);
@@ -280,7 +280,7 @@ public partial class CanvasUIManager
         innerRT.offsetMin = new Vector2(frameThick, frameThick);
         innerRT.offsetMax = new Vector2(-frameThick, -frameThick);
         var innerImg = inner.GetComponent<Image>();
-        innerImg.color = new Color(0.07f, 0.09f, 0.16f, 0.96f);
+        innerImg.color = ParasiteTowerColorScheme.NearBlack;
         innerImg.raycastTarget = false;
 
         // === 内边框装饰线 — 1px高亮线 ===
@@ -417,7 +417,7 @@ public partial class CanvasUIManager
         // 核心效果区域
         var effectArea = new GameObject("EffectArea", typeof(RectTransform), typeof(Image));
         effectArea.transform.SetParent(cvl.transform, false);
-        effectArea.GetComponent<Image>().color = new Color(0.04f, 0.08f, 0.1f, 0.92f);
+        effectArea.GetComponent<Image>().color = ParasiteTowerColorScheme.NearBlack;
         var effectLE = effectArea.AddComponent<LayoutElement>();
         effectLE.preferredHeight = 40;
         
@@ -455,7 +455,7 @@ public partial class CanvasUIManager
         // 进度条本体
         var progressBar = new GameObject("ProgressBar", typeof(RectTransform), typeof(Image));
         progressBar.transform.SetParent(paVL.transform, false);
-        progressBar.GetComponent<Image>().color = new Color(0.06f, 0.10f, 0.10f, 0.8f);
+        progressBar.GetComponent<Image>().color = ParasiteTowerColorScheme.NearBlack;
         var pbLE = progressBar.AddComponent<LayoutElement>();
         pbLE.preferredHeight = 12;
         pbLE.preferredWidth = 110;
@@ -550,13 +550,15 @@ public partial class CanvasUIManager
 
     void BuildSynthConfirmPanel()
     {
-        _synthConfirmOvl = Panel("SynthConfirmOvl", OvlBgDense);
+        _synthConfirmOvl = ModalPanel("SynthConfirmOvl", OvlBgDense);
         var rt = _synthConfirmOvl.GetComponent<RectTransform>();
         var vl = AddVL(_synthConfirmOvl, 20, 8);
         Spacer(vl, 200);
 
         var (box, bvl) = InfoCard(vl.transform, new Color(0.08f, 0.05f, 0.15f, 0.95f), 280);
-        Txt(bvl, "⚡ 碎片合成 ⚡", 20, Gold, 34).GetComponent<Text>().alignment = TextAnchor.MiddleCenter;
+        var fragTitle = Txt(bvl, "碎片合成", 20, Gold, 34);
+        fragTitle.GetComponent<Text>().alignment = TextAnchor.MiddleCenter;
+        AddTitleAccentLine(fragTitle.transform, Gold);
         Spacer(bvl, SpaceSmall);
         _synthTitle = Txt(bvl, "", 16, Bright, 28).GetComponent<Text>();
         _synthTitle.alignment = TextAnchor.MiddleCenter;
@@ -594,8 +596,8 @@ public partial class CanvasUIManager
         ST(_synthTitle, $"{entry.fragIcon} {entry.fragName} x3 → 合成");
         ST(_synthDesc, $"将消耗3个 {entry.fragName}");
         string preview = entry.passive
-            ? $"◈ [{tag}] {entry.skillName}: {entry.skillDesc}"
-            : $"⚡ [{tag}] {entry.skillName}: {entry.skillDesc} ({entry.maxUses}次)";
+            ? $"[{tag}] {entry.skillName}: {entry.skillDesc}"
+            : $"[{tag}] {entry.skillName}: {entry.skillDesc} ({entry.maxUses}次)";
         ST(_synthPreview, preview);
     }
 
@@ -642,7 +644,7 @@ public partial class CanvasUIManager
 
     void BuildStoryPanel()
     {
-        Debug.Log("[Intro] BuildStoryPanel called - creating story panel UI.");
+        LogHelper.Debug("[Intro] BuildStoryPanel called - creating story panel UI.");
 
         _storyOvl = new GameObject("StoryOvl", typeof(RectTransform), typeof(Image), typeof(CanvasGroup));
         _storyOvl.transform.SetParent(_root, false);
@@ -671,7 +673,7 @@ public partial class CanvasUIManager
         panelRT.offsetMax = new Vector2(0, 20);
         
         var panelImg = _storyPanel.GetComponent<Image>();
-        panelImg.color = new Color(0.04f, 0.03f, 0.08f, 0.97f);
+        panelImg.color = new Color(0.13f, 0.15f, 0.24f, 0.92f);
         panelImg.raycastTarget = false;
         
         // Outer glow border
@@ -683,6 +685,11 @@ public partial class CanvasUIManager
         var panelShadow = _storyPanel.GetComponent<Shadow>();
         panelShadow.effectColor = new Color(0, 0, 0, 0.5f);
         panelShadow.effectDistance = new Vector2(3, -3);
+
+        // ★ 精品化: 渐变卡底 (顶部受光) + 羽化投影 — 序章卡同款质感
+        ApplyGradientPanel(panelImg);
+        AddCardShadow(_storyPanel, 0.5f, -5f, 16f);
+        AddTopSheen(_storyPanel, 0.10f);
 
         // Inner border - second outline
         var innerBorderGo = new GameObject("InnerBorder", typeof(RectTransform), typeof(Image), typeof(Outline));
@@ -838,7 +845,7 @@ public partial class CanvasUIManager
             {
                 _storyFadeAnimating = false;
                 _storyFadeTime = 0f;
-                Debug.Log("[Intro] Story panel fade-in complete.");
+                LogHelper.Debug("[Intro] Story panel fade-in complete.");
             }
         }
         else if (_storyCanvasGroup != null && _storyCanvasGroup.alpha < 1f)
@@ -855,10 +862,13 @@ public partial class CanvasUIManager
                 _storyTypewriterChar++;
                 _storyTypewriterText.text = _storyTypewriterFull.Substring(0, _storyTypewriterChar);
                 _storyTypewriterDelay = 0.02f;
+                // ★ 机械键盘哒哒声 — 隔 2 字触发一次 (0.02s/字, 全触发太密集), 随机音高模拟键帽
+                if ((_storyTypewriterChar & 1) == 0)
+                    AudioManager.Instance?.PlaySFX("type", 0.55f);
                 if (_storyTypewriterChar >= _storyTypewriterFull.Length)
                 {
                     _storyTypewriterActive = false;
-                    Debug.Log("[Intro] Typewriter complete.");
+                    LogHelper.Debug("[Intro] Typewriter complete.");
                 }
             }
         }
@@ -893,7 +903,7 @@ public partial class CanvasUIManager
                     _storyFadeTime = 0f;
                     if (_storyCanvasGroup != null) _storyCanvasGroup.alpha = 0f;
                     if (_storyPanelCanvasGroup != null) _storyPanelCanvasGroup.alpha = 0f;
-                    Debug.Log($"[Intro] SyncStory update: title='{newTitle}', bodyLen={_storyTypewriterFull.Length}");
+                    LogHelper.Debug($"[Intro] SyncStory update: title='{newTitle}', bodyLen={_storyTypewriterFull.Length}");
                 }
 
                 Color titleColor = Gold;
@@ -948,7 +958,7 @@ public partial class CanvasUIManager
         _storyOvl.SetActive(true);
         _storyPanel.SetActive(true);
 
-        Debug.Log($"[Story] ShowStoryEvent: type={trigger.type}, title='{trigger.title}', textLen={trigger.text?.Length ?? 0}");
+        LogHelper.Debug($"[Story] ShowStoryEvent: type={trigger.type}, title='{trigger.title}', textLen={trigger.text?.Length ?? 0}");
 
         Color titleColor = Gold;
         if (trigger.type == "note") titleColor = new Color(1, 0.8f, 0);
@@ -981,12 +991,12 @@ public partial class CanvasUIManager
         }
         else if (trigger.type == "revelation")
         {
-            GameManager.Instance.Player.pollution = Mathf.Min(100f, GameManager.Instance.Player.pollution + 10f);
+            PollutionSystem.Instance?.GainPollution(10f);
             CompleteGameSystem.Instance.AddCombatLog("【认知冲击】污染+10%");
         }
         else if (trigger.type == "fragment")
         {
-            GameManager.Instance.Player.pollution = Mathf.Min(100f, GameManager.Instance.Player.pollution + 5f);
+            PollutionSystem.Instance?.GainPollution(5f);
             CompleteGameSystem.Instance.AddCombatLog("【记忆恢复】意识碎片涌入...");
         }
         else if (trigger.type == "finale")
@@ -1101,12 +1111,12 @@ public partial class CanvasUIManager
         if (_fragBorderTop[index] == null) return;
 
         Color activeFrame = new Color(0.0f, 0.94f, 0.94f, 1f);
-        Color passiveFrame = new Color(0.65f, 0.33f, 0.94f, 1f);
+        Color passiveFrame = new Color(0.42f, 0.62f, 0.92f, 1f);
         Color glowColor = passive
-            ? new Color(0.55f, 0.25f, 0.85f, 0.35f)
+            ? new Color(0.42f, 0.62f, 0.92f, 0.35f)
             : new Color(0.0f, 0.8f, 0.75f, 0.4f);
         Color innerLineColor = passive
-            ? new Color(0.6f, 0.4f, 0.9f, 0.3f)
+            ? new Color(0.55f, 0.72f, 0.95f, 0.3f)
             : new Color(0.3f, 0.9f, 0.85f, 0.3f);
 
         Color fc = passive ? passiveFrame : activeFrame;

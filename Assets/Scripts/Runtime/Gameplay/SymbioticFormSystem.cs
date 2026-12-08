@@ -82,7 +82,7 @@ public class SymbioticFormSystem : MonoBehaviour
             _active = true;
             _combatStarted = true;
 
-            CompleteGameSystem.Instance?.AddCombatLog($"🦠 共生形态激活: {displayName} (HP:{_subFormHp} ATK:{_subFormAtk})");CanvasUIManager.Instance?.ShowFlashBanner($"🦠 {displayName} 与你共生", new Color(0.3f, 0.8f, 0.7f), 1.5f);
+            CompleteGameSystem.Instance?.AddCombatLog($"[虫] 共生形态激活: {displayName} (HP:{_subFormHp} ATK:{_subFormAtk})");CanvasUIManager.Instance?.ShowFlashBanner($"[虫] {displayName} 与你共生", new Color(0.3f, 0.8f, 0.7f), 1.5f);
 
             // 共生每回合污染消耗
             PollutionSystem.Instance?.GainPollution(pollCostPerTurn);
@@ -104,7 +104,7 @@ public class SymbioticFormSystem : MonoBehaviour
         target.hp = Mathf.Max(0, target.hp - dmg);
 
         var displayName = gs.GetDisplayName(_subFormId);
-        gs.AddCombatLog($"<color=#00ffd0>🔗 协同攻击 · {displayName}追加 {dmg} 伤害</color>");
+        gs.AddCombatLog($"<color=#00ffd0> 协同攻击 · {displayName}追加 {dmg} 伤害</color>");
 
         // 每回合污染递增
         PollutionSystem.Instance?.GainPollution(pollCostPerTurn);
@@ -128,7 +128,7 @@ public class SymbioticFormSystem : MonoBehaviour
         player.hp = saved;
 
         var displayName = gs.GetDisplayName(_subFormId);
-        gs.AddCombatLog($"<color=#ffcc00>⚡ 形态链！{displayName}替死, HP恢复到 {saved}</color>");CanvasUIManager.Instance?.ShowFlashBanner("⚡ 形态链启动！", new Color(0.9f, 0.8f, 0.3f), 1.5f);
+        gs.AddCombatLog($"<color=#ffcc00>形态链！{displayName}替死, HP恢复到 {saved}</color>");CanvasUIManager.Instance?.ShowFlashBanner("形态链启动！", new Color(0.9f, 0.8f, 0.3f), 1.5f);
 
         return true;
     }
@@ -145,7 +145,7 @@ public class SymbioticFormSystem : MonoBehaviour
             {
                 _subFormAlive = false;
                 var gs = CompleteGameSystem.Instance;
-                gs?.AddCombatLog($"<color=#ff006e>💀 共生形态阵亡...</color>");
+                gs?.AddCombatLog($"<color=#ff006e>[快攻] 共生形态阵亡...</color>");
             }
         }
         return incomingDmg - share; // 返回给玩家的实际伤害
@@ -155,7 +155,14 @@ public class SymbioticFormSystem : MonoBehaviour
     {
         _active = false;
         _combatStarted = false;
-        // 副形态是否丢失由 _subFormAlive 决定, 但简单起见: 不死就回到卡组
+        // 彻底清理 UI 面板 — 否则面板永远留着!
+        if (_subCard != null)
+        {
+            Destroy(_subCard.gameObject);
+            _subCard = null;
+        }
+        _subNameTxt = null;
+        _subHpTxt = null;
     }
 
     // ————————————————————————————————————————
@@ -169,54 +176,60 @@ public class SymbioticFormSystem : MonoBehaviour
     void Update()
     {
         if (!_active || !_combatStarted) return;
-        if (_subCard == null) TryBuildUI();
+        // 已禁用副形态浮动属性面板 (曾出现"看门犬 HP:xx/xx ATK:xx"遮挡界面)
+        // if (_subCard == null) TryBuildUI();
     }
 
     void TryBuildUI()
     {
-        var canvas = FindObjectOfType<Canvas>();
-        if (canvas == null) return;
+        // 挂到 CanvasUIManager 的战斗面板 — 对齐布局体系, 不会乱跑
+        var combatRoot = CanvasUIManager.Instance != null ? CanvasUIManager.Instance.CombatPanelRoot : null;
+        if (combatRoot == null) return;
 
         var go = new GameObject("SubFormCard", typeof(RectTransform), typeof(Image));
-        go.transform.SetParent(canvas.transform, false);
+        go.transform.SetParent(combatRoot, false);
         _subCard = go.GetComponent<RectTransform>();
-        _subCard.anchorMin = new Vector2(0, 0.5f);
-        _subCard.anchorMax = new Vector2(0, 0.5f);
-        _subCard.pivot = new Vector2(0, 0.5f);
-        _subCard.sizeDelta = new Vector2(100, 60);
-        _subCard.anchoredPosition = new Vector2(20, 80);
+
+        // 宿主/敌人卡区域在 anchor (0, 0.54)-(1, 0.90)
+        // VS 标签在中间 (0.47, 0.45)-(0.53, 0.55)
+        // 共生面板放在 VS 正下方, cards 区域中下部
+        _subCard.anchorMin = new Vector2(0.44f, 0.42f);
+        _subCard.anchorMax = new Vector2(0.56f, 0.48f);
+        _subCard.pivot = new Vector2(0.5f, 0.5f);
+        _subCard.offsetMin = new Vector2(0, 0);
+        _subCard.offsetMax = new Vector2(0, 0);
         go.GetComponent<Image>().color = new Color(0.05f, 0.1f, 0.1f, 0.9f);
 
-        var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        var font = ThemeUIFonts.Get();
 
+        // Name — 共生形态名 (上半)
         var nm = new GameObject("Name", typeof(RectTransform), typeof(Text));
         nm.transform.SetParent(_subCard, false);
         var nmRT = nm.GetComponent<RectTransform>();
-        nmRT.anchorMin = new Vector2(0, 1); nmRT.anchorMax = new Vector2(1, 1);
-        nmRT.pivot = new Vector2(0.5f, 1); nmRT.sizeDelta = new Vector2(nmRT.sizeDelta.x, 22f);
-        nmRT.anchoredPosition = new Vector2(0, -8f);
+        nmRT.anchorMin = new Vector2(0, 0.5f); nmRT.anchorMax = new Vector2(1, 1);
+        nmRT.offsetMin = Vector2.zero; nmRT.offsetMax = Vector2.zero;
         _subNameTxt = nm.GetComponent<Text>();
-        _subNameTxt.font = font; _subNameTxt.fontSize = 11;
+        _subNameTxt.font = font; _subNameTxt.fontSize = 10;
         _subNameTxt.color = new Color(0.7f, 1f, 0.9f);
-        var o1 = nm.AddComponent<UnityEngine.UI.Shadow>();
-        o1.effectColor = new Color(0f, 0f, 0f, 0.55f);
-        o1.effectDistance = new Vector2(1f, -1f);
-        o1.effectDistance = new Vector2(1f, 1f);
+        _subNameTxt.horizontalOverflow = HorizontalWrapMode.Wrap;
+        _subNameTxt.verticalOverflow = VerticalWrapMode.Truncate;
+        _subNameTxt.resizeTextForBestFit = true;
+        _subNameTxt.resizeTextMinSize = 7; _subNameTxt.resizeTextMaxSize = 10;
         _subNameTxt.alignment = TextAnchor.MiddleCenter;
 
-        var hp = new GameObject("HP", typeof(RectTransform), typeof(Text));
+        // HP · ATK — 下半
+        var hp = new GameObject("生", typeof(RectTransform), typeof(Text));
         hp.transform.SetParent(_subCard, false);
         var hpRT = hp.GetComponent<RectTransform>();
-        hpRT.anchorMin = new Vector2(0, 0); hpRT.anchorMax = new Vector2(1, 0);
-        hpRT.pivot = new Vector2(0.5f, 0); hpRT.sizeDelta = new Vector2(hpRT.sizeDelta.x, 18f);
-        hpRT.anchoredPosition = new Vector2(0, 6f);
+        hpRT.anchorMin = new Vector2(0, 0); hpRT.anchorMax = new Vector2(1, 0.5f);
+        hpRT.offsetMin = Vector2.zero; hpRT.offsetMax = Vector2.zero;
         _subHpTxt = hp.GetComponent<Text>();
-        _subHpTxt.font = font; _subHpTxt.fontSize = 10;
+        _subHpTxt.font = font; _subHpTxt.fontSize = 9;
         _subHpTxt.color = Color.white;
-        var o2 = hp.AddComponent<UnityEngine.UI.Shadow>();
-        o2.effectColor = new Color(0f, 0f, 0f, 0.55f);
-        o2.effectDistance = new Vector2(1f, -1f);
-        o2.effectDistance = new Vector2(1f, 1f);
+        _subHpTxt.horizontalOverflow = HorizontalWrapMode.Wrap;
+        _subHpTxt.verticalOverflow = VerticalWrapMode.Truncate;
+        _subHpTxt.resizeTextForBestFit = true;
+        _subHpTxt.resizeTextMinSize = 7; _subHpTxt.resizeTextMaxSize = 9;
         _subHpTxt.alignment = TextAnchor.MiddleCenter;
 
         StartCoroutine(UpdateUI());
@@ -233,7 +246,7 @@ public class SymbioticFormSystem : MonoBehaviour
             }
             if (_subHpTxt != null)
             {
-                _subHpTxt.text = _subFormAlive ? $"HP {_subFormHp}/{_subFormMaxHp} · ATK {_subFormAtk}" : "💀 阵亡";
+                _subHpTxt.text = _subFormAlive ? $"HP {_subFormHp}/{_subFormMaxHp} · ATK {_subFormAtk}" : "[快攻] 阵亡";
                 _subHpTxt.color = _subFormAlive ? Color.white : new Color(0.6f, 0.3f, 0.3f);
             }
             yield return new WaitForSeconds(0.3f);

@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 using UnityEngine;
 using UnityEngine.Profiling;
 using System.Collections.Generic;
@@ -114,12 +115,12 @@ public class GameDiagnostics : MonoBehaviour
         }
         else if (_currentFPS < fpsWarningThreshold)
         {
-            UnityEngine.Debug.LogWarning($"[Diagnostics] 性能警告: FPS={_currentFPS:F1} (阈值={fpsWarningThreshold})");
+            LogHelper.Warn($"[Diagnostics] 性能警告: FPS={_currentFPS:F1} (阈值={fpsWarningThreshold})");
         }
         
         if (_currentFrameTimeMs > frameTimeWarningMs)
         {
-            UnityEngine.Debug.LogWarning($"[Diagnostics] 帧时间警告: {_currentFrameTimeMs:F1}ms (阈值={frameTimeWarningMs}ms)");
+            LogHelper.Warn($"[Diagnostics] 帧时间警告: {_currentFrameTimeMs:F1}ms (阈值={frameTimeWarningMs}ms)");
         }
     }
 
@@ -151,7 +152,7 @@ public class GameDiagnostics : MonoBehaviour
         }
         else if (snapshot.totalReservedMemory > memoryWarningThreshold)
         {
-            UnityEngine.Debug.LogWarning($"[Diagnostics] 内存警告: {FormatBytes(snapshot.totalReservedMemory)} (阈值={FormatBytes(memoryWarningThreshold)})");
+            LogHelper.Warn($"[Diagnostics] 内存警告: {FormatBytes(snapshot.totalReservedMemory)} (阈值={FormatBytes(memoryWarningThreshold)})");
         }
         
         // 添加到历史
@@ -169,7 +170,7 @@ public class GameDiagnostics : MonoBehaviour
 
     private void LogSnapshot(DiagnosticsSnapshot snap)
     {
-        UnityEngine.Debug.Log($"[Diagnostics] FPS:{snap.fps:F1} | 帧时间:{snap.frameTimeMs:F1}ms | 内存:{FormatBytes(snap.totalReservedMemory)} | 场景:{snap.sceneName} | 对象数:{snap.gameObjectsCount}");
+        LogHelper.Debug($"[Diagnostics] FPS:{snap.fps:F1} | 帧时间:{snap.frameTimeMs:F1}ms | 内存:{FormatBytes(snap.totalReservedMemory)} | 场景:{snap.sceneName} | 对象数:{snap.gameObjectsCount}");
     }
 
     public DiagnosticsReport GenerateReport()
@@ -283,3 +284,4 @@ public class DiagnosticsReport
         return $"{bytes / (1024.0 * 1024 * 1024):F2} GB";
     }
 }
+#endif

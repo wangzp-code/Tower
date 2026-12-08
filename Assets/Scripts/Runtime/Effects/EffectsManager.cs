@@ -54,12 +54,12 @@ public class EffectsManager : SingletonBase<EffectsManager>
 
     IEnumerator PossessAnimation(Vector3 from, Vector3 to)
     {
-        CreateHitMarker(from, new Color(0.7f, 0.3f, 0.95f), "POSSESS");
+        CreateHitMarker(from, new Color(0.10f, 0.78f, 0.62f), "POSSESS");
         ScreenEffectsManager.Instance?.FlashPossess();
         
         yield return new WaitForSeconds(0.3f);
         
-        CreateHitMarker(to, new Color(0.7f, 0.3f, 0.95f), "SUCCESS");
+        CreateHitMarker(to, new Color(0.10f, 0.78f, 0.62f), "SUCCESS");
         Shake(0.15f, 0.15f);
     }
 

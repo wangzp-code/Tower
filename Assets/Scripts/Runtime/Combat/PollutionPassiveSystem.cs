@@ -63,12 +63,12 @@ public static class PollutionPassiveSystem
     {
         int p = Mathf.RoundToInt(pollution);
 
-        if (p >= 100) return ("爆发", "☢", new Color(1f, 0.4f, 0.2f), 1.5f, 0.7f);
-        if (p >= 85) return ("临界", "✦", new Color(0.8f, 0.3f, 1f), 1.3f, 0.8f);
+        if (p >= 100) return ("爆发", "辐", new Color(1f, 0.4f, 0.2f), 1.5f, 0.7f);
+        if (p >= 85) return ("临界", "攻", new Color(0.8f, 0.3f, 1f), 1.3f, 0.8f);
         if (p >= 60) return ("侵蚀", "◆", new Color(1f, 0.7f, 0f), 1.2f, 0.9f);
         if (p >= 30) return ("觉醒", "◈", new Color(0f, 0.8f, 1f), 1.1f, 1.0f);
 
-        return ("净化", "◇", new Color(0.6f, 0.8f, 0.6f), 1.0f, 1.15f);
+        return ("净化", "防", new Color(0.6f, 0.8f, 0.6f), 1.0f, 1.15f);
     }
 
     // 获取污染攻击倍率

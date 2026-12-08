@@ -60,22 +60,22 @@ public static class GameDataImporter
     static readonly (string id, string name, int hp, int atk, int def, int zone, bool boss, Color color, string[] traits, string[] axes)[] FallbackDefinitions = new[]
     {
         ("human", "寄生体", 120, 8, 6, 0, false, new Color(0f, 1f, 0.82f), new string[]{}, new[]{"parasite"}),
-        // zone=1 前期怪 HP ×1.8 (ShortCurve hpMult 0.55 会砍一半, 实际接近原值)
-        ("rat", "实验鼠", 80, 9, 2, 1, false, new Color(0.52f, 0.27f, 0.07f), new[]{"迅捷"}, new[]{"swift"}),
-        ("roach", "辐射蟑螂", 110, 8, 4, 1, false, new Color(0.4f, 0.26f, 0.13f), new[]{"厚皮"}, new[]{"tank"}),
-        ("slime", "失败体-α", 150, 12, 3, 1, false, new Color(0.2f, 0.8f, 0.2f), new[]{"再生"}, new[]{"tank","parasite"}),
-        ("dog", "看门犬", 120, 11, 3, 1, false, new Color(0.4f, 0.4f, 0.4f), new[]{"忠诚"}, new[]{"sentinel"}),
-        ("gecko", "壁虎变体", 95, 15, 2, 1, false, new Color(0.49f, 0.8f, 0.49f), new[]{"弹性"}, new[]{"swift"}),
-        ("drone", "故障无人机", 90, 12, 5, 1, false, new Color(0.27f, 0.53f, 0.7f), new[]{"电击"}, new[]{"sentinel","swift"}),
-        ("boss1", "实验主管", 350, 26, 8, 1, true, new Color(0.67f, 0f, 0f), new[]{"领袖","再生"}, new[]{"sentinel","tank"}),
-        // zone>=2 不动 (本来就够强)
-        ("wolf", "培育狼", 140, 22, 7, 2, false, new Color(0.53f, 0f, 0f), new[]{"狂暴"}, new[]{"hunter"}),
-        ("spider", "酸液蜘蛛", 120, 20, 9, 2, false, new Color(0.29f, 0f, 0f), new[]{"蛛网"}, new[]{"toxic","sentinel"}),
-        ("bat", "铁爪猴", 100, 26, 4, 2, false, new Color(0.16f, 0.04f, 0.04f), new[]{"吸血"}, new[]{"hunter","parasite"}),
-        ("wasp", "变异黄蜂", 125, 24, 5, 2, false, new Color(1f, 0.65f, 0f), new[]{"毒素"}, new[]{"toxic","swift"}),
-        ("guard", "失控警卫", 180, 22, 11, 2, false, new Color(0.33f, 0.33f, 0.33f), new[]{"护甲"}, new[]{"sentinel","tank"}),
-        ("vine", "绞缠藤蔓", 160, 20, 12, 2, false, new Color(0.18f, 0.55f, 0.34f), new[]{"再生","蛛网"}, new[]{"tank","toxic"}),
-        ("boss2", "培育主管", 380, 34, 14, 2, true, new Color(0.72f, 0.53f, 0.04f), new[]{"反击","掠夺"}, new[]{"hunter","sentinel"}),
+        // zone=1 前期怪: ATK×2.2 HP×1.4 DEF×2.0 (玩家 3 层就 50+ ATK 需要跟上)
+        ("rat", "实验鼠", 112, 20, 4, 1, false, new Color(0.52f, 0.27f, 0.07f), new[]{"迅捷"}, new[]{"swift"}),
+        ("roach", "辐射蟑螂", 154, 18, 8, 1, false, new Color(0.4f, 0.26f, 0.13f), new[]{"厚皮"}, new[]{"tank"}),
+        ("slime", "失败体-α", 210, 26, 6, 1, false, new Color(0.2f, 0.8f, 0.2f), new[]{"再生"}, new[]{"tank","parasite"}),
+        ("dog", "看门犬", 168, 24, 6, 1, false, new Color(0.4f, 0.4f, 0.4f), new[]{"忠诚"}, new[]{"sentinel"}),
+        ("gecko", "壁虎变体", 133, 33, 4, 1, false, new Color(0.49f, 0.8f, 0.49f), new[]{"弹性"}, new[]{"swift"}),
+        ("drone", "故障无人机", 126, 26, 10, 1, false, new Color(0.27f, 0.53f, 0.7f), new[]{"电击"}, new[]{"sentinel","swift"}),
+        ("boss1", "实验主管", 490, 57, 16, 1, true, new Color(0.67f, 0f, 0f), new[]{"领袖","再生"}, new[]{"sentinel","tank"}),
+        // zone=2: ATK×1.4 (中等上调, 玩家 zone 2 DEF 也有 15+)
+        ("wolf", "培育狼", 140, 31, 7, 2, false, new Color(0.53f, 0f, 0f), new[]{"狂暴"}, new[]{"hunter"}),
+        ("spider", "酸液蜘蛛", 120, 28, 9, 2, false, new Color(0.29f, 0f, 0f), new[]{"蛛网"}, new[]{"toxic","sentinel"}),
+        ("bat", "铁爪猴", 100, 36, 4, 2, false, new Color(0.16f, 0.04f, 0.04f), new[]{"吸血"}, new[]{"hunter","parasite"}),
+        ("wasp", "变异黄蜂", 125, 34, 5, 2, false, new Color(1f, 0.65f, 0f), new[]{"毒素"}, new[]{"toxic","swift"}),
+        ("guard", "失控警卫", 180, 31, 11, 2, false, new Color(0.33f, 0.33f, 0.33f), new[]{"护甲"}, new[]{"sentinel","tank"}),
+        ("vine", "绞缠藤蔓", 160, 28, 12, 2, false, new Color(0.18f, 0.55f, 0.34f), new[]{"再生","蛛网"}, new[]{"tank","toxic"}),
+        ("boss2", "培育主管", 380, 48, 14, 2, true, new Color(0.72f, 0.53f, 0.04f), new[]{"反击","掠夺"}, new[]{"hunter","sentinel"}),
         ("larva", "实验体-Ω", 360, 45, 18, 3, false, new Color(0.6f, 0.86f, 0.2f), new[]{"再生"}, new[]{"tank","parasite"}),
         ("mantis", "镰刀螳螂", 290, 52, 14, 3, false, new Color(0.13f, 0.55f, 0.13f), new[]{"暴击"}, new[]{"hunter","swift"}),
         ("beetle", "装甲甲虫", 400, 44, 25, 3, false, new Color(0.18f, 0.31f, 0.31f), new[]{"厚皮","护甲"}, new[]{"tank","sentinel"}),

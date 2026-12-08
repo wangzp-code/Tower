@@ -53,13 +53,13 @@ namespace HotUpdate
         {
             if (config == null || !config.enabled)
             {
-                Debug.Log("[DownloadManager] Download disabled");
+                LogHelper.Debug("[DownloadManager] Download disabled");
                 yield break;
             }
             
             if (isDownloading)
             {
-                Debug.LogWarning("[DownloadManager] Already downloading");
+                LogHelper.Warn("[DownloadManager] Already downloading");
                 yield break;
             }
             
@@ -68,7 +68,7 @@ namespace HotUpdate
             
             var pendingTasks = new List<DownloadTask>(tasks.FindAll(t => !t.isComplete && !t.isFailed));
             
-            Debug.Log($"[DownloadManager] Starting download: {pendingTasks.Count} tasks");
+            LogHelper.Debug($"[DownloadManager] Starting download: {pendingTasks.Count} tasks");
             
             int completed = 0;
             
@@ -103,7 +103,7 @@ namespace HotUpdate
             int successCount = tasks.FindAll(t => t.isComplete).Count;
             int failCount = tasks.FindAll(t => t.isFailed).Count;
             
-            Debug.Log($"[DownloadManager] Download complete: {successCount} success, {failCount} failed");
+            LogHelper.Debug($"[DownloadManager] Download complete: {successCount} success, {failCount} failed");
             OnAllComplete?.Invoke(this, successCount);
             
             tasks.Clear();
@@ -139,7 +139,7 @@ namespace HotUpdate
                 task.isFailed = true;
                 task.errorMessage = lastError;
                 OnTaskFailed?.Invoke(this, task);
-                Debug.LogWarning($"[DownloadManager] Failed to create request: {task.bundleName} - {lastError}");
+                LogHelper.Warn($"[DownloadManager] Failed to create request: {task.bundleName} - {lastError}");
                 yield break;
             }
             
@@ -204,7 +204,7 @@ namespace HotUpdate
                     task.progress = 1f;
                     task.isComplete = true;
                     OnTaskComplete?.Invoke(this, task);
-                    Debug.Log($"[DownloadManager] Downloaded: {task.bundleName} ({task.size} bytes)");
+                    LogHelper.Debug($"[DownloadManager] Downloaded: {task.bundleName} ({task.size} bytes)");
                 }
             }
             else if (!isPaused)
@@ -212,7 +212,7 @@ namespace HotUpdate
                 task.isFailed = true;
                 task.errorMessage = lastError ?? "Unknown error";
                 OnTaskFailed?.Invoke(this, task);
-                Debug.LogWarning($"[DownloadManager] Failed: {task.bundleName} - {task.errorMessage}");
+                LogHelper.Warn($"[DownloadManager] Failed: {task.bundleName} - {task.errorMessage}");
                 
                 if (File.Exists(tempPath))
                 {
@@ -226,13 +226,13 @@ namespace HotUpdate
         public void Pause()
         {
             isPaused = true;
-            Debug.Log("[DownloadManager] Download paused");
+            LogHelper.Debug("[DownloadManager] Download paused");
         }
         
         public void Resume()
         {
             isPaused = false;
-            Debug.Log("[DownloadManager] Download resumed");
+            LogHelper.Debug("[DownloadManager] Download resumed");
         }
         
         public void CancelAll()
@@ -242,7 +242,7 @@ namespace HotUpdate
             activeDownloads = 0;
             isDownloading = false;
             isPaused = false;
-            Debug.Log("[DownloadManager] All downloads cancelled");
+            LogHelper.Debug("[DownloadManager] All downloads cancelled");
         }
         
         public bool IsDownloading()

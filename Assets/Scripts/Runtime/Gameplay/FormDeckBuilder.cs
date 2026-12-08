@@ -82,15 +82,15 @@ public class FormDeckBuilder : MonoBehaviour
         _overlay = ovGo.GetComponent<RectTransform>();
         _overlay.anchorMin = Vector2.zero; _overlay.anchorMax = Vector2.one;
         _overlay.offsetMin = Vector2.zero; _overlay.offsetMax = Vector2.zero;
-        ovGo.GetComponent<Image>().color = new Color(0.03f, 0.02f, 0.05f, 0.94f);
+        ovGo.GetComponent<Image>().color = new Color(0.07f, 0.08f, 0.14f, 0.55f);
         StartCoroutine(FadeIn(ovGo.GetComponent<CanvasGroup>(), 0.4f));
 
-        var font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        var font = ThemeUIFonts.Get();
         var gs = CompleteGameSystem.Instance;
         var player = GameManager.Instance.Player;
 
         // 标题
-        var title = MakeText(ovGo.transform, "🃏 形态卡组构筑", 24, new Color(0.6f, 0.8f, 0.95f), font);
+        var title = MakeText(ovGo.transform, " 形态卡组构筑", 24, new Color(0.6f, 0.8f, 0.95f), font);
         var tRT = title.GetComponent<RectTransform>();
         tRT.anchorMin = new Vector2(0, 1); tRT.anchorMax = new Vector2(1, 1);
         tRT.pivot = new Vector2(0.5f, 1); tRT.sizeDelta = new Vector2(tRT.sizeDelta.x, 50f);
@@ -206,13 +206,13 @@ public class FormDeckBuilder : MonoBehaviour
         bool hasPollutionResist = CheckPollutionResist(_deck);
         if (hasSynergy)
         {
-            CanvasUIManager.Instance?.ShowFlashBanner("✨ 同色共鸣! ATK +30%", new Color(0.6f, 0.3f, 1f), 2f);
+            CanvasUIManager.Instance?.ShowFlashBanner("同色共鸣! ATK +30%", new Color(0.6f, 0.3f, 1f), 2f);
             var player = GameManager.Instance?.Player;
             if (player != null) player.attackBonus += Mathf.CeilToInt(player.attack * 0.3f);
         }
         if (hasPollutionResist)
         {
-            CanvasUIManager.Instance?.ShowFlashBanner("🛡 异质免疫! 污染 -10%", new Color(0.3f, 0.8f, 0.9f), 2f);
+            CanvasUIManager.Instance?.ShowFlashBanner("DEF 异质免疫! 污染 -10%", new Color(0.3f, 0.8f, 0.9f), 2f);
             PollutionSystem.Instance?.ReducePollution(10f);
         }
 
@@ -290,7 +290,11 @@ public class FormDeckBuilder : MonoBehaviour
         var t = tGo.GetComponent<Text>();
         t.font = f; t.fontSize = size; t.color = c;
         t.alignment = TextAnchor.MiddleCenter; t.fontStyle = FontStyle.Bold;
-        t.horizontalOverflow = HorizontalWrapMode.Overflow;
+        t.horizontalOverflow = HorizontalWrapMode.Wrap;
+        t.verticalOverflow = VerticalWrapMode.Truncate;
+        t.resizeTextForBestFit = true;
+        t.resizeTextMinSize = Mathf.Max(8, size - 8);
+        t.resizeTextMaxSize = size;
         t.enabled = true; t.text = label;
         var sh = tGo.AddComponent<UnityEngine.UI.Shadow>();
         sh.effectColor = new Color(0f, 0f, 0f, 0.55f);

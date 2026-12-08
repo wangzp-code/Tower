@@ -14,7 +14,7 @@ public class ProjectSetupWizard : EditorWindow
 
     private void OnGUI()
     {
-        GUILayout.Label("Parasite Tower Setup Wizard", EditorStyles.boldLabel);
+        GUILayout.Label("血肉拼装塔 Setup Wizard", EditorStyles.boldLabel);
         GUILayout.Space(10);
 
         if (GUILayout.Button("1. Create All ScriptableObjects"))
@@ -192,7 +192,7 @@ public class ProjectSetupWizard : EditorWindow
     private void CreateAchievementData()
     {
         // Full achievement list from AchievementManager
-        CreateAchievement("first_kill", "初猎", "击杀第一只怪物", "⚔", AchievementType.Kill, 1, "atk", 1, "攻击+1");
+        CreateAchievement("first_kill", "初猎", "击杀第一只怪物", "🗡️", AchievementType.Kill, 1, "atk", 1, "攻击+1");
         CreateAchievement("first_possess", "寄生觉醒", "首次成功附身", "★", AchievementType.Possession, 1, "possessBonus", 0.05f, "附身成功率+5%");
         CreateAchievement("floor10", "深入", "到达第10层", "◄", AchievementType.Floor, 10, null, 0, null);
         CreateAchievement("floor25", "中途觉醒", "到达第25层", "⚡", AchievementType.Floor, 25, "maxHp", 20, "最大生命+20");

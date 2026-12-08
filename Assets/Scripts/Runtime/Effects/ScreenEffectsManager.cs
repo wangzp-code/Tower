@@ -364,7 +364,8 @@ public class ScreenEffectsManager : SingletonBase<ScreenEffectsManager>
         float pulse = 0.5f + 0.5f * Mathf.Sin(_pollPulsePhase * (1f + t * 3f));
         float intensity = Mathf.Clamp01((poll - 90f) / 10f);
 
-        // === 污染叠加色 — 90%+ 才出现 ===
+        // === 污染叠加色 — 90%+ 才出现, 强度封顶 0.55 (保证 UI 可读) ===
+        // 原则: 污染特效 = 警告信号, 绝不能盖过 UI 层
         Color pollColor;
         if (poll < 90f)
         {
@@ -373,26 +374,29 @@ public class ScreenEffectsManager : SingletonBase<ScreenEffectsManager>
         else if (poll < 95f)
         {
             float highT = Mathf.InverseLerp(90f, 95f, poll);
-            float bloodPulse = pulse * 0.5f + 0.5f;
-            float a = Mathf.Lerp(0.3f, 0.55f, highT) * bloodPulse;
-            pollColor = new Color(0.6f + highT * 0.3f, 0.02f, 0.05f, a);
+            float bloodPulse = pulse * 0.3f + 0.7f;   // 脉冲幅度降低, 减少亮度波动
+            // 封顶 alpha: 0.22 → 0.38, 乘以 bloodPulse 后峰值 ≈ 0.44
+            float a = Mathf.Lerp(0.22f, 0.38f, highT) * bloodPulse;
+            pollColor = new Color(0.88f, 0f, 0f, Mathf.Min(a, 0.45f));
         }
         else
         {
             float highT = Mathf.InverseLerp(95f, 100f, poll);
-            float bloodPulse = pulse * 0.4f + 0.6f;
-            float flicker = Mathf.PerlinNoise(Time.time * 15f, 0f) * 0.3f + 0.7f;
-            float a = Mathf.Lerp(0.65f, 0.9f, highT) * bloodPulse * flicker;
+            float bloodPulse = pulse * 0.25f + 0.75f;
+            float flicker = Mathf.PerlinNoise(Time.time * 12f, 0f) * 0.15f + 0.85f;
+            // 封顶 alpha: 0.40 → 0.50, 峰值 ≈ 0.55 (绝对不超)
+            float a = Mathf.Lerp(0.40f, 0.50f, highT) * bloodPulse * flicker;
             float whiteness = (poll - 95f) / 5f;
-            pollColor = new Color(1f, whiteness * 0.25f, whiteness * 0.25f, a);
+            pollColor = new Color(1f, whiteness * 0.15f, 0f, Mathf.Min(a, 0.55f));
         }
 
-        if (poll >= 90f)
-        {
-            float hueShift = ParasiteTowerEffects.GetPollutionHueShift(poll, _pollPulsePhase);
-            if (hueShift != 0f)
-                pollColor = ShiftHue(pollColor, hueShift);
-        }
+        // 污染视觉统一用红色体系, 禁用紫色 hue shift!
+        // if (poll >= 90f)
+        // {
+        //     float hueShift = ParasiteTowerEffects.GetPollutionHueShift(poll, _pollPulsePhase);
+        //     if (hueShift != 0f)
+        //         pollColor = ShiftHue(pollColor, hueShift);
+        // }
 
         if (_postFx != null)
         {
@@ -402,7 +406,7 @@ public class ScreenEffectsManager : SingletonBase<ScreenEffectsManager>
 
         if (_pollutionOverlay) _pollutionOverlay.color = pollColor;
 
-        // === 暗角 — 90%+ 才出现 ===
+        // === 暗角 — 90%+ 才出现, 封顶 0.4 ===
         float vigAlpha;
         Color vigColor;
         if (poll < 90f)
@@ -412,21 +416,21 @@ public class ScreenEffectsManager : SingletonBase<ScreenEffectsManager>
         }
         else if (poll < 95f)
         {
-            vigAlpha = Mathf.Lerp(0.15f, 0.4f, (poll - 90f) / 5f);
-            float vigPulse = pulse * 0.3f + 0.7f;
-            float flicker = Mathf.PerlinNoise(Time.time * 8f, 0f) * 0.15f + 0.85f;
-            vigColor = new Color(0.1f, 0.01f, 0.02f, vigAlpha * vigPulse * flicker);
+            vigAlpha = Mathf.Lerp(0.10f, 0.22f, (poll - 90f) / 5f);
+            float vigPulse = pulse * 0.15f + 0.85f;   // 降低脉冲幅度
+            float flicker = Mathf.PerlinNoise(Time.time * 8f, 0f) * 0.08f + 0.92f;
+            vigColor = new Color(0.1f, 0.01f, 0f, Mathf.Min(vigAlpha * vigPulse * flicker, 0.28f));
         }
         else
         {
-            vigAlpha = Mathf.Lerp(0.4f, 0.7f, (poll - 95f) / 5f);
-            float vigPulse = pulse * 0.4f + 0.6f;
-            float flicker = Mathf.PerlinNoise(Time.time * 12f, 0f) * 0.25f + 0.75f;
-            vigColor = new Color(0.12f, 0.01f, 0.03f, vigAlpha * vigPulse * flicker);
+            vigAlpha = Mathf.Lerp(0.22f, 0.35f, (poll - 95f) / 5f);
+            float vigPulse = pulse * 0.15f + 0.85f;
+            float flicker = Mathf.PerlinNoise(Time.time * 12f, 0f) * 0.12f + 0.88f;
+            vigColor = new Color(0.12f, 0.01f, 0f, Mathf.Min(vigAlpha * vigPulse * flicker, 0.40f));
         }
         if (_vignetteOverlay) _vignetteOverlay.color = vigColor;
 
-        // === 扫描线 — 90%+ 出现并滚动 ===
+        // === 扫描线 — 90%+ 出现并滚动, 封顶 0.3 ===
         if (_scanlineOverlay)
         {
             if (poll >= 90f)
@@ -434,14 +438,14 @@ public class ScreenEffectsManager : SingletonBase<ScreenEffectsManager>
                 float scanAlpha;
                 if (poll < 95f)
                 {
-                    scanAlpha = Mathf.Lerp(0.1f, 0.25f, (poll - 90f) / 5f);
+                    scanAlpha = Mathf.Lerp(0.06f, 0.18f, (poll - 90f) / 5f);
                 }
                 else
                 {
-                    scanAlpha = Mathf.Lerp(0.25f, 0.5f, (poll - 95f) / 5f);
+                    scanAlpha = Mathf.Lerp(0.18f, 0.28f, (poll - 95f) / 5f);
                 }
-                float scanPulse = pulse * 0.3f + 0.7f;
-                _scanlineOverlay.color = new Color(1f, 0.6f + 0.4f * scanPulse, 0.6f + 0.4f * scanPulse, scanAlpha * scanPulse);
+                float scanPulse = pulse * 0.2f + 0.8f;
+                _scanlineOverlay.color = new Color(1f, 0.12f, 0f, Mathf.Min(scanAlpha * scanPulse, 0.3f));
 
                 var scanRT = _scanlineOverlay.GetComponent<RectTransform>();
                 float scrollSpeed = (poll - 90f) / 10f * 80f + 20f;
@@ -458,7 +462,7 @@ public class ScreenEffectsManager : SingletonBase<ScreenEffectsManager>
             }
         }
 
-        // === 噪点/颗粒 — 90%+ 出现，随污染增强 ===
+        // === 噪点/颗粒 — 90%+ 出现, 封顶 0.22 ===
         if (_noiseOverlay)
         {
             if (poll >= 90f)
@@ -466,14 +470,14 @@ public class ScreenEffectsManager : SingletonBase<ScreenEffectsManager>
                 float noiseAlpha;
                 if (poll < 95f)
                 {
-                    noiseAlpha = Mathf.Lerp(0.04f, 0.15f, (poll - 90f) / 5f);
+                    noiseAlpha = Mathf.Lerp(0.03f, 0.10f, (poll - 90f) / 5f);
                 }
                 else
                 {
-                    noiseAlpha = Mathf.Lerp(0.15f, 0.28f, (poll - 95f) / 5f);
+                    noiseAlpha = Mathf.Lerp(0.10f, 0.18f, (poll - 95f) / 5f);
                 }
-                float noiseFlicker = Mathf.PerlinNoise(Time.time * 15f, 0f) * 0.3f + 0.7f;
-                _noiseOverlay.color = new Color(0.7f, 0.5f, 0.5f, noiseAlpha * noiseFlicker);
+                float noiseFlicker = Mathf.PerlinNoise(Time.time * 15f, 0f) * 0.15f + 0.85f;
+                _noiseOverlay.color = new Color(0.7f, 0.3f, 0.3f, Mathf.Min(noiseAlpha * noiseFlicker, 0.22f));
             }
             else
             {
@@ -481,7 +485,7 @@ public class ScreenEffectsManager : SingletonBase<ScreenEffectsManager>
             }
         }
 
-        // === RGB 色差分离 — 75%+ 出现，大幅增强 ===
+        // === RGB 色差分离 — 95%+ 才出现 (之前 90% 太早), 封顶 8px, 保证文字可读 ===
         UpdateRGBSeparation(poll, pulse);
 
         // === 屏幕闪烁 — 95%+ 高频随机闪烁 ===
@@ -528,7 +532,8 @@ public class ScreenEffectsManager : SingletonBase<ScreenEffectsManager>
 
     void UpdateRGBSeparation(float poll, float pulse)
     {
-        if (poll < 90f)
+        // 95%+ 才出现, 避免过早影响可读性
+        if (poll < 95f)
         {
             if (_rgbSepR) { _rgbSepR.color = Color.clear; ResetOffset(_rgbSepR); }
             if (_rgbSepG) { _rgbSepG.color = Color.clear; ResetOffset(_rgbSepG); }
@@ -536,52 +541,30 @@ public class ScreenEffectsManager : SingletonBase<ScreenEffectsManager>
             return;
         }
 
-        float sepIntensity;
-        if (poll < 95f)
-        {
-            sepIntensity = Mathf.Lerp(3f, 12f, (poll - 90f) / 5f);
-        }
-        else
-        {
-            sepIntensity = Mathf.Lerp(12f, 22f, (poll - 95f) / 5f);
-        }
-
+        float sepIntensity = Mathf.Lerp(3f, 8f, (poll - 95f) / 5f);  // 封顶 8px
         float sepPulse = 0.5f + 0.5f * Mathf.Sin(_pollPulsePhase * 6f);
         float waveY = Mathf.Sin(_pollWavePhase * 3f) * sepIntensity * 0.3f;
         float shift = sepIntensity * sepPulse;
-        float jitter = poll >= 90f ? Random.Range(-1.5f, 1.5f) * (poll - 90f) / 10f : 0f;
+        float jitter = Random.Range(-1f, 1f) * (poll - 95f) / 5f;
 
         if (_rgbSepR)
         {
-            float rAlpha = poll >= 93f ? 0.55f + pulse * 0.25f : 0.45f + pulse * 0.15f;
-            _rgbSepR.color = new Color(1f, 0f, 0f, rAlpha);
+            float rAlpha = Mathf.Lerp(0.18f, 0.30f, (poll - 95f) / 5f) * (0.7f + pulse * 0.3f);
+            _rgbSepR.color = new Color(1f, 0f, 0f, Mathf.Min(rAlpha, 0.32f));
             var rt = _rgbSepR.GetComponent<RectTransform>();
             rt.offsetMin = new Vector2(-shift + jitter, waveY);
             rt.offsetMax = new Vector2(-shift + jitter, waveY);
         }
 
-        if (_rgbSepG && poll >= 93f)
-        {
-            float gAlpha = poll >= 95f ? 0.3f + pulse * 0.2f : 0.2f;
-            _rgbSepG.color = new Color(0f, 1f, 0f, gAlpha);
-            var rt = _rgbSepG.GetComponent<RectTransform>();
-            float gShift = shift * 0.3f + jitter * 0.5f;
-            rt.offsetMin = new Vector2(-gShift, -waveY * 0.5f);
-            rt.offsetMax = new Vector2(-gShift, -waveY * 0.5f);
-        }
-        else if (_rgbSepG)
-        {
-            _rgbSepG.color = Color.clear;
-            ResetOffset(_rgbSepG);
-        }
+        if (_rgbSepG) { _rgbSepG.color = Color.clear; ResetOffset(_rgbSepG); }
 
         if (_rgbSepB)
         {
-            float bAlpha = poll >= 93f ? 0.55f + pulse * 0.25f : 0.45f + pulse * 0.15f;
-            _rgbSepB.color = new Color(0f, 0f, 1f, bAlpha);
+            float bAlpha = Mathf.Lerp(0.12f, 0.22f, (poll - 95f) / 5f) * (0.7f + pulse * 0.3f);
+            _rgbSepB.color = new Color(0f, 0f, 1f, Mathf.Min(bAlpha, 0.24f));
             var rt = _rgbSepB.GetComponent<RectTransform>();
-            rt.offsetMin = new Vector2(shift + jitter, -waveY);
-            rt.offsetMax = new Vector2(shift + jitter, -waveY);
+            rt.offsetMin = new Vector2(shift + jitter * 0.5f, -waveY);
+            rt.offsetMax = new Vector2(shift + jitter * 0.5f, -waveY);
         }
     }
 
